@@ -1,0 +1,1240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Bailey Esoteric Astrology Reading</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Mulish:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      * { box-sizing: border-box; }
+      :root{
+        --bg:#f6f1e6; --bg2:#efe7d3; --surface:#fffdf7; --surface2:#fbf7ec;
+        --ink:#1d2433; --ink-soft:#4a5163; --muted:#7a7462;
+        --line:#ddd2b8; --line-strong:#c9b98f;
+        --gold:#a8842c; --gold-deep:#7d5f1a; --gold-soft:#f0e4c3;
+        --navy:#22304a; --navy-soft:#33455f;
+        --sun:#b45309; --sun-bg:#fdf0dd;
+        --moon:#475569; --moon-bg:#e8ecf1;
+        --rising:#0f766e; --rising-bg:#dcf0ec;
+        --danger:#9a3412;
+        --radius:14px;
+        --shadow:0 10px 30px rgba(60,48,10,.10);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#12141d; --bg2:#171a26; --surface:#1c202e; --surface2:#232838;
+          --ink:#ece7d8; --ink-soft:#c6c9d4; --muted:#9a9585;
+          --line:#333a4f; --line-strong:#4a5470;
+          --gold:#d4ab4e; --gold-deep:#e8c877; --gold-soft:#2e2a1c;
+          --navy:#aebfe0; --navy-soft:#c3d0ea;
+          --sun:#f2b26b; --sun-bg:#33261a;
+          --moon:#aebccf; --moon-bg:#252c3a;
+          --rising:#6fd3c5; --rising-bg:#173330;
+          --shadow:0 10px 30px rgba(0,0,0,.35);
+        }
+      }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Mulish", system-ui, -apple-system, sans-serif;
+        font-size:16.5px; line-height:1.6;
+      }
+      h1,h2,h3,.serif{ font-family:"Cormorant Garamond", Georgia, serif; }
+      a{ color:var(--gold-deep); }
+      .wrap{ max-width:1180px; margin:0 auto; padding:0 18px 64px; }
+
+      /* ---------- Intro ---------- */
+      .intro{ padding:38px 0 8px; max-width:820px; }
+      .intro h1{ font-size:clamp(2.1rem,5.5vw,3.2rem); line-height:1.05; margin:0 0 12px; font-weight:700; color:var(--ink); }
+      .intro h1 em{ font-style:italic; color:var(--gold-deep); }
+      .intro p.lede{ font-size:1.08rem; color:var(--ink-soft); margin:0 0 14px; max-width:68ch; }
+      .trio{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:22px 0 6px; }
+      .trio-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px 16px 12px; }
+      .trio-card .glyph{ font-size:1.7rem; line-height:1; display:block; margin-bottom:6px; }
+      .trio-card h3{ margin:0 0 4px; font-size:1.25rem; }
+      .trio-card p{ margin:0; font-size:.92rem; color:var(--ink-soft); }
+      .trio-card.sun{ border-top:4px solid var(--sun); } .trio-card.sun .glyph{ color:var(--sun); }
+      .trio-card.moon{ border-top:4px solid var(--moon); } .trio-card.moon .glyph{ color:var(--moon); }
+      .trio-card.rising{ border-top:4px solid var(--rising); } .trio-card.rising .glyph{ color:var(--rising); }
+      @media (max-width:640px){ .trio{ grid-template-columns:1fr; } }
+
+      /* ---------- Layout ---------- */
+      .layout{ display:grid; grid-template-columns:400px 1fr; gap:22px; align-items:start; margin-top:22px; }
+      @media (max-width:920px){ .layout{ grid-template-columns:1fr; } }
+
+      /* ---------- Form ---------- */
+      .panel{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+      .form-panel{ padding:20px; position:sticky; top:14px; }
+      @media (max-width:920px){ .form-panel{ position:static; } }
+      .form-panel h2{ margin:0 0 2px; font-size:1.55rem; }
+      .form-panel .sub{ margin:0 0 16px; font-size:.9rem; color:var(--muted); }
+      fieldset{ border:none; margin:0 0 18px; padding:0; }
+      legend{ font-family:"Cormorant Garamond",serif; font-size:1.2rem; font-weight:700; padding:0; margin-bottom:8px; color:var(--navy); }
+      label{ display:block; font-size:.82rem; font-weight:700; letter-spacing:.02em; color:var(--ink-soft); margin-bottom:4px; }
+      input[type="text"], input[type="date"], input[type="time"], select, input[type="number"]{
+        width:100%; padding:9px 11px; border:1px solid var(--line-strong); border-radius:9px;
+        background:var(--surface2); color:var(--ink); font:inherit; font-size:.98rem;
+      }
+      input:focus, select:focus{ outline:2px solid var(--gold); outline-offset:1px; border-color:var(--gold); }
+      .field{ margin-bottom:12px; }
+      .sign-row{ display:grid; grid-template-columns:1fr 76px; gap:8px; align-items:end; }
+      .sign-row .deg label{ text-align:center; }
+      .core-block{ border:1px solid var(--line); border-radius:11px; padding:12px 12px 2px; margin-bottom:10px; background:var(--surface2); }
+      .core-block.sun{ border-left:5px solid var(--sun); }
+      .core-block.moon{ border-left:5px solid var(--moon); }
+      .core-block.rising{ border-left:5px solid var(--rising); }
+      .core-block .block-title{ font-weight:800; font-size:.95rem; margin-bottom:8px; display:flex; align-items:center; gap:7px; }
+      .core-block .block-title small{ font-weight:600; color:var(--muted); font-size:.78rem; }
+      .planet-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px 12px; }
+      @media (max-width:420px){ .planet-grid{ grid-template-columns:1fr; } }
+      .planet-cell .sign-row{ grid-template-columns:1fr 62px; }
+      .rx-row{ display:flex; align-items:center; gap:7px; margin-top:5px; font-size:.8rem; color:var(--ink-soft); }
+      .rx-row input{ width:19px; height:19px; accent-color:var(--gold-deep); }
+      .rx-row label{ margin:0; font-size:.8rem; font-weight:600; cursor:pointer; padding:4px 0; }
+      details.more{ border-top:1px dashed var(--line-strong); padding-top:12px; margin-top:4px; }
+      details.more summary{ cursor:pointer; font-weight:800; font-size:.95rem; color:var(--navy); padding:6px 0; }
+      .btn-row{ display:flex; flex-wrap:wrap; gap:9px; margin-top:16px; }
+      button{
+        font:inherit; font-weight:800; cursor:pointer; border-radius:10px; padding:10px 18px;
+        border:1px solid var(--line-strong); background:var(--surface2); color:var(--ink);
+      }
+      button.primary{ background:var(--navy); color:#f5efe0; border-color:var(--navy); flex:1 1 100%; font-size:1.02rem; padding:13px 18px; }
+      @media (prefers-color-scheme: dark){ button.primary{ background:var(--gold); color:#1d1a0e; border-color:var(--gold); } }
+      button.primary:hover{ filter:brightness(1.12); }
+      button.gold{ background:var(--gold-soft); border-color:var(--gold); color:var(--gold-deep); }
+      button:active{ transform:translateY(1px); }
+      .form-error{ display:none; background:#fbe9e2; color:var(--danger); border:1px solid #e5b49e; border-radius:9px; padding:10px 12px; font-size:.9rem; margin-top:12px; font-weight:600; }
+      @media (prefers-color-scheme: dark){ .form-error{ background:#3a211a; border-color:#7a4630; color:#f0b49a; } }
+      .form-error.show{ display:block; }
+      .hint{ font-size:.82rem; color:var(--muted); margin-top:10px; }
+
+      /* ---------- Birth-details calculator ---------- */
+      .calc-box{ background:var(--gold-soft); border:1px solid var(--gold); border-radius:11px; padding:14px 14px 10px; margin-bottom:18px; }
+      .calc-box h3{ margin:0 0 4px; font-size:1.28rem; color:var(--gold-deep); }
+      .calc-box p{ margin:0 0 10px; font-size:.9rem; color:var(--ink-soft); }
+      .calc-btn{ width:100%; background:var(--navy); color:#f5efe0; border-color:var(--navy); font-size:.99rem; padding:12px 14px; }
+      @media (prefers-color-scheme: dark){ .calc-btn{ background:var(--gold); color:#1d1a0e; border-color:var(--gold); } }
+      .calc-btn:hover{ filter:brightness(1.12); }
+      .city-info{ font-size:.82rem; color:var(--ink-soft); margin-top:5px; }
+      .city-info:empty{ display:none; }
+      .calc-status{ display:none; margin-top:11px; font-size:.9rem; border-radius:9px; padding:10px 12px; }
+      .calc-status.show{ display:block; }
+      .calc-status.ok{ background:var(--surface); border:1px solid var(--line-strong); color:var(--ink-soft); }
+      .calc-status.ok strong{ color:var(--ink); }
+      .calc-status.err{ background:#fbe9e2; border:1px solid #e5b49e; color:var(--danger); font-weight:600; }
+      @media (prefers-color-scheme: dark){ .calc-status.err{ background:#3a211a; border-color:#7a4630; color:#f0b49a; } }
+      .calc-status ul{ margin:6px 0 2px; padding-left:18px; }
+      details.manual-coords{ margin-top:10px; }
+      details.manual-coords summary{ cursor:pointer; font-weight:700; font-size:.88rem; color:var(--gold-deep); padding:5px 0; }
+      .coord-grid{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:6px; }
+      @media (max-width:480px){ .coord-grid{ grid-template-columns:1fr; } }
+      .coord-note{ font-size:.8rem !important; margin-top:8px !important; }
+
+      /* ---------- Reading ---------- */
+      .reading-empty{
+        border:1.5px dashed var(--line-strong); border-radius:var(--radius); padding:44px 26px; text-align:center;
+        color:var(--muted); background:var(--surface2);
+      }
+      .reading-empty .big-glyph{ font-size:2.6rem; color:var(--gold); display:block; margin-bottom:8px; }
+      .reading-empty p{ margin:0 auto; max-width:46ch; }
+      #reading{ display:none; }
+      #reading.show{ display:block; }
+      .r-head{ background:var(--navy); color:#f3eedd; border-radius:var(--radius); padding:24px 24px 18px; margin-bottom:16px; }
+      @media (prefers-color-scheme: dark){ .r-head{ background:#232c44; } }
+      .r-head h2{ margin:0 0 2px; font-size:2rem; line-height:1.1; color:#fff8e6; }
+      .r-head .for-line{ font-size:.95rem; opacity:.85; margin:0 0 12px; }
+      .chips{ display:flex; flex-wrap:wrap; gap:7px; }
+      .chip{ background:rgba(255,248,230,.14); border:1px solid rgba(255,248,230,.35); color:#fdf6df; border-radius:999px; padding:4px 12px; font-size:.85rem; font-weight:700; }
+      .wheel-wrap{ display:flex; gap:18px; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; margin-bottom:16px; box-shadow:var(--shadow); flex-wrap:wrap; }
+      .wheel-wrap svg{ flex:0 0 auto; margin:0 auto; }
+      .wheel-legend{ flex:1 1 220px; min-width:200px; }
+      .wheel-legend h3{ margin:0 0 8px; font-size:1.3rem; }
+      .wheel-legend ul{ margin:0; padding-left:18px; color:var(--ink-soft); font-size:.93rem; }
+      .card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; margin-bottom:16px; box-shadow:var(--shadow); }
+      .card h3{ margin:0 0 4px; font-size:1.5rem; line-height:1.15; }
+      .card h4{ margin:16px 0 4px; font-size:1.08rem; font-family:"Cormorant Garamond",serif; font-size:1.25rem; }
+      .card p{ margin:0 0 10px; color:var(--ink-soft); }
+      .card p strong, .card li strong{ color:var(--ink); }
+      .card ul{ margin:4px 0 10px; padding-left:20px; color:var(--ink-soft); }
+      .tagline{ font-family:"Cormorant Garamond",serif; font-style:italic; font-size:1.18rem; color:var(--gold-deep); margin:0 0 10px !important; }
+      .meta-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:9px; margin:12px 0 4px; }
+      .meta{ background:var(--surface2); border:1px solid var(--line); border-radius:9px; padding:9px 11px; }
+      .meta .k{ font-size:.7rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); display:block; }
+      .meta .v{ font-weight:700; font-size:.95rem; }
+      .card.sun-card{ border-top:5px solid var(--sun); }
+      .card.moon-card{ border-top:5px solid var(--moon); }
+      .card.rising-card{ border-top:5px solid var(--rising); }
+      .headline-card{ background:linear-gradient(180deg, var(--surface) 0%, var(--surface2) 100%); border:1px solid var(--line-strong); }
+      .headline-card h3{ font-size:1.7rem; }
+      .labour-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+      @media (max-width:760px){ .labour-grid{ grid-template-columns:1fr; } }
+      .labour{ background:var(--surface2); border:1px solid var(--line); border-radius:11px; padding:14px; }
+      .labour .num{ font-family:"Cormorant Garamond",serif; font-size:1.9rem; color:var(--gold-deep); line-height:1; }
+      .labour h4{ margin:4px 0 4px; font-size:1.2rem; }
+      .labour p{ font-size:.9rem; margin:0 0 6px; }
+      .labour .which{ font-size:.75rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+      .placement{ border-top:1px dashed var(--line); padding:11px 0 3px; }
+      .placement:first-of-type{ border-top:none; }
+      .placement .p-head{ font-weight:800; }
+      .placement p{ margin:2px 0 8px; font-size:.95rem; }
+      .one-line{ background:var(--gold-soft); border:1px solid var(--gold); border-radius:var(--radius); padding:22px 24px; margin-bottom:16px; text-align:center; }
+      .one-line .lbl{ font-size:.75rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--gold-deep); }
+      .one-line p{ font-family:"Cormorant Garamond",serif; font-size:1.45rem; font-style:italic; line-height:1.35; margin:8px auto 0; max-width:56ch; color:var(--ink); }
+      .action-row{ display:flex; flex-wrap:wrap; gap:9px; margin:4px 0 18px; }
+      .copied{ font-size:.88rem; color:var(--rising); font-weight:700; align-self:center; display:none; }
+      .copied.show{ display:inline; }
+
+      /* ---------- Reference ---------- */
+      .ref-section{ margin-top:44px; }
+      .ref-section > h2{ font-size:1.9rem; margin:0 0 4px; }
+      .ref-section > p{ color:var(--ink-soft); max-width:72ch; margin:0 0 16px; }
+      .ref-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(255px,1fr)); gap:11px; }
+      .ref-card{ background:var(--surface); border:1px solid var(--line); border-radius:11px; padding:13px 15px; }
+      .ref-card .rc-head{ display:flex; align-items:baseline; gap:8px; margin-bottom:5px; }
+      .ref-card .rc-glyph{ font-size:1.45rem; color:var(--gold-deep); }
+      .ref-card h3{ margin:0; font-size:1.28rem; }
+      .ref-card dl{ margin:0; font-size:.86rem; color:var(--ink-soft); }
+      .ref-card dt{ display:inline; font-weight:800; color:var(--ink); }
+      .ref-card dd{ display:inline; margin:0; }
+      .ref-card dd::after{ content:""; display:block; margin-bottom:2px; }
+      .sources{ margin-top:36px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; }
+      .sources h2{ margin:0 0 8px; font-size:1.5rem; }
+      .sources p, .sources li{ color:var(--ink-soft); font-size:.95rem; }
+      .sources ul{ padding-left:20px; margin:6px 0; }
+      .fineprint{ font-size:.83rem; color:var(--muted); margin-top:26px; max-width:75ch; }
+      @media print{
+        .form-panel, .action-row, .intro .trio{ display:none !important; }
+        .layout{ grid-template-columns:1fr; }
+        body{ background:#fff; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="intro">
+        <h1>A reading in <em>Alice Bailey's</em> esoteric astrology</h1>
+        <p class="lede">Give this tool a birth date, time and city — or a natal chart you already have — and it builds the same kind of reading Bailey sets out in <em>Esoteric Astrology</em> (1951, Vol. III of <em>A Treatise on the Seven Rays</em>) and <em>The Labours of Hercules</em> — not fortune-telling, but a map of personality, past pattern, and soul purpose.</p>
+        <div class="trio">
+          <div class="trio-card sun"><span class="glyph">☉</span><h3>The Sun sign — personality</h3><p>Your present equipment: the qualities you are integrating in this life, and the problems that come with them.</p></div>
+          <div class="trio-card moon"><span class="glyph">☽</span><h3>The Moon sign — the past</h3><p>What Bailey calls “the prison of the soul”: inherited instinct and habit, summed up from the past, to be recognised and overcome.</p></div>
+          <div class="trio-card rising"><span class="glyph">↑</span><h3>The Rising sign — soul purpose</h3><p>The direction this life is meant to grow toward: the soul's intended quality, emerging through the personality.</p></div>
+        </div>
+      </header>
+
+      <div class="layout">
+        <!-- ============ FORM ============ -->
+        <form class="panel form-panel" id="chartForm" novalidate>
+          <h2>Start with the birth details</h2>
+          <p class="sub">Two ways in: enter the birth date, time and city and let the tool calculate the chart — or, if you already have a chart, skip down and type the placements in directly. Only the three core signs are needed for a reading.</p>
+
+          <fieldset>
+            <legend>The person</legend>
+            <div class="field"><label for="fName">Name</label><input type="text" id="fName" placeholder="e.g. Alex Morgan" autocomplete="off" /></div>
+            <div class="field"><label for="fBirth">Birth date</label><input type="date" id="fBirth" /></div>
+            <div class="field"><label for="fTime">Birth time (the local time where they were born)</label><input type="time" id="fTime" /></div>
+            <div class="rx-row" style="margin:-4px 0 10px;"><input type="checkbox" id="fTimeUnknown" /><label for="fTimeUnknown">Birth time unknown — estimate the rising sign from midday</label></div>
+            <div class="field"><label for="fPlace">Birth city</label><input type="text" id="fPlace" list="cityList" placeholder="Start typing — e.g. Des Moines, Iowa" autocomplete="off" /><datalist id="cityList"></datalist><div class="city-info" id="cityInfo"></div></div>
+          </fieldset>
+
+          <div class="calc-box">
+            <h3>✦ Don’t know the signs? Calculate them</h3>
+            <p>If you know the birth date, time and city, this works out the Sun, Moon, rising sign, Midheaven and planets — right here in the page — and fills in the chart below, ready for the reading.</p>
+            <button type="button" id="btnCalc" class="calc-btn">⌖ &nbsp;Calculate the chart from the birth details</button>
+            <div class="calc-status" id="calcStatus" role="status"></div>
+            <details class="manual-coords" id="manualCoords">
+              <summary>Birth city not in the list? Enter its coordinates</summary>
+              <div class="coord-grid">
+                <div><label for="calcLat">Latitude</label><input type="number" id="calcLat" step="0.01" min="-90" max="90" placeholder="41.59" /></div>
+                <div><label for="calcLon">Longitude</label><input type="number" id="calcLon" step="0.01" min="-180" max="180" placeholder="−93.62" /></div>
+                <div><label for="calcOffset">UTC offset (hrs)</label><input type="number" id="calcOffset" step="0.5" min="-14" max="14" placeholder="−6" /></div>
+              </div>
+              <p class="coord-note">Latitude: north is positive. Longitude: east is positive, west is negative (Iowa is about −93). The UTC offset is the one in force on the birth date — for example −6 for Central Standard Time, −5 for Central Daylight Time. When a listed city is chosen, its coordinates and daylight-saving offset are worked out for the birth date automatically, and these boxes are filled in for you.</p>
+            </details>
+          </div>
+
+          <fieldset>
+            <legend>The core three</legend>
+
+            <div class="core-block sun">
+              <div class="block-title">☉ Sun sign <small>personality · present</small></div>
+              <div class="sign-row">
+                <div><label for="sunSign">Sign</label><select id="sunSign" class="sign-select"></select></div>
+                <div class="deg"><label for="sunDeg">Degree</label><input type="number" id="sunDeg" min="0" max="29" placeholder="0–29" /></div>
+              </div>
+            </div>
+
+            <div class="core-block moon">
+              <div class="block-title">☽ Moon sign <small>the past · prison of the soul</small></div>
+              <div class="sign-row">
+                <div><label for="moonSign">Sign</label><select id="moonSign" class="sign-select"></select></div>
+                <div class="deg"><label for="moonDeg">Degree</label><input type="number" id="moonDeg" min="0" max="29" placeholder="0–29" /></div>
+              </div>
+            </div>
+
+            <div class="core-block rising">
+              <div class="block-title">↑ Rising sign (Ascendant) <small>soul purpose · future</small></div>
+              <div class="sign-row">
+                <div><label for="risingSign">Sign</label><select id="risingSign" class="sign-select"></select></div>
+                <div class="deg"><label for="risingDeg">Degree</label><input type="number" id="risingDeg" min="0" max="29" placeholder="0–29" /></div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Other planets <span style="font-size:.82rem;color:var(--muted);font-family:Mulish,sans-serif;font-weight:600;">(optional)</span></legend>
+            <div class="planet-grid" id="planetGrid"></div>
+            <div class="field" style="margin-top:12px;">
+              <label for="mcSign">Midheaven (MC) sign — vocation &amp; public direction</label>
+              <select id="mcSign" class="sign-select"></select>
+            </div>
+          </fieldset>
+
+          <div class="btn-row">
+            <button type="submit" class="primary">✦ &nbsp;Generate the reading</button>
+            <button type="button" id="btnExample">Load an example chart</button>
+            <button type="button" id="btnClear">Clear</button>
+          </div>
+          <div class="form-error" id="formError">Please choose at least the Sun, Moon, and Rising signs — those three are the whole basis of a Bailey reading.</div>
+          <p class="hint">Reading a chart from an app or printout instead? You just need each planet's sign (and degree, if shown). The Ascendant is the sign on the left-hand horizon point of the wheel, marked ASC. Calculated placements can be edited before you generate — if you have a printed chart, trust the printout.</p>
+        </form>
+
+        <!-- ============ READING ============ -->
+        <div>
+          <div class="reading-empty" id="readingEmpty">
+            <span class="big-glyph">☉ ☽ ↑</span>
+            <p>The reading will appear here. Enter a birth date, time and city on the left and tap <strong>“Calculate the chart”</strong> — or fill in a chart directly, or tap <strong>“Load an example chart”</strong> to see the full format first.</p>
+          </div>
+
+          <article id="reading" aria-live="polite"></article>
+
+          <div class="action-row" id="actionRow" style="display:none;">
+            <button type="button" class="gold" id="btnCopy">Copy the reading as text</button>
+            <button type="button" id="btnDownload">Download as a text file</button>
+            <span class="copied" id="copiedMsg">Copied ✓</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ REFERENCE ============ -->
+      <section class="ref-section">
+        <h2>Bailey's table of signs, rays &amp; rulers</h2>
+        <p>From <em>Esoteric Astrology</em>. Every sign transmits certain of the Seven Rays and is governed by three rulers: the <strong>orthodox (ordinary)</strong> ruler for the personality, the <strong>esoteric</strong> ruler for the soul, and the <strong>hierarchical</strong> ruler at the highest level. The reading above draws on this table throughout.</p>
+        <div class="ref-grid" id="refGrid"></div>
+      </section>
+
+      <section class="sources">
+        <h2>Sources &amp; further reading</h2>
+        <p>This tool is a study aid built on Alice A. Bailey's published framework. The readings are generated from the sign, ray, ruler, and Labour material in:</p>
+        <ul>
+          <li><em>Esoteric Astrology</em> (1951) — Volume III of <em>A Treatise on the Seven Rays</em>. <a href="https://dn790000.ca.archive.org/0/items/soi-book-collection-2/Esoteric-Astrology-a-Treatise-on-the-Seven-Rays-Vol-3.pdf" target="_blank" rel="noopener">PDF on the Internet Archive</a></li>
+          <li><em>The Labours of Hercules: An Astrological Interpretation</em> — the twelve labours read as the soul's journey through the signs. <a href="https://ia600707.us.archive.org/35/items/AliceBailey/Labours-of-Hercules.pdf" target="_blank" rel="noopener">PDF on the Internet Archive</a></li>
+          <li>Official editions of all 24 Bailey books are published by the Lucis Trust: <a href="https://www.lucistrust.org/books" target="_blank" rel="noopener">lucistrust.org/books</a></li>
+        </ul>
+        <p>When a chart is calculated from birth details, the positions are worked out in the page itself from standard approximate orbital elements (the JPL approximate tables, valid 1800–2050) with the city's time zone and daylight-saving offset applied for the birth date. They are typically accurate to within about a degree; any placement falling within a degree of a sign boundary is flagged on the reading so it can be checked against a printed chart. Nothing you enter leaves the page.</p>
+        <p class="fineprint">A note on what this is: Bailey's esoteric astrology is a spiritual framework, not an evidence-based science, and a generated reading is her system's story about a chart — a prompt for reflection, not a fact about a person or a prediction of events. Bailey herself directs attention away from events and toward the growth of consciousness; use these readings in that spirit.</p>
+      </section>
+
+    </div>
+
+    <script>
+      /* ================= BAILEY DATA ================= */
+      var SIGNS = [
+        { id:"aries", name:"Aries", glyph:"♈", element:"Fire", cross:"Cardinal",
+          rays:"1 and 7", rayNames:"Will/Power (1) and Ceremonial Order (7)",
+          ord:"Mars", eso:"Mercury", hier:"Uranus",
+          keynote:"I come forth and from the plane of mind, I rule.",
+          keyword:"initiative and direct, pioneering will",
+          labour:{ n:"I", roman:"Labour I", title:"The Capture of the Man-Eating Mares",
+            theme:"The mares are untamed thought-forms — racing, destructive thoughts that breed harm before any act is done.",
+            task:"Master the mind at the point of impulse: catch the thought before it charges." },
+          sun:"Aries is the birthplace of beginnings, and a Sun here makes a personality built to initiate. Life is integrated through starting things, taking the lead, and meeting experience head-on; the present-life problem is rarely lack of courage — it is direction. Untamed, the Aries personality scatters its force across too many beginnings; trained, it becomes the pioneer who opens a path others can follow.",
+          moon:"The Moon in Aries is an old pattern of self-will: impatience, charging headfirst, doing it yourself rather than waiting or asking. Bailey would call this the ingrained habit of the personal will asserting itself before thought has done its work. The prison is not weakness — it is unexamined initiative, the same fire that starts things burning them.",
+          rising:"With Aries rising, the soul's purpose is initiation under the direction of mind. Aries' esoteric ruler is Mercury, the illumined mind, so the growth direction is from impulse to intention: will governed by a trained, thinking mind, beginning things that serve a plan larger than personal desire." },
+
+        { id:"taurus", name:"Taurus", glyph:"♉", element:"Earth", cross:"Fixed",
+          rays:"4", rayNames:"Harmony through Conflict (4)",
+          ord:"Venus", eso:"Vulcan", hier:"Vulcan",
+          keynote:"I see, and when the Eye is opened, all is light.",
+          keyword:"desire, endurance, and the building of lasting form",
+          labour:{ n:"II", roman:"Labour II", title:"The Capture of the Cretan Bull",
+            theme:"The Bull is desire itself — powerful, natural, and destructive when simply ridden wherever it wants to go.",
+            task:"Ride desire rather than be ridden by it: seize the bull and direct its strength toward the temple — toward consecrated purpose." },
+          sun:"A Taurus Sun builds the personality around desire made solid: security, craft, comfort, and things that last. Integration comes through patient, sustained effort and loyalty to what has been begun. The present-life problem is inertia and attachment — the personality can hold on long after holding on has stopped serving growth.",
+          moon:"The Moon in Taurus is the prison of attachment: possessiveness, resistance to change, and the pull of appetite and comfort learned long ago. Habit here is deep and slow, which makes it strong — and makes it the very thing to be overcome. What the soul asks is release: to hold the material world lightly enough for light to get in.",
+          rising:"Taurus rising points the soul toward illumination. Its esoteric ruler Vulcan forges in the depths, hammering personality into an instrument; the keynote promises the opened Eye. The direction of growth is desire transmuted into aspiration — the bull's strength spent on building something that lets light through." },
+
+        { id:"gemini", name:"Gemini", glyph:"♊", element:"Air", cross:"Mutable",
+          rays:"2", rayNames:"Love-Wisdom (2)",
+          ord:"Mercury", eso:"Venus", hier:"the Earth",
+          keynote:"I recognise my other self and in the waning of that self, I grow and glow.",
+          keyword:"duality, connection, and the relating of opposites",
+          labour:{ n:"III", roman:"Labour III", title:"Gathering the Golden Apples of the Hesperides",
+            theme:"The golden apples are wisdom, and they are not seized — the quest wanders, is delayed, and is completed through helping others on the way.",
+            task:"Learn through experience and relationship rather than conquest; wisdom comes by serving the quest of others as well as your own." },
+          sun:"A Gemini Sun integrates the personality through the mind in motion: learning, translating, connecting people and ideas. Versatility is the equipment; the present-life problem is dispersion — many interests, many conversations, and a self that can stay on the surface of all of them. Depth comes when the Twins start working as one.",
+          moon:"The Moon in Gemini is an old pattern of restlessness: scattered talk, nervous mental habit, relating quickly and lightly to avoid being held by anything. It is the prison of the unquiet mind. The work is stillness and follow-through — letting one line of thought, one relationship, be stayed with until it yields its meaning.",
+          rising:"Gemini rising sets the soul's purpose as right relationship. Gemini's esoteric ruler is Venus, the principle of intelligent love, and the sign's whole task is bridging pairs of opposites — self and other self — until they work as one. Growth runs toward connection: teaching, mediating, and carrying understanding between people." },
+
+        { id:"cancer", name:"Cancer", glyph:"♋", element:"Water", cross:"Cardinal",
+          rays:"3 and 7", rayNames:"Active Intelligence (3) and Ceremonial Order (7)",
+          ord:"the Moon", eso:"Neptune", hier:"Neptune",
+          keynote:"I build a lighted house and therein dwell.",
+          keyword:"instinct, home, and the mass consciousness of the past",
+          labour:{ n:"IV", roman:"Labour IV", title:"The Capture of the Doe (the Hind)",
+            theme:"The doe is intuition — shy, swift, and impossible to catch by force; Hercules succeeds only through patience, humility, and a year's devoted pursuit.",
+            task:"Pursue the elusive intuitive faculty gently and persistently; what is chased roughly will always escape." },
+          sun:"A Cancer Sun builds the personality through home, roots, and protective instinct. Life is integrated emotionally — through family, belonging, and the creation of a safe form within which things can grow. The present-life problem is being ruled by mood and memory; the gift, when mastered, is a home that shelters more than the self.",
+          moon:"The Moon in Cancer is the past at its most binding: family karma, inherited emotional patterns, and the pull of the familiar form. Bailey treats this as the prison in its purest state — the soul held in the house of memory. The task is not to abandon home but to stop living in the old one: to build, consciously, a lighted house instead.",
+          rising:"Cancer rising turns the soul toward building that lighted house — a personality, a home, a life made transparent to the light within. Its esoteric ruler Neptune lends deep sensitivity; growth means letting instinct ripen into intuition, and protection widen from one's own to all who need shelter." },
+
+        { id:"leo", name:"Leo", glyph:"♌", element:"Fire", cross:"Fixed",
+          rays:"1 and 5", rayNames:"Will/Power (1) and Concrete Knowledge (5)",
+          ord:"the Sun", eso:"the Sun", hier:"the Sun",
+          keynote:"I am That and That am I.",
+          keyword:"self-consciousness, and the discovery of the Self",
+          labour:{ n:"V", roman:"Labour V", title:"The Slaying of the Nemean Lion",
+            theme:"The lion is the personality itself — rampant, separate, devastating the countryside of one's life. Hercules must meet it alone, in its cave, with no weapons but his own hands.",
+            task:"Confront the separate self directly and wrestle it into service; no one else can do this labour for you." },
+          sun:"Leo is the sign of personality integration itself, and a Sun here makes that integration the explicit work of the life: becoming a definite, self-aware individual with a centre. The equipment is warmth, creative force, and natural authority; the problem is the same force curdled into pride and the need to be recognised. Bailey's Leo keynote marks the turn: from 'I am' to 'I am That.'",
+          moon:"The Moon in Leo is an old pattern of self-centredness: pride, dramatics, and an inherited need to stand at the centre and be approved. It is the lion in its cave — the pattern least visible to the person themselves. Overcoming it does not kill the warmth or the creativity; it removes the demand that they be applauded.",
+          rising:"Leo rising aims the soul at selfless awareness: the individual will discovered in order to be surrendered to a larger whole. Uniquely, the Sun rules Leo at all three levels in Bailey's table — the personality, the soul, and beyond are lit by the same light, so the growth line is unusually direct: know yourself, then lose the separateness of that self in service." },
+
+        { id:"virgo", name:"Virgo", glyph:"♍", element:"Earth", cross:"Mutable",
+          rays:"2 and 6", rayNames:"Love-Wisdom (2) and Devotion (6)",
+          ord:"Mercury", eso:"the Moon (veiling Vulcan)", hier:"Jupiter",
+          keynote:"I am the mother and the child. I, God, I matter am.",
+          keyword:"nurture, discrimination, and the hidden light within form",
+          labour:{ n:"VI", roman:"Labour VI", title:"The Girdle of Hippolyta",
+            theme:"The girdle is unity and right relation. The labour famously goes wrong through haste and suspicion, and must be redeemed — Bailey stresses learning from error and making amends.",
+            task:"Correct the error, restore the broken relation, and let devotion express as practical, careful service." },
+          sun:"A Virgo Sun integrates the personality through work, craft, and discrimination: analysing, refining, making things function. The equipment is intelligence applied to detail; the present-life problem is criticism — of self and others — and worry over the imperfect. At its best this is the personality as skilled servant of a real need.",
+          moon:"The Moon in Virgo is the prison of the critical past: old perfectionism, fussiness over form, and the habit of finding fault as a way of feeling safe. Bailey notes Virgo's Moon veils Vulcan — beneath the nagging pattern is a forging fire. The release comes when discrimination is turned to understanding what things are for, not only what is wrong with them.",
+          rising:"Virgo rising carries one of Bailey's most cherished themes: the soul's purpose is to nurture the hidden light — the 'Christ principle' in her vocabulary — gestating within form until it can be born into expression. Growth is quiet, protected, and practical: cherish the inner life, and let service be its natural overflow." },
+
+        { id:"libra", name:"Libra", glyph:"♎", element:"Air", cross:"Cardinal",
+          rays:"3", rayNames:"Active Intelligence (3)",
+          ord:"Venus", eso:"Uranus", hier:"Saturn",
+          keynote:"I choose the way which leads between the two great lines of force.",
+          keyword:"balance, choice, and the way between opposites",
+          labour:{ n:"VII", roman:"Labour VII", title:"The Capture of the Erymanthian Boar",
+            theme:"The boar is untamed desire running wild in relationships and appetite. Hercules captures it — significantly — in company, and with laughter, not alone and grim.",
+            task:"Bring balance to desire and partnership, and learn that the middle way can be travelled with joy and companionship." },
+          sun:"A Libra Sun integrates the personality through relationship and choice: weighing, harmonising, deciding between opposites. The equipment is diplomacy, aesthetic intelligence, and a real gift for seeing both sides; the problem is the shadow of the same gift — indecision, and harmony bought by avoiding the necessary conflict.",
+          moon:"The Moon in Libra is an old pattern of pleasing: inherited indecision, superficial peace-making, and defining oneself through the partner or the audience. It is the prison of the scales stuck trembling. The work is to choose — to let the balance settle on a point and stand there, even when standing there costs approval.",
+          rising:"Libra rising sets the soul's purpose on the middle way itself: choosing the line between the two great forces and holding it. Its esoteric ruler Uranus brings occult, reforming energy into relationships and law — growth means becoming a conscious point of balance through which warring opposites can be reconciled." },
+
+        { id:"scorpio", name:"Scorpio", glyph:"♏", element:"Water", cross:"Fixed",
+          rays:"4", rayNames:"Harmony through Conflict (4)",
+          ord:"Mars (with Pluto)", eso:"Mercury", hier:"Mercury",
+          keynote:"Warrior I am and from the battle I emerge triumphant.",
+          keyword:"testing, transformation, and the battle with the buried self",
+          labour:{ n:"VIII", roman:"Labour VIII", title:"The Slaying of the Hydra",
+            theme:"The Hydra lives in a swamp of mud and slime, and every head cut off grows back — until Hercules lifts the monster into the air and light, where it dies. Its nine heads are the buried vices: sex, comfort, money, fear, hatred, desire for power, pride, separativeness, cruelty.",
+            task:"Do not fight buried patterns in the dark, where they multiply. Lift them into the light of honest awareness, and they lose their power." },
+          sun:"A Scorpio Sun makes the personality a warrior: life integrates through testing, crisis, and transformation, and nothing superficial survives for long. The equipment is depth, will, and regenerative power; the present-life problem is the battle itself — control, suspicion, and desire fought out in the swamp. Bailey's promise for this sign is exact: the warrior emerges triumphant, but only by the Hydra's method — light, not combat.",
+          moon:"The Moon in Scorpio is the prison at its most subterranean: buried resentment, old wounds, jealousy, and patterns of control laid down long ago and rarely spoken aloud. This is the Hydra's home ground. The Moon here does not ask for more intensity; it asks for exposure — the past lifted into air and light, where what was monstrous in the dark becomes manageable.",
+          rising:"Scorpio rising aims the soul at triumph through testing: each crisis is an initiation in miniature, and Mercury as esoteric ruler promises that the illumined mind is the weapon. The growth direction is from fighting life to being transformed by it — emerging from each battle with less buried, and more light." },
+
+        { id:"sagittarius", name:"Sagittarius", glyph:"♐", element:"Fire", cross:"Mutable",
+          rays:"4, 5 and 6", rayNames:"Harmony through Conflict (4), Concrete Knowledge (5) and Devotion (6)",
+          ord:"Jupiter", eso:"the Earth", hier:"Mars",
+          keynote:"I see the goal. I reach that goal and then I see another.",
+          keyword:"one-pointed direction, aspiration, and the next horizon",
+          labour:{ n:"IX", roman:"Labour IX", title:"Killing the Stymphalian Birds",
+            theme:"The man-eating birds are cruel words, harmful gossip, and destructive thought let loose from the marsh — they ravage the countryside while their source stays hidden in the mire.",
+            task:"Silence harmful speech and thought at the source. What we say and think flies further than we know; flush it out and end it." },
+          sun:"A Sagittarius Sun integrates the personality through direction: the archer needs a target, and life organises itself around goals, journeys, and the search for meaning. The equipment is aspiration, honesty, and range; the problem is restlessness — reaching each goal only to abandon it for the next, and arrows of blunt speech loosed without aim.",
+          moon:"The Moon in Sagittarius is an old pattern of escape forward: inherited restlessness, exaggeration, and the habit of leaving — a place, a commitment, a feeling — for the next horizon. It can also carry dogma absorbed early and never examined. The work is aim: staying long enough for one true target to be actually reached.",
+          rising:"Sagittarius rising sets the soul's purpose as directed aspiration that never finally arrives — goal after goal, each one real. Its esoteric ruler is the Earth itself, which in Bailey's scheme grounds the vision: growth means embodying the ideal in actual life, letting the far horizon discipline the present step." },
+
+        { id:"capricorn", name:"Capricorn", glyph:"♑", element:"Earth", cross:"Cardinal",
+          rays:"1, 3 and 7", rayNames:"Will/Power (1), Active Intelligence (3) and Ceremonial Order (7)",
+          ord:"Saturn", eso:"Saturn", hier:"Venus",
+          keynote:"Lost am I in light supernal, yet on that light I turn my back.",
+          keyword:"ambition, initiation, and the mountaintop",
+          labour:{ n:"X", roman:"Labour X", title:"The Slaying of Cerberus",
+            theme:"Hercules descends into the underworld, masters the three-headed guardian of the depths, and — the point of the labour — brings up and liberates what was held below.",
+            task:"Descend into your own depths without flinching, master what guards them, and return carrying something that frees others too." },
+          sun:"A Capricorn Sun integrates the personality through ambition, structure, and sustained climb: this is the sign of the mountaintop reached by effort. The equipment is discipline, realism, and endurance; the problem is the climb become an end in itself — rigidity, work without joy, and worth measured only by altitude. Saturn rules this sign at both personality and soul level in Bailey's table: the lessons are karmic, earned, and non-negotiable.",
+          moon:"The Moon in Capricorn is the prison of old duty: inherited fear, emotional reserve, and the belief laid down early that love must be earned by achievement. It is a heavy Moon — the past as a mountain of obligation. The release is not irresponsibility; it is discovering that the mountain can be climbed with a lighter heart, and that rest is not failure.",
+          rising:"Capricorn rising aims the soul at initiation: the mountaintop of light supernal — and then Bailey's startling turn, turning the back on that light to serve those still climbing. Venus as hierarchical ruler hints at what waits at the summit: not power, but love. Growth runs from ambition, through mastery, to descent in service." },
+
+        { id:"aquarius", name:"Aquarius", glyph:"♒", element:"Air", cross:"Fixed",
+          rays:"5", rayNames:"Concrete Knowledge (5)",
+          ord:"Uranus (Saturn traditionally)", eso:"Jupiter", hier:"the Moon (veiling Uranus)",
+          keynote:"Water of life am I, poured forth for thirsty men.",
+          keyword:"group service, and the pouring forth of life for others",
+          labour:{ n:"XI", roman:"Labour XI", title:"The Cleansing of the Augean Stables",
+            theme:"The stables hold the accumulated filth of years, and Hercules cleans them not by shovelling but by diverting two rivers through them — a flood of living water doing in a day what labour could not do in years.",
+            task:"Let the waters of life — love, truth, group purpose — flush out what is stale and accumulated, in your own life and in the groups you serve." },
+          sun:"An Aquarius Sun integrates the personality through the group: friendship, networks, causes, and ideas ahead of their time. The equipment is originality and a genuine orientation to the whole; the problem is detachment — loving humanity while keeping actual humans at arm's length, or the contrarian reflex that mistakes opposition for independence.",
+          moon:"The Moon in Aquarius is an old pattern of distance: inherited detachment, eccentricity as armour, and early lessons that feeling is unsafe or unwelcome. The prison is a cool one — the observer who never quite joins. The work is incarnation of the feeling life: letting the water-bearer's jar be poured for particular, thirsty people, not only for mankind in general.",
+          rising:"Aquarius rising sets the soul's purpose as world service: the water of life poured forth. Its esoteric ruler Jupiter — Bailey calls Jupiter's Aquarian expression expansive, inclusive love — widens everything the personality touches toward the group. Growth means becoming a channel: the more that flows through, the less that stagnates." },
+
+        { id:"pisces", name:"Pisces", glyph:"♓", element:"Water", cross:"Mutable",
+          rays:"2 and 6", rayNames:"Love-Wisdom (2) and Devotion (6)",
+          ord:"Jupiter (Neptune in modern use)", eso:"Pluto", hier:"Pluto",
+          keynote:"I leave the Father's home and turning back, I save.",
+          keyword:"compassion, sacrifice, and the end of the cycle",
+          labour:{ n:"XII", roman:"Labour XII", title:"The Capture of the Red Cattle of Geryon",
+            theme:"The final labour is a rescue: Hercules crosses to a distant island, overcomes the monster and its two-headed dog, and drives the red cattle — the herd of human souls, in Bailey's reading — home to the sacred city.",
+            task:"Complete the cycle in compassion: go to where the lost and suffering are, and bring them home. The last labour is not for oneself at all." },
+          sun:"A Pisces Sun integrates the personality through sensitivity and surrender: the boundaries are porous, the feeling life enormous, and life is organised around compassion, imagination, or escape — Pisces always offers both doors. The equipment is empathy and devotion; the problem is dissolution: drifting, martyrdom, and losing the self that was meant to be the instrument.",
+          moon:"The Moon in Pisces is the prison of the deep past: inherited sorrow, psychic sensitivity, and old patterns of victimhood, addiction, or escape absorbed before they could be chosen. Bailey treats this Moon as carrying the sum of the whole long past. The release is Pluto's — esoteric ruler of this sign — a clean death of the pattern: not suppressing the sensitivity, but ending its rule.",
+          rising:"Pisces rising aims the soul at the final keynote of the zodiac: leaving the Father's home and turning back to save. The purpose is compassion in action — the medium becoming the mediator, sensitivity become service. With Pluto ruling esoterically, the growth path always involves surrender of the personal life so that a larger life can work through it." }
+      ];
+
+      var PLANETS = [
+        { id:"mercury", name:"Mercury", glyph:"☿", fn:"the illumined mind and the messenger between soul and personality", rx:true,
+          note:"In Bailey's system Mercury is the great hinge planet: esoteric ruler of Aries and Scorpio, orthodox ruler of Gemini and Virgo. Where Mercury sits shows how the mind can be trained to govern impulse rather than serve it." },
+        { id:"venus", name:"Venus", glyph:"♀", fn:"right relationship, values, and intelligent love", rx:true,
+          note:"Venus is the esoteric ruler of Gemini, so its placement colours the soul's work of relating opposites. Retrograde, its lessons turn inward: values and love are periodically withdrawn, re-examined, and re-chosen on one's own terms." },
+        { id:"mars", name:"Mars", glyph:"♂", fn:"desire, drive, and the energy that fights life's battles", rx:true,
+          note:"Mars is the orthodox ruler of Aries and co-ruler of Scorpio. Its sign shows the style of the person's drive — where the fighting energy goes, and what it is spent on." },
+        { id:"jupiter", name:"Jupiter", glyph:"♃", fn:"expansion, inclusion, and love-wisdom in expression", rx:true,
+          note:"Jupiter is the esoteric ruler of Aquarius and hierarchical ruler of Virgo. Its placement shows where life widens — and where the person can most naturally serve the group by connecting and explaining." },
+        { id:"saturn", name:"Saturn", glyph:"♄", fn:"discipline, karma, and opportunity presenting as limitation", rx:true,
+          note:"Bailey calls Saturn the planet of opportunity: its sign and house mark where life applies pressure, and where — precisely because of the pressure — the real growth is available. Retrograde, the discipline is self-imposed and worked out inwardly before it shows outwardly." },
+        { id:"uranus", name:"Uranus", glyph:"♅", fn:"awakening, occult order, and the breaking of old forms", rx:false,
+          note:"Uranus is the esoteric ruler of Libra and hierarchical ruler of Aries — the energy that shatters a pattern so a truer order can appear." },
+        { id:"neptune", name:"Neptune", glyph:"♆", fn:"mystical sensitivity, devotion, and the dissolution of boundaries", rx:false,
+          note:"Neptune is the esoteric ruler of Cancer. Its placement shows where sensitivity runs deepest — and where the line between inspiration and illusion must be learned." },
+        { id:"pluto", name:"Pluto", glyph:"♇", fn:"death and rebirth — the destruction of what blocks the soul", rx:false,
+          note:"Pluto is the esoteric ruler of Pisces. Its sign marks the generation's underworld lesson, and personally, where a clean ending makes a beginning possible." }
+      ];
+
+      function signById(id){ for (var i=0;i<SIGNS.length;i++) if (SIGNS[i].id===id) return SIGNS[i]; return null; }
+      function planetById(id){ for (var i=0;i<PLANETS.length;i++) if (PLANETS[i].id===id) return PLANETS[i]; return null; }
+      function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+      /* ---------- Populate form ---------- */
+      function signOptions(includeBlank, blankLabel){
+        var h = includeBlank ? '<option value="">'+esc(blankLabel||"— not known —")+'</option>' : '<option value="">— choose a sign —</option>';
+        SIGNS.forEach(function(s){ h += '<option value="'+s.id+'">'+s.glyph+' '+s.name+'</option>'; });
+        return h;
+      }
+      document.querySelectorAll(".sign-select").forEach(function(sel){ sel.innerHTML = signOptions(true); });
+      document.getElementById("sunSign").innerHTML = signOptions(false);
+      document.getElementById("moonSign").innerHTML = signOptions(false);
+      document.getElementById("risingSign").innerHTML = signOptions(false);
+
+      var pg = document.getElementById("planetGrid");
+      PLANETS.forEach(function(p){
+        var cell = document.createElement("div");
+        cell.className = "planet-cell";
+        cell.innerHTML =
+          '<div class="sign-row"><div><label for="'+p.id+'Sign">'+p.glyph+' '+p.name+'</label>'+
+          '<select id="'+p.id+'Sign">'+signOptions(true)+'</select></div>'+
+          '<div class="deg"><label for="'+p.id+'Deg">Deg</label><input type="number" id="'+p.id+'Deg" min="0" max="29" placeholder="–" /></div></div>'+
+          (p.rx ? '<div class="rx-row"><input type="checkbox" id="'+p.id+'Rx" /><label for="'+p.id+'Rx">Retrograde (℞)</label></div>' : '');
+        pg.appendChild(cell);
+      });
+
+      /* ---------- Reference grid ---------- */
+      var rg = document.getElementById("refGrid");
+      SIGNS.forEach(function(s){
+        var d = document.createElement("div");
+        d.className = "ref-card";
+        d.innerHTML = '<div class="rc-head"><span class="rc-glyph">'+s.glyph+'</span><h3>'+s.name+'</h3></div>'+
+          '<dl>'+
+          '<dt>Rays: </dt><dd>'+esc(s.rayNames)+'</dd>'+
+          '<dt>Cross: </dt><dd>'+s.cross+' · '+s.element+'</dd>'+
+          '<dt>Orthodox ruler: </dt><dd>'+esc(s.ord)+'</dd>'+
+          '<dt>Esoteric ruler: </dt><dd>'+esc(s.eso)+'</dd>'+
+          '<dt>Hierarchical ruler: </dt><dd>'+esc(s.hier)+'</dd>'+
+          '<dt>Labour: </dt><dd>'+esc(s.labour.title)+' ('+s.labour.roman+')</dd>'+
+          '</dl>'+
+          '<p style="margin:7px 0 0;font-style:italic;font-family:\'Cormorant Garamond\',serif;font-size:1.02rem;color:var(--gold-deep);">“'+esc(s.keynote)+'”</p>';
+        rg.appendChild(d);
+      });
+
+      /* ---------- Helpers ---------- */
+      function degVal(id){
+        var v = document.getElementById(id).value;
+        if (v === "" || v === null) return null;
+        var n = parseInt(v, 10);
+        if (isNaN(n) || n < 0 || n > 29) return null;
+        return n;
+      }
+      function degreeNote(deg, kind){
+        if (deg === null) return "";
+        if (deg <= 4) return " At "+deg+"° — the very threshold of the sign — the expression is fresh and untested: for the "+kind+", a new impulse not yet worn into habit.";
+        if (deg <= 13) return " At "+deg+"°, in the sign's first half, the quality is still being actively learned and asserted.";
+        if (deg <= 21) return " At "+deg+"°, in the sign's mature middle, the quality is established and works at full strength.";
+        return " At "+deg+"° — a late degree — the quality is seasoned and ingrained: for good or ill, this is an old, well-worn expression of the sign, not a new one.";
+      }
+      function placementText(p, sign, rx){
+        var t = p.fn.charAt(0).toUpperCase()+p.fn.slice(1)+", coloured by "+sign.name+"'s "+sign.keyword+". ";
+        t += p.note;
+        if (rx) t += " Shown retrograde in this chart, which turns the whole function inward for periodic review.";
+        return t;
+      }
+
+      /* ---------- Wheel ---------- */
+      function buildWheel(sun, moon, rising, planets){
+        var cx=130, cy=130, rO=124, rI=88;
+        var svg = '<svg width="260" height="260" viewBox="0 0 260 260" role="img" aria-label="Chart wheel showing the three core placements">';
+        svg += '<circle cx="'+cx+'" cy="'+cy+'" r="'+rO+'" fill="var(--surface2)" stroke="var(--line-strong)" stroke-width="1.5"/>';
+        svg += '<circle cx="'+cx+'" cy="'+cy+'" r="'+rI+'" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>';
+        SIGNS.forEach(function(s, i){
+          var a0 = (i*30 - 90) * Math.PI/180, aMid = ((i*30+15) - 90) * Math.PI/180;
+          var x1 = cx + rI*Math.cos(a0), y1 = cy + rI*Math.sin(a0);
+          var x2 = cx + rO*Math.cos(a0), y2 = cy + rO*Math.sin(a0);
+          svg += '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="var(--line)" stroke-width="1"/>';
+          var gx = cx + ((rO+rI)/2)*Math.cos(aMid), gy = cy + ((rO+rI)/2)*Math.sin(aMid);
+          svg += '<text x="'+gx.toFixed(1)+'" y="'+(gy+6).toFixed(1)+'" text-anchor="middle" font-size="16" fill="var(--gold-deep)">'+s.glyph+'</text>';
+        });
+        function marker(sign, deg, glyph, color, rr){
+          if (!sign) return "";
+          var idx = SIGNS.indexOf(sign);
+          var ang = ((idx*30 + (deg===null?15:deg)) - 90) * Math.PI/180;
+          var x = cx + rr*Math.cos(ang), y = cy + rr*Math.sin(ang);
+          return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="13" fill="'+color+'"/>'+
+                 '<text x="'+x.toFixed(1)+'" y="'+(y+5.5).toFixed(1)+'" text-anchor="middle" font-size="13" fill="#fff">'+glyph+'</text>';
+        }
+        svg += marker(sun.sign, sun.deg, "☉", "#b45309", 62);
+        svg += marker(moon.sign, moon.deg, "☽", "#475569", 62);
+        svg += marker(rising.sign, rising.deg, "↑", "#0f766e", 62);
+        planets.forEach(function(pl){ if (pl.sign) svg += marker(pl.sign, pl.deg, pl.planet.glyph, "#8a7a4d", 34); });
+        svg += '<circle cx="'+cx+'" cy="'+cy+'" r="17" fill="var(--gold-soft)" stroke="var(--line-strong)" stroke-width="1"/>';
+        svg += '<text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" font-size="13" fill="var(--gold-deep)">✦</text>';
+        svg += '</svg>';
+        return svg;
+      }
+
+      /* ---------- Generate ---------- */
+      var lastText = "", lastName = "reading";
+
+      function getCore(prefix){
+        var sel = document.getElementById(prefix+"Sign");
+        return { sign: sel.value ? signById(sel.value) : null, deg: degVal(prefix+"Deg") };
+      }
+
+      document.getElementById("chartForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        generate();
+      });
+
+      function generate(){
+        var name = document.getElementById("fName").value.trim();
+        var birth = document.getElementById("fBirth").value;
+        var bTime = document.getElementById("fTime").value;
+        var bTimeUnknown = document.getElementById("fTimeUnknown").checked;
+        var place = document.getElementById("fPlace").value.trim();
+        var sun = getCore("sun"), moon = getCore("moon"), rising = getCore("rising");
+        var err = document.getElementById("formError");
+        if (!sun.sign || !moon.sign || !rising.sign){ err.classList.add("show"); err.scrollIntoView({behavior:"smooth", block:"center"}); return; }
+        err.classList.remove("show");
+
+        var mcSel = document.getElementById("mcSign").value;
+        var mc = mcSel ? signById(mcSel) : null;
+
+        var planets = PLANETS.map(function(p){
+          var sel = document.getElementById(p.id+"Sign").value;
+          return { planet:p, sign: sel ? signById(sel) : null, deg: degVal(p.id+"Deg"),
+                   rx: p.rx ? document.getElementById(p.id+"Rx").checked : false };
+        }).filter(function(x){ return x.sign; });
+
+        var displayName = name || "Unnamed chart";
+        lastName = (name || "bailey-reading").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"") || "bailey-reading";
+
+        function degStr(c){ return c.deg!==null ? " " + c.deg + "°" : ""; }
+        function fmtBirth(){
+          if (!birth) return "";
+          var parts = birth.split("-");
+          var d = new Date(parseInt(parts[0],10), parseInt(parts[1],10)-1, parseInt(parts[2],10));
+          var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+          return months[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear();
+        }
+        function fmtTime(){
+          if (!bTime || bTimeUnknown) return "";
+          var tp = bTime.split(":");
+          var hh = parseInt(tp[0],10), mm = tp[1];
+          var ap = hh >= 12 ? "p.m." : "a.m.";
+          var h12 = hh % 12; if (h12 === 0) h12 = 12;
+          return h12+":"+mm+" "+ap;
+        }
+        function bornLine(){
+          if (!fmtBirth()) return "";
+          return fmtBirth() + (fmtTime() ? " at "+fmtTime() : (bTimeUnknown ? " (birth time unknown — rising sign estimated from midday)" : ""));
+        }
+
+        /* Ray tally from the core three */
+        var rayCount = {};
+        [sun.sign, moon.sign, rising.sign].forEach(function(s){
+          s.rays.split(" and ").join(",").split(",").forEach(function(r){
+            r = r.trim(); if (r) rayCount[r] = (rayCount[r]||0)+1;
+          });
+        });
+        var rayNamesMap = {"1":"Will / Power","2":"Love-Wisdom","3":"Active Intelligence","4":"Harmony through Conflict","5":"Concrete Knowledge","6":"Devotion / Idealism","7":"Ceremonial Order"};
+        var rayList = Object.keys(rayCount).sort().map(function(r){ return "Ray "+r+" — "+rayNamesMap[r]+(rayCount[r]>1 ? " (×"+rayCount[r]+")" : ""); });
+
+        var sameSunMoon = sun.sign.id === moon.sign.id;
+        var sameSunRising = sun.sign.id === rising.sign.id;
+
+        var html = "";
+        var text = "";
+        function T(s){ text += s + "\n"; }
+
+        /* Header */
+        html += '<div class="r-head"><h2>'+esc(displayName)+'</h2>'+
+          '<p class="for-line">An esoteric reading in the framework of Alice Bailey'+(bornLine() ? " · Born "+esc(bornLine()) : "")+(place ? " · "+esc(place) : "")+'</p>'+
+          '<div class="chips">'+
+          '<span class="chip">☉ Sun in '+sun.sign.name+degStr(sun)+'</span>'+
+          '<span class="chip">☽ Moon in '+moon.sign.name+degStr(moon)+'</span>'+
+          '<span class="chip">↑ '+rising.sign.name+' rising'+degStr(rising)+'</span>'+
+          (mc ? '<span class="chip">MC in '+mc.name+'</span>' : '')+
+          '</div></div>';
+        T("A BAILEY ESOTERIC ASTROLOGY READING — "+displayName.toUpperCase());
+        if (bornLine()) T("Born "+bornLine()+(place ? " · "+place : ""));
+        T("Sun in "+sun.sign.name+degStr(sun)+" · Moon in "+moon.sign.name+degStr(moon)+" · "+rising.sign.name+" rising"+degStr(rising)+(mc ? " · MC in "+mc.name : ""));
+        T("");
+
+        /* Wheel */
+        html += '<div class="wheel-wrap">'+ buildWheel(sun, moon, rising, planets) +
+          '<div class="wheel-legend"><h3>The chart at a glance</h3><ul>'+
+          '<li><strong>☉ Sun in '+sun.sign.name+'</strong> — '+sun.sign.cross+' Cross · Rays '+sun.sign.rays+'</li>'+
+          '<li><strong>☽ Moon in '+moon.sign.name+'</strong> — '+moon.sign.cross+' Cross · Rays '+moon.sign.rays+'</li>'+
+          '<li><strong>↑ '+rising.sign.name+' rising</strong> — '+rising.sign.cross+' Cross · Rays '+rising.sign.rays+'</li>'+
+          '<li>Bailey groups the signs by three Crosses: the <strong>Mutable</strong> Cross of experience, the <strong>Fixed</strong> Cross of the disciple, and the <strong>Cardinal</strong> Cross of initiation. Where the core three fall shows where this life is being lived.</li>'+
+          '</ul></div></div>';
+        if (calcNoteText){
+          html += '<div class="card"><h3>About these calculated placements</h3><p>'+esc(calcNoteText)+'</p></div>';
+          T("ABOUT THESE CALCULATED PLACEMENTS");
+          T(calcNoteText);
+          T("");
+        }
+
+        /* Headline */
+        var headline;
+        if (sameSunMoon){
+          headline = "The headline of this chart is that <strong>Sun and Moon are both in "+sun.sign.name+"</strong> — the battleground and the toolkit are the same sign. The personality's present equipment and the past's ingrained pattern speak with one voice, so the sign's shadow is unusually strong and its gift unusually available. The way out is the rising sign: <strong>"+rising.sign.name+"</strong> supplies the quality "+sun.sign.name+" cannot give itself.";
+        } else if (sameSunRising){
+          headline = "The headline of this chart is that the <strong>Sun sign and rising sign are both "+sun.sign.name+"</strong> — personality and soul purpose pull in the same direction, giving the life an unusual single-mindedness. The counterweight is the Moon in <strong>"+moon.sign.name+"</strong>: the past pattern that must be recognised, or the single direction becomes a rut.";
+        } else {
+          headline = "Three different signs carry this chart: a <strong>"+sun.sign.name+"</strong> personality, working against a <strong>"+moon.sign.name+"</strong> past, in service of a <strong>"+rising.sign.name+"</strong> purpose. In Bailey's reading the tension between the three is not a flaw — it is the engine. The Moon shows what pulls backward, the Sun shows the equipment in hand, and the Ascendant shows which way is forward.";
+        }
+        html += '<div class="card headline-card"><h3>The headline</h3><p>'+headline+'</p>'+
+          '<div class="meta-grid">'+
+          '<div class="meta"><span class="k">Rays through the core three</span><span class="v">'+esc(rayList.join(" · "))+'</span></div>'+
+          '<div class="meta"><span class="k">Crosses involved</span><span class="v">'+esc([sun.sign.cross, moon.sign.cross, rising.sign.cross].filter(function(v,i,a){return a.indexOf(v)===i;}).join(", "))+'</span></div>'+
+          '</div></div>';
+        T("THE HEADLINE");
+        T(headline.replace(/<[^>]+>/g,""));
+        T("");
+
+        /* Core card builder */
+        function coreCard(cls, glyph, title, c, bodyKey, rulerKey, rulerLabel){
+          var s = c.sign;
+          var h = '<div class="card '+cls+'"><h3>'+glyph+' '+title+' — '+s.name+degStr(c)+'</h3>'+
+            '<p class="tagline">“'+esc(s.keynote)+'”</p>'+
+            '<p>'+esc(s[bodyKey])+esc(degreeNote(c.deg, title.split(" ")[0].toLowerCase()))+'</p>'+
+            '<div class="meta-grid">'+
+            '<div class="meta"><span class="k">Rays</span><span class="v">'+esc(s.rayNames)+'</span></div>'+
+            '<div class="meta"><span class="k">Cross · Element</span><span class="v">'+s.cross+' · '+s.element+'</span></div>'+
+            '<div class="meta"><span class="k">'+rulerLabel+'</span><span class="v">'+esc(s[rulerKey])+'</span></div>'+
+            '<div class="meta"><span class="k">Labour</span><span class="v">'+esc(s.labour.title)+'</span></div>'+
+            '</div></div>';
+          T(title.toUpperCase()+" — "+s.name.toUpperCase()+degStr(c));
+          T("Keynote: \""+s.keynote+"\"");
+          T(s[bodyKey] + degreeNote(c.deg, title.split(" ")[0].toLowerCase()));
+          T("Rays: "+s.rayNames+" · Cross: "+s.cross+" · "+rulerLabel+": "+s[rulerKey]);
+          T("");
+          return h;
+        }
+        html += coreCard("sun-card","☉","Sun sign · the personality", sun, "sun", "ord", "Orthodox ruler");
+        html += coreCard("moon-card","☽","Moon sign · the prison of the soul", moon, "moon", "ord", "Orthodox ruler");
+        html += coreCard("rising-card","↑","Rising sign · the soul's purpose", rising, "rising", "eso", "Esoteric ruler");
+
+        /* The hinge */
+        var hingePlanet = planets.filter(function(x){ return x.planet.name.replace("the ","").toLowerCase() === rising.sign.eso.replace("the ","").split(" ")[0].toLowerCase(); })[0];
+        var hinge = "Bailey's system turns on the rulers. The rising sign "+rising.sign.name+" is governed esoterically by <strong>"+esc(rising.sign.eso)+"</strong> — so that planet's placement is the hinge between personality and soul in this chart. ";
+        if (hingePlanet){
+          hinge += "Here, "+hingePlanet.planet.name+" falls in <strong>"+hingePlanet.sign.name+"</strong>"+(hingePlanet.deg!==null?" at "+hingePlanet.deg+"°":"")+", which colours the soul's work with "+hingePlanet.sign.name+"'s "+hingePlanet.sign.keyword+". ";
+        } else {
+          hinge += "If you add that planet's sign below in a fuller chart, this is the first place to look. ";
+        }
+        hinge += "Likewise, "+sun.sign.name+"'s esoteric ruler is <strong>"+esc(sun.sign.eso)+"</strong>: the route by which the "+sun.sign.name+" personality itself can be lifted from its ordinary expression ("+esc(sun.sign.ord)+", its orthodox ruler) toward its soul expression.";
+        html += '<div class="card"><h3>The hinge — rulers</h3><p>'+hinge+'</p></div>';
+        T("THE HINGE — RULERS");
+        T(hinge.replace(/<[^>]+>/g,""));
+        T("");
+
+        /* Supporting placements */
+        if (planets.length || mc){
+          var ph = '<div class="card"><h3>Supporting placements</h3>';
+          T("SUPPORTING PLACEMENTS");
+          planets.forEach(function(x){
+            var line = placementText(x.planet, x.sign, x.rx);
+            ph += '<div class="placement"><span class="p-head">'+x.planet.glyph+' '+x.planet.name+' in '+x.sign.name+(x.deg!==null?" "+x.deg+"°":"")+(x.rx?" ℞":"")+'</span><p>'+esc(line)+'</p></div>';
+            T(x.planet.name+" in "+x.sign.name+(x.deg!==null?" "+x.deg+"°":"")+(x.rx?" (retrograde)":"")+": "+line);
+          });
+          if (mc){
+            var mcLine = "The Midheaven in "+mc.name+" points the vocation and public direction toward "+mc.keyword+". Its orthodox ruler is "+mc.ord+" and its esoteric ruler "+mc.eso+" — in Bailey's terms, a career that begins as personal ambition can mature into the soul's chosen field of service when the esoteric ruler's quality leads.";
+            ph += '<div class="placement"><span class="p-head">MC Midheaven in '+mc.name+'</span><p>'+esc(mcLine)+'</p></div>';
+            T("Midheaven in "+mc.name+": "+mcLine);
+          }
+          ph += '</div>';
+          html += ph;
+          T("");
+        }
+
+        /* Labours */
+        var labours = [
+          { which:"Sun · "+sun.sign.name, s: sun.sign },
+          { which:"Moon · "+moon.sign.name, s: moon.sign },
+          { which:"Rising · "+rising.sign.name, s: rising.sign }
+        ];
+        var seen = {}, labourCards = "";
+        labours.forEach(function(l){
+          labourCards += '<div class="labour"><span class="which">'+esc(l.which)+'</span><div class="num">'+l.s.labour.n+'</div><h4>'+esc(l.s.labour.title)+'</h4><p>'+esc(l.s.labour.theme)+'</p><p><strong>The task:</strong> '+esc(l.s.labour.task)+'</p></div>';
+        });
+        html += '<div class="card"><h3>The Labours of Hercules</h3><p>In <em>The Labours of Hercules</em>, Bailey reads each labour as the soul\'s test in one sign. These are the three labours this chart sets — for the personality, for the past pattern, and for the soul\'s purpose:</p><div class="labour-grid">'+labourCards+'</div></div>';
+        T("THE LABOURS OF HERCULES");
+        labours.forEach(function(l){ T(l.s.labour.roman+" ("+l.which+") — "+l.s.labour.title+": "+l.s.labour.theme+" The task: "+l.s.labour.task); });
+        T("");
+
+        /* One-line synthesis */
+        var oneLine = "A "+sun.sign.name+" personality, carrying a "+moon.sign.name+" past, learning to let a "+rising.sign.name+" soul lead — "+sun.sign.keyword.split(",")[0]+" steadily converted, through "+rising.sign.eso+"'s work, into "+rising.sign.keyword+".";
+        html += '<div class="one-line"><span class="lbl">The reading in one line</span><p>'+esc(oneLine)+'</p></div>';
+        html += '<div class="card"><h3>How to sit with this reading</h3><p>Bailey\'s own instruction was to hold the three points together and watch them over time, not to act on any single line. The Moon sign describes a pattern to <em>notice</em> when it runs; the Sun sign describes equipment to <em>use deliberately</em>; the rising sign describes a quality to <em>practise</em>, especially when it feels least natural. Where the rising sign\'s labour and the Moon\'s labour seem to contradict each other is usually where the real work of the chart is happening.</p></div>';
+        T("IN ONE LINE");
+        T(oneLine);
+        T("");
+        T("Generated with the framework of Alice Bailey's Esoteric Astrology (1951) and The Labours of Hercules. An interpretive reading in her system — a prompt for reflection, not a prediction.");
+
+        lastText = text;
+        var r = document.getElementById("reading");
+        r.innerHTML = html;
+        r.classList.add("show");
+        document.getElementById("readingEmpty").style.display = "none";
+        document.getElementById("actionRow").style.display = "flex";
+        r.scrollIntoView({behavior:"smooth", block:"start"});
+      }
+
+      /* ================= BIRTH-DETAILS CALCULATOR =================
+         Positions are computed in the page from the JPL approximate Keplerian
+         elements (valid 1800–2050) plus a standard lunar series. Typical
+         accuracy is within about a degree — ample for sign placements, and
+         anything near a sign boundary is flagged after calculating. */
+      var calcNoteText = "";
+
+      /* [name, latitude, longitude, IANA time zone] */
+      var CITIES = [
+        ["Winterset, Iowa, USA",41.3356,-94.0139,"America/Chicago"],
+        ["Des Moines, Iowa, USA",41.5868,-93.6250,"America/Chicago"],
+        ["Ames, Iowa, USA",42.0308,-93.6319,"America/Chicago"],
+        ["Iowa City, Iowa, USA",41.6611,-91.5302,"America/Chicago"],
+        ["Cedar Rapids, Iowa, USA",41.9779,-91.6656,"America/Chicago"],
+        ["Davenport, Iowa, USA",41.5236,-90.5776,"America/Chicago"],
+        ["Sioux City, Iowa, USA",42.4963,-96.4049,"America/Chicago"],
+        ["Waterloo, Iowa, USA",42.4928,-92.3426,"America/Chicago"],
+        ["Chicago, Illinois, USA",41.8781,-87.6298,"America/Chicago"],
+        ["Springfield, Illinois, USA",39.7817,-89.6501,"America/Chicago"],
+        ["Minneapolis, Minnesota, USA",44.9778,-93.2650,"America/Chicago"],
+        ["St. Paul, Minnesota, USA",44.9537,-93.0900,"America/Chicago"],
+        ["Rochester, Minnesota, USA",44.0121,-92.4802,"America/Chicago"],
+        ["Duluth, Minnesota, USA",46.7867,-92.1005,"America/Chicago"],
+        ["Kansas City, Missouri, USA",39.0997,-94.5786,"America/Chicago"],
+        ["St. Louis, Missouri, USA",38.6270,-90.1994,"America/Chicago"],
+        ["Omaha, Nebraska, USA",41.2565,-95.9345,"America/Chicago"],
+        ["Lincoln, Nebraska, USA",40.8136,-96.7026,"America/Chicago"],
+        ["Wichita, Kansas, USA",37.6872,-97.3301,"America/Chicago"],
+        ["Milwaukee, Wisconsin, USA",43.0389,-87.9065,"America/Chicago"],
+        ["Madison, Wisconsin, USA",43.0731,-89.4012,"America/Chicago"],
+        ["Fargo, North Dakota, USA",46.8772,-96.7898,"America/Chicago"],
+        ["Sioux Falls, South Dakota, USA",43.5460,-96.7313,"America/Chicago"],
+        ["Memphis, Tennessee, USA",35.1495,-90.0490,"America/Chicago"],
+        ["Little Rock, Arkansas, USA",34.7465,-92.2896,"America/Chicago"],
+        ["New York City, New York, USA",40.7128,-74.0060,"America/New_York"],
+        ["Buffalo, New York, USA",42.8864,-78.8784,"America/New_York"],
+        ["Boston, Massachusetts, USA",42.3601,-71.0589,"America/New_York"],
+        ["Philadelphia, Pennsylvania, USA",39.9526,-75.1652,"America/New_York"],
+        ["Pittsburgh, Pennsylvania, USA",40.4406,-79.9959,"America/New_York"],
+        ["Washington, DC, USA",38.9072,-77.0369,"America/New_York"],
+        ["Baltimore, Maryland, USA",39.2904,-76.6122,"America/New_York"],
+        ["Richmond, Virginia, USA",37.5407,-77.4360,"America/New_York"],
+        ["Charlotte, North Carolina, USA",35.2271,-80.8431,"America/New_York"],
+        ["Raleigh, North Carolina, USA",35.7796,-78.6382,"America/New_York"],
+        ["Atlanta, Georgia, USA",33.7490,-84.3880,"America/New_York"],
+        ["Miami, Florida, USA",25.7617,-80.1918,"America/New_York"],
+        ["Orlando, Florida, USA",28.5383,-81.3792,"America/New_York"],
+        ["Jacksonville, Florida, USA",30.3322,-81.6557,"America/New_York"],
+        ["Tampa, Florida, USA",27.9506,-82.4572,"America/New_York"],
+        ["Columbus, Ohio, USA",39.9612,-82.9988,"America/New_York"],
+        ["Cleveland, Ohio, USA",41.4993,-81.6944,"America/New_York"],
+        ["Cincinnati, Ohio, USA",39.1031,-84.5120,"America/New_York"],
+        ["Indianapolis, Indiana, USA",39.7684,-86.1581,"America/Indiana/Indianapolis"],
+        ["Louisville, Kentucky, USA",38.2527,-85.7585,"America/Kentucky/Louisville"],
+        ["Nashville, Tennessee, USA",36.1627,-86.7816,"America/Chicago"],
+        ["Charleston, South Carolina, USA",32.7765,-79.9311,"America/New_York"],
+        ["Savannah, Georgia, USA",32.0809,-81.0912,"America/New_York"],
+        ["New Orleans, Louisiana, USA",29.9511,-90.0715,"America/Chicago"],
+        ["Houston, Texas, USA",29.7604,-95.3698,"America/Chicago"],
+        ["Dallas, Texas, USA",32.7767,-96.7970,"America/Chicago"],
+        ["Austin, Texas, USA",30.2672,-97.7431,"America/Chicago"],
+        ["San Antonio, Texas, USA",29.4241,-98.4936,"America/Chicago"],
+        ["Oklahoma City, Oklahoma, USA",35.4676,-97.5164,"America/Chicago"],
+        ["Denver, Colorado, USA",39.7392,-104.9903,"America/Denver"],
+        ["Phoenix, Arizona, USA",33.4484,-112.0740,"America/Phoenix"],
+        ["Tucson, Arizona, USA",32.2217,-110.9265,"America/Phoenix"],
+        ["Albuquerque, New Mexico, USA",35.0844,-106.6504,"America/Denver"],
+        ["Salt Lake City, Utah, USA",40.7608,-111.8910,"America/Denver"],
+        ["Boise, Idaho, USA",43.6150,-116.2023,"America/Boise"],
+        ["Billings, Montana, USA",45.7833,-108.5007,"America/Denver"],
+        ["Cheyenne, Wyoming, USA",41.1400,-104.8202,"America/Denver"],
+        ["Los Angeles, California, USA",34.0522,-118.2437,"America/Los_Angeles"],
+        ["San Francisco, California, USA",37.7749,-122.4194,"America/Los_Angeles"],
+        ["San Diego, California, USA",32.7157,-117.1611,"America/Los_Angeles"],
+        ["Sacramento, California, USA",38.5816,-121.4944,"America/Los_Angeles"],
+        ["San Jose, California, USA",37.3387,-121.8853,"America/Los_Angeles"],
+        ["Las Vegas, Nevada, USA",36.1699,-115.1398,"America/Los_Angeles"],
+        ["Portland, Oregon, USA",45.5152,-122.6784,"America/Los_Angeles"],
+        ["Seattle, Washington, USA",47.6062,-122.3321,"America/Los_Angeles"],
+        ["Spokane, Washington, USA",47.6588,-117.4260,"America/Los_Angeles"],
+        ["Anchorage, Alaska, USA",61.2181,-149.9003,"America/Anchorage"],
+        ["Honolulu, Hawaii, USA",21.3099,-157.8581,"Pacific/Honolulu"],
+        ["Detroit, Michigan, USA",42.3314,-83.0458,"America/Detroit"],
+        ["Toronto, Ontario, Canada",43.6532,-79.3832,"America/Toronto"],
+        ["Montreal, Quebec, Canada",45.5019,-73.5674,"America/Toronto"],
+        ["Vancouver, British Columbia, Canada",49.2827,-123.1207,"America/Vancouver"],
+        ["Calgary, Alberta, Canada",51.0447,-114.0719,"America/Edmonton"],
+        ["Winnipeg, Manitoba, Canada",49.8951,-97.1384,"America/Winnipeg"],
+        ["Mexico City, Mexico",19.4326,-99.1332,"America/Mexico_City"],
+        ["London, England, UK",51.5074,-0.1278,"Europe/London"],
+        ["Dublin, Ireland",53.3498,-6.2603,"Europe/Dublin"],
+        ["Paris, France",48.8566,2.3522,"Europe/Paris"],
+        ["Berlin, Germany",52.5200,13.4050,"Europe/Berlin"],
+        ["Munich, Germany",48.1351,11.5820,"Europe/Berlin"],
+        ["Amsterdam, Netherlands",52.3676,4.9041,"Europe/Amsterdam"],
+        ["Brussels, Belgium",50.8503,4.3517,"Europe/Brussels"],
+        ["Madrid, Spain",40.4168,-3.7038,"Europe/Madrid"],
+        ["Barcelona, Spain",41.3874,2.1686,"Europe/Madrid"],
+        ["Lisbon, Portugal",38.7223,-9.1393,"Europe/Lisbon"],
+        ["Rome, Italy",41.9028,12.4964,"Europe/Rome"],
+        ["Vienna, Austria",48.2082,16.3738,"Europe/Vienna"],
+        ["Zurich, Switzerland",47.3769,8.5417,"Europe/Zurich"],
+        ["Stockholm, Sweden",59.3294,18.0686,"Europe/Stockholm"],
+        ["Oslo, Norway",59.9139,10.7522,"Europe/Oslo"],
+        ["Copenhagen, Denmark",55.6761,12.5683,"Europe/Copenhagen"],
+        ["Helsinki, Finland",60.1699,24.9384,"Europe/Helsinki"],
+        ["Athens, Greece",37.9838,23.7275,"Europe/Athens"],
+        ["Warsaw, Poland",52.2297,21.0122,"Europe/Warsaw"],
+        ["Prague, Czechia",50.0755,14.4378,"Europe/Prague"],
+        ["Budapest, Hungary",47.4979,19.0402,"Europe/Budapest"],
+        ["Istanbul, Türkiye",41.0082,28.9784,"Europe/Istanbul"],
+        ["Moscow, Russia",55.7558,37.6173,"Europe/Moscow"],
+        ["Cairo, Egypt",30.0444,31.2357,"Africa/Cairo"],
+        ["Lagos, Nigeria",6.5244,3.3792,"Africa/Lagos"],
+        ["Nairobi, Kenya",-1.2921,36.8219,"Africa/Nairobi"],
+        ["Johannesburg, South Africa",-26.2041,28.0473,"Africa/Johannesburg"],
+        ["Mumbai, India",19.0760,72.8777,"Asia/Kolkata"],
+        ["Delhi, India",28.6139,77.2090,"Asia/Kolkata"],
+        ["Karachi, Pakistan",24.8608,67.0011,"Asia/Karachi"],
+        ["Dhaka, Bangladesh",23.8103,90.4125,"Asia/Dhaka"],
+        ["Bangkok, Thailand",13.7563,100.5018,"Asia/Bangkok"],
+        ["Singapore",1.3521,103.8198,"Asia/Singapore"],
+        ["Hong Kong",22.3193,114.1694,"Asia/Hong_Kong"],
+        ["Beijing, China",39.9042,116.4074,"Asia/Shanghai"],
+        ["Shanghai, China",31.2304,121.4737,"Asia/Shanghai"],
+        ["Taipei, Taiwan",25.0330,121.5654,"Asia/Taipei"],
+        ["Seoul, South Korea",37.5665,126.9780,"Asia/Seoul"],
+        ["Tokyo, Japan",35.6762,139.6503,"Asia/Tokyo"],
+        ["Osaka, Japan",34.6937,135.5023,"Asia/Tokyo"],
+        ["Manila, Philippines",14.5995,120.9842,"Asia/Manila"],
+        ["Jakarta, Indonesia",-6.2088,106.8456,"Asia/Jakarta"],
+        ["Sydney, Australia",-33.8688,151.2093,"Australia/Sydney"],
+        ["Melbourne, Australia",-37.8136,144.9631,"Australia/Melbourne"],
+        ["Brisbane, Australia",-27.4698,153.0251,"Australia/Brisbane"],
+        ["Perth, Australia",-31.9505,115.8605,"Australia/Perth"],
+        ["Auckland, New Zealand",-36.8485,174.7633,"Pacific/Auckland"],
+        ["São Paulo, Brazil",-23.5505,-46.6333,"America/Sao_Paulo"],
+        ["Rio de Janeiro, Brazil",-22.9068,-43.1729,"America/Sao_Paulo"],
+        ["Buenos Aires, Argentina",-34.6037,-58.3816,"America/Argentina/Buenos_Aires"],
+        ["Santiago, Chile",-33.4489,-70.6693,"America/Santiago"],
+        ["Lima, Peru",-12.0464,-77.0428,"America/Lima"],
+        ["Bogotá, Colombia",4.7100,-74.0721,"America/Bogota"],
+        ["Jerusalem, Israel",31.7683,35.2137,"Asia/Jerusalem"],
+        ["Dubai, UAE",25.2048,55.2708,"Asia/Dubai"],
+        ["Tehran, Iran",35.6892,51.3890,"Asia/Tehran"],
+        ["Reykjavík, Iceland",64.1466,-21.9426,"Atlantic/Reykjavik"]
+      ];
+
+      var cityListEl = document.getElementById("cityList");
+      CITIES.forEach(function(c){
+        var o = document.createElement("option");
+        o.value = c[0];
+        cityListEl.appendChild(o);
+      });
+
+      function findCity(q){
+        q = (q || "").trim().toLowerCase();
+        if (!q) return null;
+        var i, c;
+        for (i = 0; i < CITIES.length; i++) if (CITIES[i][0].toLowerCase() === q) return CITIES[i];
+        var hits = [];
+        for (i = 0; i < CITIES.length; i++){
+          c = CITIES[i][0].toLowerCase();
+          if (c.indexOf(q) === 0 || c.split(",")[0] === q) hits.push(CITIES[i]);
+        }
+        if (hits.length === 1) return hits[0];
+        hits = [];
+        for (i = 0; i < CITIES.length; i++) if (CITIES[i][0].toLowerCase().indexOf(q) !== -1) hits.push(CITIES[i]);
+        return hits.length === 1 ? hits[0] : null;
+      }
+
+      var placeInput = document.getElementById("fPlace");
+      placeInput.addEventListener("input", function(){
+        var info = document.getElementById("cityInfo");
+        var city = findCity(placeInput.value);
+        if (city){
+          info.textContent = "📍 " + Math.abs(city[1]).toFixed(2) + "° " + (city[1] >= 0 ? "N" : "S") + ", " + Math.abs(city[2]).toFixed(2) + "° " + (city[2] >= 0 ? "E" : "W") + " · " + city[3].replace(/_/g," ") + " — daylight saving is handled for the birth date.";
+          document.getElementById("calcLat").value = city[1];
+          document.getElementById("calcLon").value = city[2];
+        } else if (placeInput.value.trim()){
+          info.textContent = "That city isn't in the built-in list — open “Birth city not in the list?” below the Calculate button and add its latitude, longitude and UTC offset, and the calculation will use those.";
+        } else {
+          info.textContent = "";
+        }
+      });
+
+      /* ----- time zone: local wall time -> UTC ----- */
+      function tzOffsetMinutes(tz, utcDate){
+        var dtf = new Intl.DateTimeFormat("en-US", { timeZone: tz, year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false });
+        var parts = {};
+        dtf.formatToParts(utcDate).forEach(function(p){ parts[p.type] = p.value; });
+        var asUTC = Date.UTC(+parts.year, +parts.month - 1, +parts.day, (+parts.hour) % 24, +parts.minute, +parts.second);
+        return (asUTC - utcDate.getTime()) / 60000;
+      }
+      function localToUTCMs(y, mo, d, h, mi, tz){
+        var guess = Date.UTC(y, mo - 1, d, h, mi);
+        try {
+          var off = tzOffsetMinutes(tz, new Date(guess));
+          var utc = guess - off * 60000;
+          var off2 = tzOffsetMinutes(tz, new Date(utc));
+          if (off2 !== off) utc = guess - off2 * 60000;
+          return utc;
+        } catch(e){
+          return guess;
+        }
+      }
+
+      /* ----- ephemeris ----- */
+      function norm360(x){ x = x % 360; return x < 0 ? x + 360 : x; }
+      function norm180(x){ x = norm360(x); return x > 180 ? x - 360 : x; }
+      var D2R = Math.PI / 180, R2D = 180 / Math.PI;
+      /* JPL approximate elements: a, a-rate, e, e-rate, I, I-rate, L, L-rate, peri, peri-rate, node, node-rate */
+      var ELEMS = {
+        mercury:[0.38709927,0.00000037,0.20563593,0.00001906,7.00497902,-0.00594749,252.25032350,149472.67411175,77.45779628,0.16047689,48.33076593,-0.12534081],
+        venus:[0.72333566,0.00000390,0.00677672,-0.00004107,3.39467605,-0.00078890,181.97909950,58517.81538729,131.60246718,0.00268329,76.67984255,-0.27769418],
+        earth:[1.00000261,0.00000562,0.01671123,-0.00004392,-0.00001531,-0.01294668,100.46457166,35999.37244981,102.93768193,0.32327364,0,0],
+        mars:[1.52371034,0.00001847,0.09339410,0.00007882,1.84969142,-0.00813131,-4.55343205,19140.30268499,-23.94362959,0.44441088,49.55953891,-0.29257343],
+        jupiter:[5.20288700,-0.00011607,0.04838624,-0.00013253,1.30439695,-0.00183714,34.39644051,3034.74612775,14.72847983,0.21252668,100.47390909,0.20469106],
+        saturn:[9.53667594,-0.00125060,0.05386179,-0.00050991,2.48599187,0.00193609,49.95424423,1222.49362201,92.59887831,-0.41897216,113.66242448,-0.28867794],
+        uranus:[19.18916464,-0.00196176,0.04725744,-0.00004397,0.77263783,-0.00242939,313.23810451,428.48202785,170.95427630,0.40805281,74.01692503,0.04240589],
+        neptune:[30.06992276,0.00026291,0.00859048,0.00005105,1.77004347,0.00035372,-55.12002969,218.45945325,44.96476227,-0.32241464,131.78422574,-0.00508664],
+        pluto:[39.48211675,-0.00031596,0.24882730,0.00005170,17.14001206,0.00004818,238.92903833,145.20780515,224.06891629,-0.04062942,110.30393684,-0.01183482]
+      };
+      function helio(name, T){
+        var e = ELEMS[name];
+        var a = e[0] + e[1]*T, ecc = e[2] + e[3]*T, I = (e[4] + e[5]*T) * D2R,
+            L = norm360(e[6] + e[7]*T), peri = e[8] + e[9]*T, node = e[10] + e[11]*T;
+        var argPeri = (peri - node) * D2R, M = norm180(L - peri) * D2R;
+        var E = M + ecc * Math.sin(M) * (1 + ecc * Math.cos(M)), i;
+        for (i = 0; i < 8; i++) E = E - (E - ecc * Math.sin(E) - M) / (1 - ecc * Math.cos(E));
+        var xp = a * (Math.cos(E) - ecc), yp = a * Math.sqrt(1 - ecc*ecc) * Math.sin(E);
+        var cosN = Math.cos(node*D2R), sinN = Math.sin(node*D2R), cosI = Math.cos(I), sinI = Math.sin(I);
+        var cosW = Math.cos(argPeri), sinW = Math.sin(argPeri);
+        return [
+          (cosW*cosN - sinW*sinN*cosI)*xp + (-sinW*cosN - cosW*sinN*cosI)*yp,
+          (cosW*sinN + sinW*cosN*cosI)*xp + (-sinW*sinN + cosW*cosN*cosI)*yp,
+          (sinW*sinI)*xp + (cosW*sinI)*yp
+        ];
+      }
+      function planetLongitude(name, T){
+        if (name === "moon"){
+          var L0 = norm360(218.3165 + 481267.8813*T);
+          var D = norm360(297.8502 + 445267.1115*T) * D2R;
+          var M = norm360(357.5291 + 35999.0503*T) * D2R;
+          var Mp = norm360(134.9634 + 477198.8676*T) * D2R;
+          var F = norm360(93.2721 + 483202.0175*T) * D2R;
+          return norm360(L0 + 6.289*Math.sin(Mp) + 1.274*Math.sin(2*D - Mp) + 0.658*Math.sin(2*D)
+            + 0.214*Math.sin(2*Mp) - 0.186*Math.sin(M) - 0.114*Math.sin(2*F)
+            + 0.055*Math.sin(2*D + Mp) - 0.040*Math.sin(2*D - 2*Mp)
+            - 0.059*Math.sin(2*Mp - 2*D) - 0.057*Math.sin(2*D - M - Mp));
+        }
+        var p = helio(name === "sun" ? "earth" : name, T), x, y;
+        if (name === "sun"){ x = -p[0]; y = -p[1]; }
+        else { var e = helio("earth", T); x = p[0] - e[0]; y = p[1] - e[1]; }
+        return norm360(Math.atan2(y, x) * R2D);
+      }
+      function isRetrograde(name, JD){
+        var d = norm180(planetLongitude(name, (JD + 1 - 2451545)/36525) - planetLongitude(name, (JD - 1 - 2451545)/36525));
+        return d < 0;
+      }
+      function calcAngles(JD, lat, lon){
+        var T = (JD - 2451545) / 36525;
+        var gmst = norm360(280.46061837 + 360.98564736629 * (JD - 2451545) + 0.000387933*T*T - T*T*T/38710000);
+        var lst = norm360(gmst + lon);
+        var eps = (23.4392911 - (46.8150*T + 0.00059*T*T - 0.001813*T*T*T) / 3600) * D2R;
+        var ramc = lst * D2R, phi = lat * D2R;
+        var mc = norm360(Math.atan2(Math.sin(ramc), Math.cos(ramc) * Math.cos(eps)) * R2D);
+        var asc = norm360(Math.atan2(Math.cos(ramc), -(Math.sin(ramc) * Math.cos(eps) + Math.tan(phi) * Math.sin(eps))) * R2D);
+        return { asc: asc, mc: mc };
+      }
+      function lonParts(lon){
+        var s = SIGNS[Math.floor(lon / 30)];
+        return { sign: s, deg: Math.floor(lon % 30), frac: lon % 30 };
+      }
+
+      function calcFail(status, msg){
+        status.className = "calc-status show err";
+        status.textContent = msg;
+        status.scrollIntoView({ behavior:"smooth", block:"center" });
+      }
+
+      document.getElementById("btnCalc").addEventListener("click", function(){
+        var status = document.getElementById("calcStatus");
+        var dateVal = document.getElementById("fBirth").value;
+        if (!dateVal){ calcFail(status, "Enter the birth date first — the calculation needs the date, the time and the birth city."); return; }
+        var dp = dateVal.split("-");
+        var y = parseInt(dp[0],10), mo = parseInt(dp[1],10), d = parseInt(dp[2],10);
+        if (isNaN(y) || y < 1800 || y > 2050){ calcFail(status, "The built-in tables cover births from 1800 to 2050 — for a date outside that range, enter the placements from a printed chart instead."); return; }
+        var timeUnknown = document.getElementById("fTimeUnknown").checked;
+        var timeVal = document.getElementById("fTime").value;
+        if (!timeUnknown && !timeVal){ calcFail(status, "Enter the birth time — or tick “Birth time unknown” and the rising sign will be estimated from midday."); return; }
+        var hh = 12, mi = 0;
+        if (!timeUnknown){ var tp = timeVal.split(":"); hh = parseInt(tp[0],10); mi = parseInt(tp[1],10); }
+
+        var city = findCity(placeInput.value);
+        var lat, lon, utcMs, whereNote;
+        if (city){
+          lat = city[1]; lon = city[2];
+          utcMs = localToUTCMs(y, mo, d, hh, mi, city[3]);
+          whereNote = city[0] + " (" + city[3].replace(/_/g," ") + " — daylight saving applied for that date)";
+        } else {
+          lat = parseFloat(document.getElementById("calcLat").value);
+          lon = parseFloat(document.getElementById("calcLon").value);
+          var off = parseFloat(document.getElementById("calcOffset").value);
+          if (isNaN(lat) || isNaN(lon) || isNaN(off)){
+            document.getElementById("manualCoords").open = true;
+            calcFail(status, "That birth city isn't in the built-in list. Add its latitude, longitude and UTC offset in the “Birth city not in the list?” section just below, then calculate again.");
+            return;
+          }
+          utcMs = Date.UTC(y, mo - 1, d, hh, mi) - off * 3600000;
+          whereNote = "your coordinates (" + lat + ", " + lon + ", UTC offset " + off + ")";
+        }
+
+        var JD = utcMs / 86400000 + 2440587.5;
+        var T = (JD - 2451545) / 36525;
+        var warnings = [];
+
+        function applyCore(prefix, name){
+          var parts = lonParts(planetLongitude(name, T));
+          document.getElementById(prefix + "Sign").value = parts.sign.id;
+          document.getElementById(prefix + "Deg").value = parts.deg;
+          if (parts.frac < 1 || parts.frac > 29) warnings.push(name.charAt(0).toUpperCase() + name.slice(1) + " falls within a degree of a sign boundary (" + parts.sign.name + " " + parts.deg + "°), so treat that one sign as provisional and check it against a printed chart if you have one.");
+          return parts;
+        }
+        var sunP = applyCore("sun", "sun");
+        var moonP = applyCore("moon", "moon");
+
+        var ang = calcAngles(JD, lat, lon);
+        var ascP = lonParts(ang.asc), mcP = lonParts(ang.mc);
+        document.getElementById("risingSign").value = ascP.sign.id;
+        document.getElementById("risingDeg").value = ascP.deg;
+        document.getElementById("mcSign").value = mcP.sign.id;
+
+        var planetSummary = [];
+        PLANETS.forEach(function(p){
+          var parts = lonParts(planetLongitude(p.id, T));
+          document.getElementById(p.id + "Sign").value = parts.sign.id;
+          document.getElementById(p.id + "Deg").value = parts.deg;
+          var rx = isRetrograde(p.id, JD);
+          if (p.rx) document.getElementById(p.id + "Rx").checked = rx;
+          planetSummary.push(p.name + " in " + parts.sign.name + " " + parts.deg + "°" + (rx ? " ℞" : ""));
+          if (parts.frac < 1 || parts.frac > 29) warnings.push(p.name + " falls within a degree of a sign boundary (" + parts.sign.name + " " + parts.deg + "°).");
+        });
+
+        if (timeUnknown) warnings.unshift("The birth time is unknown, so the rising sign and Midheaven were estimated from midday local time and could be a sign or more out — the Sun, Moon and planet signs do not depend on the time of day nearly as much, though the Moon can move up to about 7° in a day.");
+        warnings.push("Positions were calculated in this page from standard approximate orbital elements and are typically within about a degree. The placements have been filled in below and can be corrected before generating if you have a printed chart.");
+
+        calcNoteText = warnings.join(" ");
+        status.className = "calc-status show ok";
+        status.innerHTML = "<strong>Chart calculated</strong> from " + esc(whereNote) + ".<ul>" +
+          "<li>☉ Sun in " + sunP.sign.name + " " + sunP.deg + "° · ☽ Moon in " + moonP.sign.name + " " + moonP.deg + "°</li>" +
+          "<li>↑ " + ascP.sign.name + " rising " + ascP.deg + "° · MC in " + mcP.sign.name + " " + mcP.deg + "°" + (timeUnknown ? " (rising &amp; MC estimated from midday)" : "") + "</li>" +
+          "<li>" + esc(planetSummary.join(" · ")) + "</li></ul>" +
+          "The placements are filled in below — here is the reading:";
+        generate();
+      });
+
+      /* ---------- Example / clear ---------- */
+      function setCore(prefix, signId, deg){
+        document.getElementById(prefix+"Sign").value = signId;
+        document.getElementById(prefix+"Deg").value = deg;
+      }
+      document.getElementById("btnExample").addEventListener("click", function(){
+        calcNoteText = "";
+        var cs = document.getElementById("calcStatus"); cs.className = "calc-status"; cs.innerHTML = "";
+        document.getElementById("fName").value = "Alex Morgan (example)";
+        document.getElementById("fBirth").value = "1990-08-14";
+        document.getElementById("fTime").value = "";
+        document.getElementById("fTimeUnknown").checked = false;
+        document.getElementById("fPlace").value = "";
+        document.getElementById("cityInfo").textContent = "";
+        setCore("sun","leo",14); setCore("moon","scorpio",8); setCore("rising","libra",19);
+        var ex = { mercury:["virgo",3,false], venus:["cancer",22,false], mars:["aries",11,false],
+                   jupiter:["sagittarius",27,false], saturn:["capricorn",15,true], uranus:["capricorn",9,false],
+                   neptune:["capricorn",12,false], pluto:["scorpio",16,false] };
+        PLANETS.forEach(function(p){
+          var v = ex[p.id];
+          document.getElementById(p.id+"Sign").value = v[0];
+          document.getElementById(p.id+"Deg").value = v[1];
+          if (p.rx) document.getElementById(p.id+"Rx").checked = v[2];
+        });
+        document.getElementById("mcSign").value = "cancer";
+        generate();
+      });
+      document.getElementById("btnClear").addEventListener("click", function(){
+        document.getElementById("chartForm").reset();
+        document.querySelectorAll(".sign-select").forEach(function(sel){ sel.selectedIndex = 0; });
+        calcNoteText = "";
+        var cs = document.getElementById("calcStatus"); cs.className = "calc-status"; cs.innerHTML = "";
+        document.getElementById("cityInfo").textContent = "";
+      });
+
+      /* ---------- Copy / download ---------- */
+      document.getElementById("btnCopy").addEventListener("click", function(){
+        if (!lastText) return;
+        function done(){ var m = document.getElementById("copiedMsg"); m.classList.add("show"); setTimeout(function(){ m.classList.remove("show"); }, 2200); }
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(lastText).then(done).catch(function(){ fallback(); done(); });
+        } else { fallback(); done(); }
+        function fallback(){
+          var ta = document.createElement("textarea");
+          ta.value = lastText; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); } catch(e){}
+          document.body.removeChild(ta);
+        }
+      });
+      document.getElementById("btnDownload").addEventListener("click", function(){
+        if (!lastText) return;
+        var blob = new Blob([lastText], { type:"text/plain;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url; a.download = lastName + "-bailey-reading.txt";
+        document.body.appendChild(a); a.click();
+        document.body.removeChild(a);
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+      });
+    </script>
+  </body>
+</html>
