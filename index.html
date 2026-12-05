@@ -253,8 +253,28 @@
       /* ---------- Numerology Cards ---------- */
       .num-note{
         font-size:.86rem; color:var(--ink-soft); background:var(--gold-soft);
-        border:1px solid var(--gold); border-radius:11px; padding:11px 14px; margin-bottom:16px;
+        border:1px solid var(--gold); border-radius:11px; padding:11px 14px; margin-bottom:14px;
       }
+      .num-method-bar{
+        display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+        margin-bottom:14px; padding:10px 12px; border-radius:12px;
+        background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow);
+      }
+      .num-method-bar .nm-lbl{ font-size:.82rem; font-weight:800; color:var(--ink); }
+      .num-method-bar .nm-sub{ display:block; font-size:.75rem; font-weight:600; color:var(--muted); }
+      .num-pills{ display:inline-flex; gap:5px; padding:4px; border-radius:10px; background:var(--surface2); border:1px solid var(--line); }
+      .num-pill{
+        min-height:2.1rem; padding:5px 12px; border-radius:7px; border:1px solid transparent;
+        background:transparent; color:var(--ink-soft); font-size:.8rem; font-weight:800; white-space:nowrap;
+      }
+      .num-pill.active{ background:var(--navy); color:#fdf7e7; border-color:var(--navy); }
+      :root[data-theme="dark"] .num-pill.active{ background:var(--gold); color:#171308; border-color:var(--gold); }
+      .nc-planet{
+        display:inline-flex; align-items:center; gap:5px; font-size:.74rem; font-weight:700;
+        padding:2px 8px; border-radius:999px; background:var(--surface2); border:1px solid var(--line);
+        color:var(--ink-soft); align-self:flex-start; font-variant-emoji:text;
+      }
+      .nc-compound{ font-size:.78rem; font-weight:700; color:var(--rising); margin-top:-2px; }
       .num-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-bottom:16px; }
       .num-card{
         background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
@@ -957,7 +977,85 @@
         return svg;
       }
 
-      /* ================= ESOTERIC NUMEROLOGY ENGINE ================= */
+      /* ================= ESOTERIC NUMEROLOGY ENGINE (PYTHAGOREAN & CHALDEAN) ================= */
+      var CHALDEAN_MAP = {
+        A:1, I:1, J:1, Q:1, Y:1,
+        B:2, K:2, R:2,
+        C:3, G:3, L:3, S:3,
+        D:4, M:4, T:4,
+        E:5, H:5, N:5, X:5,
+        U:6, V:6, W:6,
+        O:7, Z:7,
+        F:8, P:8
+      };
+
+      var CHALDEAN_PLANETS = {
+        1: { glyph:"☉", name:"Sun", note:"Radiant will, sovereignty, and creative self-expression" },
+        2: { glyph:"☽", name:"Moon", note:"Receptive intuition, rhythm, and imaginative empathy" },
+        3: { glyph:"♃", name:"Jupiter", note:"Expansion, counsel, optimism, and generous wisdom" },
+        4: { glyph:"♅", name:"Uranus", note:"Unconventional insight, reform, and sudden clarity" },
+        5: { glyph:"☿", name:"Mercury", note:"Swift intelligence, versatility, and communicative bridge" },
+        6: { glyph:"♀", name:"Venus", note:"Magnetic harmony, artistry, devotion, and right relation" },
+        7: { glyph:"♆", name:"Neptune", note:"Mystic inwardness, contemplation, and spiritual depth" },
+        8: { glyph:"♄", name:"Saturn", note:"Karmic stewardship, endurance, and mastery through time" },
+        9: { glyph:"♂", name:"Mars", note:"Sacred completion, courageous service, and compassionate fire" }
+      };
+
+      var CHALDEAN_COMPOUNDS = {
+        10: "Wheel of Fortune — honour, cyclical rise, and turning destiny through self-mastery.",
+        11: "The Lion Muzzled — hidden tests that forge quiet strength and spiritual discernment.",
+        12: "The Sacrifice — seeing from a higher vantage point; releasing old patterns to serve.",
+        13: "Transformation & Renewal — sudden upheaval clearing outdated form for truer power.",
+        14: "Movement & Temperance — magnetic communication; calls for steady balance amid change.",
+        15: "The Alchemist — charm, eloquence, and attraction used best in ethical, conscious service.",
+        16: "The Shattered Citadel — humbling ego attachments so deeper spiritual awakening can enter.",
+        17: "Star of the Magi — spiritual resilience, insight, and a lasting name built through truth.",
+        18: "Spiritual–Material Tension — testing idealism against worldly compromise until integrity wins.",
+        19: "The Prince of Heaven — illumination, renewal, and hard-won fulfilment after perseverance.",
+        20: "The Awakening — a call to a larger purpose; slow, deliberate unfolding of destiny.",
+        21: "Crown of the Magi — advancement, synthesis, and broad recognition earned through dedication.",
+        22: "Vision Tested — high ideals requiring vigilance against illusion and grounded discernment.",
+        23: "Royal Star of the Lion — protection, grace, and help arriving through clear communication.",
+        24: "Love & Harmonious Aid — fortunate partnerships, artistic warmth, and quiet support.",
+        25: "Discrimination through Experience — wisdom won by observation, study, and steady refinement.",
+        26: "Partnerships & Stewardship — careful alliances; teaches discernment in shared ventures.",
+        27: "The Sceptre — creative authority, clear intellect, and self-reliant leadership.",
+        28: "Trusting One's Own Counsel — great promise fulfilled when leaning on inner steadiness.",
+        29: "Grace Under Test — spiritual endurance turning friction and uncertainty into depth.",
+        30: "The Contemplative Mind — strong mental deduction; chooses inner meaning over material chase.",
+        31: "The Solitary Thinker — original, self-contained insight walking outside conventional tracks.",
+        32: "Harmony & Communication — magnetic rapport with groups when holding firmly to one's truth.",
+        33: "Compassionate Service — fortunate vibration of teaching, care, and creative generosity.",
+        34: "Refined Experience — practical insight gathered through travel, study, and mature reflection.",
+        35: "Shared Responsibility — teaches clarity and healthy boundaries in collaborations.",
+        36: "Broadening Horizon — creative leadership expanding beyond personal comfort zones.",
+        37: "Fortunate Fellowship — harmonious magnetism, loyal friendship, and balanced partnership.",
+        38: "Testing of Faith — spiritual refinement through patience and honest discernment.",
+        39: "Expressive Courage — active intelligence paired with resilient, compassionate purpose.",
+        40: "Structured Contemplation — disciplined mental order turning quiet focus into lasting form.",
+        41: "Inventive Mastery — original ideas paired with steady follow-through.",
+        42: "Devoted Harmony — warm diplomacy, artistry, and enduring care for others.",
+        43: "Catalyst of Change — breaking rigid conventions so fresher truth can emerge.",
+        44: "Master Stewardship — enduring discipline building foundations that outlast the self.",
+        45: "Dynamic Synthesis — intense drive maturing into wise, humanitarian service.",
+        46: "Illuminated Will — leadership tempered by grace, generosity, and clear sight.",
+        47: "Intuitive Counsel — quiet spiritual authority bridging reflection and empathy.",
+        48: "Creative Integrity — abundant vision grounded by patient responsibility.",
+        49: "Awakened Perspective — independent mind refining personal truth through experience.",
+        50: "Versatile Bridge — lively curiosity translating subtle ideas into accessible form.",
+        51: "The Warrior's Resolve — decisive courage, independence, and focused momentum.",
+        52: "Mystic Discernment — deep inward awareness navigating change with calm clarity."
+      };
+
+      function chaldeanCompoundNote(rawSum, singleVal){
+        if (rawSum <= 9) return "Pure single vibration ("+singleVal+") — direct, uncompounded planetary expression.";
+        if (CHALDEAN_COMPOUNDS[rawSum]) return rawSum + "/" + singleVal + " — " + CHALDEAN_COMPOUNDS[rawSum];
+        var d1 = parseInt(String(rawSum).charAt(0), 10);
+        var d2 = parseInt(String(rawSum).charAt(String(rawSum).length - 1), 10);
+        var p1 = CHALDEAN_PLANETS[d1], p2 = CHALDEAN_PLANETS[d2];
+        return rawSum + "/" + singleVal + " — Compound blending " + (p1?p1.name:d1) + " ("+d1+") and " + (p2?p2.name:d2) + " ("+d2+") resolving into " + CHALDEAN_PLANETS[singleVal].name + " ("+singleVal+").";
+      }
+
       var NUM_MEANINGS = {
         1: { title:"The Pioneer & Initiator", rayNum:"1", ray:"Ray 1 — Will / Power",
           desc:"Independent drive, originality, and self-directed beginnings. Calls you to initiate with clear intent rather than reaction." },
@@ -990,6 +1088,9 @@
         if (code < 65 || code > 90) return 0;
         return ((code - 65) % 9) + 1;
       }
+      function chaldeanVal(ch){
+        return CHALDEAN_MAP[ch.toUpperCase()] || 0;
+      }
       function reduceNum(n, keepMaster){
         var steps = [n];
         while (n > 9 && !(keepMaster && (n === 11 || n === 22 || n === 33))){
@@ -1004,7 +1105,6 @@
         var u = ch.toUpperCase();
         if ("AEIOU".indexOf(u) !== -1) return true;
         if (u === "Y"){
-          // Treat Y as vowel when not starting a word before a vowel and no adjacent vowel
           var prev = idx > 0 ? word.charAt(idx - 1).toUpperCase() : "";
           var next = idx < word.length - 1 ? word.charAt(idx + 1).toUpperCase() : "";
           var adjVowel = ("AEIOU".indexOf(prev) !== -1) || ("AEIOU".indexOf(next) !== -1);
@@ -1013,35 +1113,61 @@
         return false;
       }
 
-      function computeNumerology(rawName, birthStr){
+      function computeNumerology(rawName, birthStr, method){
+        var isChaldean = method === "chaldean";
         var cleanName = (rawName || "").replace(/\([^)]*\)/g, "").replace(/[^a-zA-Z\s'-]/g, "").trim();
         var lifePath = null, birthday = null, personalYear = null;
         if (birthStr && /^\d{4}-\d{2}-\d{2}$/.test(birthStr)){
           var bp = birthStr.split("-");
           var y = parseInt(bp[0], 10), m = parseInt(bp[1], 10), d = parseInt(bp[2], 10);
-          var mR = reduceNum(m, true), dR = reduceNum(d, true), yR = reduceNum(y, true);
-          var lpSum = mR.value + dR.value + yR.value;
-          var lpRes = reduceNum(lpSum, true);
-          lifePath = {
-            value: lpRes.value,
-            isMaster: lpRes.isMaster,
-            math: m + " ("+mR.value+") + " + d + " ("+dR.value+") + " + y + " ("+yR.value+") = " + lpSum + (lpRes.value !== lpSum ? " → " + lpRes.value : "")
-          };
-          var bdRes = reduceNum(d, true);
-          birthday = {
-            raw: d,
-            value: bdRes.value,
-            isMaster: bdRes.isMaster,
-            math: "Born on day " + d + (bdRes.value !== d ? " → " + bdRes.value : "")
-          };
+          if (isChaldean){
+            // Chaldean Destiny: sum all digits of full birth date -> compound / single 1-9
+            var allDigits = (bp[0] + bp[1] + bp[2]).split("");
+            var lpCompound = 0;
+            allDigits.forEach(function(dg){ lpCompound += parseInt(dg, 10); });
+            var lpSingle = reduceNum(lpCompound, false).value;
+            lifePath = {
+              value: lpSingle,
+              compound: lpCompound,
+              isMaster: (lpCompound === 11 || lpCompound === 22 || lpCompound === 33),
+              math: allDigits.join("+") + " = " + lpCompound + " → " + lpSingle
+            };
+            var bdSingle = reduceNum(d, false).value;
+            birthday = {
+              raw: d,
+              value: bdSingle,
+              compound: d,
+              isMaster: (d === 11 || d === 22),
+              math: "Birth day " + d + (bdSingle !== d ? " → " + bdSingle : "")
+            };
+          } else {
+            var mR = reduceNum(m, true), dR = reduceNum(d, true), yR = reduceNum(y, true);
+            var lpSum = mR.value + dR.value + yR.value;
+            var lpRes = reduceNum(lpSum, true);
+            lifePath = {
+              value: lpRes.value,
+              isMaster: lpRes.isMaster,
+              math: m + " ("+mR.value+") + " + d + " ("+dR.value+") + " + y + " ("+yR.value+") = " + lpSum + (lpRes.value !== lpSum ? " → " + lpRes.value : "")
+            };
+            var bdRes = reduceNum(d, true);
+            birthday = {
+              raw: d,
+              value: bdRes.value,
+              isMaster: bdRes.isMaster,
+              math: "Born on day " + d + (bdRes.value !== d ? " → " + bdRes.value : "")
+            };
+          }
           var curY = new Date().getFullYear();
-          var pySum = reduceNum(m, false).value + reduceNum(d, false).value + reduceNum(curY, false).value;
-          var pyRes = reduceNum(pySum, false);
+          var pyDigits = (String(curY) + bp[1] + bp[2]).split("");
+          var pyRaw = 0;
+          pyDigits.forEach(function(dg){ pyRaw += parseInt(dg, 10); });
+          var pyRes = reduceNum(pyRaw, false);
           personalYear = {
             year: curY,
             value: pyRes.value,
+            compound: pyRaw,
             isMaster: false,
-            math: curY + " cycle: " + m + " + " + d + " + " + curY + " → " + pyRes.value
+            math: curY + " cycle: " + m + " + " + d + " + " + curY + " ("+pyRaw+") → " + pyRes.value
           };
         }
 
@@ -1054,7 +1180,7 @@
             var lettersOnly = w.replace(/[^a-zA-Z]/g, "");
             for (var i = 0; i < lettersOnly.length; i++){
               var ch = lettersOnly.charAt(i);
-              var val = pythagVal(ch);
+              var val = isChaldean ? chaldeanVal(ch) : pythagVal(ch);
               var vow = isVowelLetter(ch, lettersOnly, i);
               allSum += val;
               if (vow) vowelSum += val; else consSum += val;
@@ -1062,56 +1188,82 @@
             }
           });
           if (allSum > 0){
-            var exR = reduceNum(allSum, true);
-            expression = { value: exR.value, isMaster: exR.isMaster, math: "All letters = " + allSum + (exR.value !== allSum ? " → " + exR.value : "") };
+            var exR = reduceNum(allSum, !isChaldean);
+            expression = { value: exR.value, compound: allSum, isMaster: (!isChaldean && exR.isMaster) || (isChaldean && (allSum===11||allSum===22||allSum===33)), math: "All letters = " + allSum + (exR.value !== allSum ? " → " + exR.value : "") };
           }
           if (vowelSum > 0){
-            var suR = reduceNum(vowelSum, true);
-            soulUrge = { value: suR.value, isMaster: suR.isMaster, math: "Vowels = " + vowelSum + (suR.value !== vowelSum ? " → " + suR.value : "") };
+            var suR = reduceNum(vowelSum, !isChaldean);
+            soulUrge = { value: suR.value, compound: vowelSum, isMaster: (!isChaldean && suR.isMaster) || (isChaldean && (vowelSum===11||vowelSum===22||vowelSum===33)), math: "Vowels = " + vowelSum + (suR.value !== vowelSum ? " → " + suR.value : "") };
           }
           if (consSum > 0){
-            var peR = reduceNum(consSum, true);
-            personality = { value: peR.value, isMaster: peR.isMaster, math: "Consonants = " + consSum + (peR.value !== consSum ? " → " + peR.value : "") };
+            var peR = reduceNum(consSum, !isChaldean);
+            personality = { value: peR.value, compound: consSum, isMaster: (!isChaldean && peR.isMaster) || (isChaldean && (consSum===11||consSum===22||consSum===33)), math: "Consonants = " + consSum + (peR.value !== consSum ? " → " + peR.value : "") };
           }
         }
-        return { cleanName: cleanName, lifePath: lifePath, birthday: birthday, personalYear: personalYear, expression: expression, soulUrge: soulUrge, personality: personality, tiles: tiles };
+        return { method: isChaldean ? "chaldean" : "pythagorean", cleanName: cleanName, lifePath: lifePath, birthday: birthday, personalYear: personalYear, expression: expression, soulUrge: soulUrge, personality: personality, tiles: tiles };
       }
 
+      var currentNumMethod = "pythagorean";
+
       function buildNumerologyPane(num, rayCount, rayNamesMap, sun, moon, rising){
-        var out = '<div class="num-note"><strong>Companion Lens:</strong> Alice Bailey\'s published <em>Esoteric Astrology</em> does not include Pythagorean name/birth numerology. This separate tab pairs classic Pythagorean numerology with her <strong>Seven Rays</strong> framework as an additional mirror for reflection.</div>';
+        var isChal = num.method === "chaldean";
+        var out = '<div class="num-method-bar">'+
+          '<div><span class="nm-lbl">Numerology System</span><span class="nm-sub">'+(isChal ? 'Chaldean (Ancient Babylonian · letters 1–8 · compound numbers &amp; planetary rulers)' : 'Pythagorean (Western · letters 1–9 · Master Numbers 11, 22, 33)')+'</span></div>'+
+          '<div class="num-pills" role="group" aria-label="Numerology calculation system">'+
+          '<button type="button" class="num-pill'+(isChal?'':' active')+'" data-num-method="pythagorean">Pythagorean (1–9)</button>'+
+          '<button type="button" class="num-pill'+(isChal?' active':'')+'" data-num-method="chaldean">Chaldean (1–8 · Planetary)</button>'+
+          '</div></div>';
+
+        out += '<div class="num-note"><strong>Companion Lens:</strong> Alice Bailey\'s published <em>Esoteric Astrology</em> does not include name or birth numerology. This separate tab pairs <strong>'+(isChal?'Chaldean':'Pythagorean')+'</strong> numerology with her <strong>Seven Rays</strong>'+(isChal?' and planetary rulers — using the name you are most commonly known by, where 9 is sacred and never assigned to a letter.':' as an additional mirror for reflection.')+'</div>';
 
         if (!num.lifePath && !num.expression){
-          out += '<div class="card"><h3>Add a Name or Birth Date for Numerology</h3><p>Enter a <strong>Name</strong> (for Expression, Soul Urge, and Personality numbers) and/or a <strong>Birth Date</strong> (for Life Path, Birthday, and Personal Year numbers) in the chart panel, then regenerate the reading.</p></div>';
+          out += '<div class="card"><h3>Add a Name or Birth Date for Numerology</h3><p>Enter a <strong>Name</strong> (for Name / Soul Urge / Personality numbers) and/or a <strong>Birth Date</strong> (for Life Path / Psychic / Personal Year numbers) in the chart panel, then regenerate the reading.</p></div>';
           return { html: out, text: "" };
         }
 
-        var lines = ["", "ESOTERIC NUMEROLOGY (COMPANION LENS)"];
+        var lines = ["", "ESOTERIC NUMEROLOGY (" + (isChal ? "CHALDEAN" : "PYTHAGOREAN") + " COMPANION LENS)"];
         function card(label, roleHint, data){
           if (!data) return "";
           var m = NUM_MEANINGS[data.value] || NUM_MEANINGS[1];
-          lines.push(label + " " + data.value + " (" + m.title + ") — " + data.math + ". " + m.desc + " [" + m.ray + "]");
+          var planet = isChal ? CHALDEAN_PLANETS[data.value] : null;
+          var displayNum = (isChal && data.compound && data.compound > 9) ? (data.compound + "/" + data.value) : String(data.value);
+          var compoundText = (isChal && data.compound) ? chaldeanCompoundNote(data.compound, data.value) : "";
+          lines.push(label + " " + displayNum + " (" + m.title + (planet ? " · " + planet.name : "") + ") — " + data.math + ". " + (compoundText ? compoundText + " " : "") + m.desc + " [" + m.ray + "]");
           return '<div class="num-card'+(data.isMaster?' master':'')+'">'+
-            '<div class="nc-top"><span class="nc-k">'+esc(label)+'</span><span class="nc-num">'+data.value+'</span></div>'+
+            '<div class="nc-top"><span class="nc-k">'+esc(label)+'</span><span class="nc-num">'+esc(displayNum)+'</span></div>'+
             '<h4 class="nc-title">'+esc(m.title)+'</h4>'+
+            (planet ? '<span class="nc-planet">'+monoGlyph(planet.glyph)+' Ruled by '+esc(planet.name)+' · '+esc(planet.note.split(",")[0])+'</span>' : '')+
             '<div class="nc-math">'+esc(data.math)+'</div>'+
+            (compoundText ? '<p class="nc-compound">'+esc(compoundText)+'</p>' : '')+
             '<p><strong>'+esc(roleHint)+':</strong> '+esc(m.desc)+'</p>'+
             '<div class="nc-ray">✦ '+esc(m.ray)+'</div>'+
             '</div>';
         }
 
         out += '<div class="num-grid">';
-        out += card("Life Path", "Core journey", num.lifePath);
-        out += card("Expression / Destiny", "Natural gifts", num.expression);
-        out += card("Soul Urge", "Inner heart's desire", num.soulUrge);
-        out += card("Personality", "Outer impression", num.personality);
-        out += card("Birthday Gift", "Innate talent", num.birthday);
-        out += card("Personal Year ("+(num.personalYear?num.personalYear.year:"")+")", "This year's focus", num.personalYear);
+        if (isChal){
+          out += card("Chaldean Name Number", "Everyday vibration", num.expression);
+          out += card("Psychic / Birth Day", "Self-image & instinct", num.birthday);
+          out += card("Destiny / Life Path", "Karmic path", num.lifePath);
+          out += card("Soul Vibration (Vowels)", "Inner desire", num.soulUrge);
+          out += card("Outer Persona (Consonants)", "Outward expression", num.personality);
+          out += card("Personal Year ("+(num.personalYear?num.personalYear.year:"")+")", "This year's planetary cycle", num.personalYear);
+        } else {
+          out += card("Life Path", "Core journey", num.lifePath);
+          out += card("Expression / Destiny", "Natural gifts", num.expression);
+          out += card("Soul Urge", "Inner heart's desire", num.soulUrge);
+          out += card("Personality", "Outer impression", num.personality);
+          out += card("Birthday Gift", "Innate talent", num.birthday);
+          out += card("Personal Year ("+(num.personalYear?num.personalYear.year:"")+")", "This year's focus", num.personalYear);
+        }
         out += '</div>';
 
         // Letter breakdown visual
         if (num.tiles.length){
-          out += '<div class="card"><h3>Pythagorean Name Breakdown — '+esc(num.cleanName)+'</h3>'+
-            '<p style="font-size:.88rem;">Each letter maps to 1–9 (A=1 through I=9, repeating). Highlighted vowels form your <strong>Soul Urge</strong>; consonants form your <strong>Personality</strong>; all letters together form your <strong>Expression</strong>.</p>'+
+          out += '<div class="card"><h3>'+(isChal ? 'Chaldean (1–8) Name Breakdown' : 'Pythagorean (1–9) Name Breakdown')+' — '+esc(num.cleanName)+'</h3>'+
+            '<p style="font-size:.88rem;">'+(isChal
+              ? 'Each letter carries its ancient Babylonian vibration from 1 to 8 (<strong>9 is sacred</strong> and never assigned to a letter). Compound totals reveal the hidden current behind the single digit.'
+              : 'Each letter maps to 1–9 (A=1 through I=9, repeating). Highlighted vowels form your <strong>Soul Urge</strong>; consonants form your <strong>Personality</strong>; all letters together form your <strong>Expression</strong>.')+'</p>'+
             '<div class="letter-strip">';
           num.tiles.forEach(function(t){
             if (t.space){ out += '<div class="l-tile space"></div>'; }
@@ -1119,30 +1271,45 @@
               out += '<div class="l-tile'+(t.vowel?' vowel':'')+'"><span class="lc">'+esc(t.ch)+'</span><span class="ln">'+t.val+'</span></div>';
             }
           });
-          out += '</div><div class="legend-dots"><span><i class="dot vowel"></i> Vowel (Soul Urge)</span><span><i class="dot"></i> Consonant (Personality)</span></div></div>';
+          out += '</div><div class="legend-dots"><span><i class="dot vowel"></i> Vowel ('+(isChal?'Soul Vibration':'Soul Urge')+')</span><span><i class="dot"></i> Consonant ('+(isChal?'Outer Persona':'Personality')+')</span></div></div>';
         }
 
-        // Seven Rays <-> Numerology Resonance Bridge
+        // Seven Rays & Planetary Resonance Bridge
         var coreNums = [
-          num.lifePath ? { label:"Life Path "+num.lifePath.value, m: NUM_MEANINGS[num.lifePath.value] } : null,
-          num.expression ? { label:"Expression "+num.expression.value, m: NUM_MEANINGS[num.expression.value] } : null,
-          num.soulUrge ? { label:"Soul Urge "+num.soulUrge.value, m: NUM_MEANINGS[num.soulUrge.value] } : null,
-          num.personality ? { label:"Personality "+num.personality.value, m: NUM_MEANINGS[num.personality.value] } : null
+          num.lifePath ? { label:(isChal?"Destiny "+num.lifePath.compound+"/"+num.lifePath.value:"Life Path "+num.lifePath.value), val: num.lifePath.value, m: NUM_MEANINGS[num.lifePath.value] } : null,
+          num.expression ? { label:(isChal?"Name "+num.expression.compound+"/"+num.expression.value:"Expression "+num.expression.value), val: num.expression.value, m: NUM_MEANINGS[num.expression.value] } : null,
+          num.birthday && isChal ? { label:"Psychic Day "+num.birthday.value, val: num.birthday.value, m: NUM_MEANINGS[num.birthday.value] } : null,
+          num.soulUrge ? { label:(isChal?"Soul Vibration "+num.soulUrge.value:"Soul Urge "+num.soulUrge.value), val: num.soulUrge.value, m: NUM_MEANINGS[num.soulUrge.value] } : null,
+          num.personality && !isChal ? { label:"Personality "+num.personality.value, val: num.personality.value, m: NUM_MEANINGS[num.personality.value] } : null
         ].filter(Boolean);
 
         var shared = [];
+        var natalRulers = [
+          { role:"Sun's orthodox ruler", name: sun.sign.ord },
+          { role:"Sun's esoteric ruler", name: sun.sign.eso },
+          { role:"Rising's esoteric ruler", name: rising.sign.eso },
+          { role:"Moon's orthodox ruler", name: moon.sign.ord }
+        ];
         coreNums.forEach(function(cn){
           if (cn.m && rayCount[cn.m.rayNum]){
             shared.push('<strong>'+esc(cn.label)+'</strong> shares <strong>Ray '+cn.m.rayNum+' ('+esc(rayNamesMap[cn.m.rayNum])+')</strong> with your natal core three — amplifying this ray across both astrology and numerology.');
           }
+          if (isChal && CHALDEAN_PLANETS[cn.val]){
+            var pName = CHALDEAN_PLANETS[cn.val].name.toLowerCase();
+            natalRulers.forEach(function(nr){
+              if (nr.name.toLowerCase().indexOf(pName) !== -1){
+                shared.push('<strong>'+esc(cn.label)+'</strong> is ruled in Chaldean numerology by <strong>'+esc(CHALDEAN_PLANETS[cn.val].name)+'</strong>, which is also your <strong>'+esc(nr.role)+'</strong> in Bailey\'s chart.');
+              }
+            });
+          }
         });
 
-        out += '<div class="card"><h3>Bridge to Bailey\'s Seven Rays</h3>';
+        out += '<div class="card"><h3>Bridge to Bailey\'s Seven Rays'+(isChal ? ' &amp; Planetary Rulers' : '')+'</h3>';
         if (shared.length){
-          out += '<p>Where your core numbers resonate with the Rays carried by your Sun ('+sun.sign.name+'), Moon ('+moon.sign.name+'), and Rising ('+rising.sign.name+'):</p><div class="bridge-list">';
+          out += '<p>Where your core '+(isChal?'Chaldean':'Pythagorean')+' numbers resonate directly with your Sun ('+sun.sign.name+'), Moon ('+moon.sign.name+'), and Rising ('+rising.sign.name+'):</p><div class="bridge-list">';
           shared.forEach(function(s){ out += '<div class="bridge-item">'+s+'</div>'; });
           out += '</div>';
-          lines.push("RAY HARMONICS: " + shared.map(function(s){ return s.replace(/<[^>]+>/g,""); }).join(" "));
+          lines.push("HARMONICS: " + shared.map(function(s){ return s.replace(/<[^>]+>/g,""); }).join(" "));
         } else {
           out += '<p>Your core numerology numbers introduce <strong>complementary Rays</strong> alongside the Rays of your '+sun.sign.name+' Sun, '+moon.sign.name+' Moon, and '+rising.sign.name+' Rising — showing balancing qualities you can draw on when your natal signs feel stretched.</p>';
         }
@@ -1225,7 +1392,7 @@
         var text = "";
         function T(s){ text += s + "\n"; }
 
-        var numData = computeNumerology(name, birth);
+        var numData = computeNumerology(name, birth, currentNumMethod);
         var numBadge = [];
         if (numData.lifePath) numBadge.push("LP " + numData.lifePath.value);
         if (numData.soulUrge) numBadge.push("SU " + numData.soulUrge.value);
@@ -1386,13 +1553,16 @@
 
         /* Numerology Companion Tab Pane */
         var numPane = buildNumerologyPane(numData, rayCount, rayNamesMap, sun, moon, rising);
+        var chalDataForText = currentNumMethod === "chaldean" ? numData : computeNumerology(name, birth, "chaldean");
+        var chalPaneForText = currentNumMethod === "chaldean" ? numPane : buildNumerologyPane(chalDataForText, rayCount, rayNamesMap, sun, moon, rising);
         html += '<div class="reading-pane" id="rPaneNum" role="tabpanel">' + numPane.html + '</div>';
 
         T("IN ONE LINE");
         T(oneLine);
         if (numPane.text) T(numPane.text);
+        if (currentNumMethod !== "chaldean" && chalPaneForText.text) T(chalPaneForText.text);
         T("");
-        T("Generated with the framework of Alice Bailey's Esoteric Astrology (1951) and The Labours of Hercules, plus a companion Pythagorean numerology lens.");
+        T("Generated with the framework of Alice Bailey's Esoteric Astrology (1951) and The Labours of Hercules, plus companion Pythagorean & Chaldean numerology lenses.");
 
         lastText = text;
         var r = document.getElementById("reading");
@@ -1415,6 +1585,22 @@
             rPaneNum.classList.add("active"); rPaneAstro.classList.remove("active");
           });
         }
+
+        function wireNumerologySwitcher(){
+          if (!rPaneNum) return;
+          rPaneNum.querySelectorAll("[data-num-method]").forEach(function(btn){
+            btn.addEventListener("click", function(){
+              var nextMethod = btn.getAttribute("data-num-method");
+              if (!nextMethod || nextMethod === currentNumMethod) return;
+              currentNumMethod = nextMethod;
+              var updatedNum = computeNumerology(name, birth, currentNumMethod);
+              var updatedPane = buildNumerologyPane(updatedNum, rayCount, rayNamesMap, sun, moon, rising);
+              rPaneNum.innerHTML = updatedPane.html;
+              wireNumerologySwitcher();
+            });
+          });
+        }
+        wireNumerologySwitcher();
 
         document.getElementById("readingEmpty").style.display = "none";
         document.getElementById("actionRow").style.display = "flex";
