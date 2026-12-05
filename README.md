@@ -2,7 +2,7 @@
 
 A natal chart reading tool based on Alice Bailey's *Esoteric Astrology* (A Treatise on the Seven Rays, Vol. 3).
 
-Enter a birth date, time, and city to calculate the chart — Sun, Moon, Ascendant, Midheaven, and planetary placements — and generate a reading in Bailey's framework. If the birth time isn't known exactly, the chart can still be run; placements near a sign boundary are flagged as provisional and can be corrected by hand.
+Enter a birth date, time, and city to calculate the chart — Sun, Moon, Ascendant, Midheaven, and planetary placements — and generate a reading in Bailey's framework, alongside an optional **Esoteric Numerology** companion tab (Pythagorean Life Path, Expression, Soul Urge, Personality, Birthday, Personal Year, letter breakdown, and Seven Rays resonance bridge). If the birth time isn't known exactly, the chart can still be run; placements near a sign boundary are flagged as provisional and can be corrected by hand.
 
 ## Use
 

@@ -229,6 +229,75 @@
       .jump-nav a:hover{ background:var(--gold-soft); color:var(--gold-deep); }
       .jump-nav .jump-edit{ margin-left:auto; border:1px solid var(--line-strong); color:var(--ink); }
 
+      /* ---------- Reading View Tabs (Astrology vs Numerology) ---------- */
+      .reading-tabs{
+        display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:6px;
+        background:var(--surface); border:1px solid var(--line-strong); border-radius:13px;
+        margin-bottom:14px; box-shadow:var(--shadow);
+      }
+      @media (max-width:520px){ .reading-tabs{ grid-template-columns:1fr; } }
+      .reading-tab{
+        min-height:2.6rem; padding:8px 14px; border-radius:9px; border:1px solid transparent;
+        background:transparent; color:var(--ink-soft); font-size:.88rem; font-weight:800;
+        display:inline-flex; align-items:center; justify-content:center; gap:7px; flex-wrap:wrap;
+      }
+      .reading-tab:hover{ color:var(--ink); background:var(--surface2); }
+      .reading-tab.active{
+        background:var(--navy); color:#fdf7e7; border-color:var(--navy);
+        box-shadow:0 3px 10px rgba(0,0,0,.14);
+      }
+      :root[data-theme="dark"] .reading-tab.active{ background:var(--gold); color:#171308; border-color:var(--gold); }
+      .reading-pane{ display:none; }
+      .reading-pane.active{ display:block; }
+
+      /* ---------- Numerology Cards ---------- */
+      .num-note{
+        font-size:.86rem; color:var(--ink-soft); background:var(--gold-soft);
+        border:1px solid var(--gold); border-radius:11px; padding:11px 14px; margin-bottom:16px;
+      }
+      .num-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-bottom:16px; }
+      .num-card{
+        background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+        padding:16px 18px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:6px;
+        border-top:4px solid var(--gold);
+      }
+      .num-card.master{ border-top-color:var(--rising); }
+      .num-card .nc-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+      .num-card .nc-k{ font-size:.72rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+      .num-card .nc-num{
+        font-family:"Cormorant Garamond",serif; font-size:2.3rem; font-weight:700; line-height:1;
+        color:var(--gold-deep);
+      }
+      .num-card.master .nc-num{ color:var(--rising); }
+      .num-card .nc-title{ font-family:"Cormorant Garamond",serif; font-size:1.25rem; font-weight:700; color:var(--ink); margin:0; }
+      .num-card .nc-math{ font-size:.75rem; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; color:var(--muted); }
+      .num-card p{ margin:2px 0 0; font-size:.88rem; color:var(--ink-soft); line-height:1.5; }
+      .num-card .nc-ray{
+        margin-top:auto; padding-top:8px; border-top:1px dashed var(--line);
+        font-size:.76rem; font-weight:700; color:var(--gold-deep);
+      }
+      .letter-strip{ display:flex; flex-wrap:wrap; gap:5px; margin-top:10px; }
+      .l-tile{
+        display:flex; flex-direction:column; align-items:center; justify-content:center;
+        min-width:28px; padding:4px 5px; border-radius:7px; border:1px solid var(--line);
+        background:var(--surface2); line-height:1.15;
+      }
+      .l-tile.vowel{ border-color:var(--rising); background:var(--rising-bg); }
+      .l-tile.space{ min-width:12px; border:none; background:transparent; }
+      .l-tile .lc{ font-weight:800; font-size:.82rem; color:var(--ink); }
+      .l-tile .ln{ font-size:.7rem; font-weight:700; color:var(--gold-deep); }
+      .l-tile.vowel .ln{ color:var(--rising); }
+      .legend-dots{ display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; font-size:.76rem; color:var(--muted); }
+      .legend-dots span{ display:inline-flex; align-items:center; gap:5px; }
+      .dot{ width:10px; height:10px; border-radius:3px; display:inline-block; border:1px solid var(--line-strong); background:var(--surface2); }
+      .dot.vowel{ border-color:var(--rising); background:var(--rising-bg); }
+      .bridge-list{ display:flex; flex-direction:column; gap:8px; margin-top:8px; }
+      .bridge-item{
+        padding:10px 12px; border-radius:10px; background:var(--surface2);
+        border-left:4px solid var(--rising); font-size:.9rem; color:var(--ink-soft);
+      }
+      .bridge-item strong{ color:var(--ink); }
+
       .wheel-wrap{ display:flex; gap:20px; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; margin-bottom:16px; box-shadow:var(--shadow); flex-wrap:wrap; }
       .wheel-stage{ flex:0 0 auto; margin:0 auto; width:100%; max-width:340px; }
       .wheel-stage svg{ width:100%; height:auto; display:block; font-variant-emoji:text; }
@@ -299,10 +368,11 @@
       .sources ul{ padding-left:20px; margin:6px 0; }
       .fineprint{ font-size:.83rem; color:var(--muted); margin-top:26px; max-width:75ch; }
       @media print{
-        .topbar, .form-panel, .action-row, .jump-nav, .intro .trio{ display:none !important; }
+        .topbar, .form-panel, .action-row, .jump-nav, .reading-tabs, .intro .trio{ display:none !important; }
+        .reading-pane{ display:block !important; }
         .layout{ grid-template-columns:1fr; }
         body{ background:#fff !important; color:#111 !important; }
-        .card, .wheel-wrap, .r-head{ box-shadow:none !important; break-inside:avoid; }
+        .card, .wheel-wrap, .r-head, .num-card{ box-shadow:none !important; break-inside:avoid; }
       }
     </style>
   </head>
@@ -887,6 +957,200 @@
         return svg;
       }
 
+      /* ================= ESOTERIC NUMEROLOGY ENGINE ================= */
+      var NUM_MEANINGS = {
+        1: { title:"The Pioneer & Initiator", rayNum:"1", ray:"Ray 1 — Will / Power",
+          desc:"Independent drive, originality, and self-directed beginnings. Calls you to initiate with clear intent rather than reaction." },
+        2: { title:"The Peacemaker & Bridge", rayNum:"2", ray:"Ray 2 — Love-Wisdom",
+          desc:"Receptivity, diplomacy, intuition, and right relationship. Strength comes through quiet attunement and uniting opposites." },
+        3: { title:"The Creative Communicator", rayNum:"3", ray:"Ray 3 — Active Intelligence",
+          desc:"Expressive intelligence, joy, language, and imaginative synthesis. Turns insight into form that uplifts and connects others." },
+        4: { title:"The Builder of Form", rayNum:"4", ray:"Ray 4 — Harmony through Conflict",
+          desc:"Steadiness, craft, structure, and patient mastery. Forges lasting order out of tension through honest, grounded effort." },
+        5: { title:"The Seeker & Catalyst", rayNum:"5", ray:"Ray 5 — Concrete Knowledge",
+          desc:"Curiosity, adaptability, freedom, and direct experience. Learns through exploration and translates truth into lived wisdom." },
+        6: { title:"The Steward & Harmoniser", rayNum:"6", ray:"Ray 6 — Devotion / Idealism",
+          desc:"Care, responsibility, beauty, and devoted service. Builds sanctuary in home and community when devotion stays balanced." },
+        7: { title:"The Contemplative Mystic", rayNum:"7", ray:"Ray 7 — Ceremonial Order",
+          desc:"Inner inquiry, stillness, analysis, and spiritual depth. Bridges unseen pattern and outer order through quiet discernment." },
+        8: { title:"The Master of Stewardship", rayNum:"1", ray:"Resonates with Rays 1 & 7 (Will in Form)",
+          desc:"Authority, material mastery, and karma in action. Teaches that real power is measured by integrity and fair stewardship." },
+        9: { title:"The Compassionate Sage", rayNum:"2", ray:"Resonates with Ray 2 (Universal Love-Wisdom)",
+          desc:"Completion, humanitarian breadth, and selfless release. Gathers life's lessons to serve a wider circle without clinging." },
+        11: { title:"Master Illuminator (11/2)", rayNum:"2", ray:"Higher Octave of Ray 2 — Intuitive Illumination",
+          desc:"Heightened intuition, spiritual sensitivity, and catalytic inspiration. Grounds flashes of insight into calm, practical kindness." },
+        22: { title:"Master Architect (22/4)", rayNum:"4", ray:"Higher Octave of Ray 4 — Vision Made Tangible",
+          desc:"Practical idealism at scale: turning subtle vision into durable structures that serve the wider community." },
+        33: { title:"Master Teacher (33/6)", rayNum:"6", ray:"Higher Octave of Ray 6 — Compassionate Service",
+          desc:"Selfless healing, mentoring, and uplifting presence. Expresses devotion through steady, non-judgemental care." }
+      };
+
+      function pythagVal(ch){
+        var code = ch.toUpperCase().charCodeAt(0);
+        if (code < 65 || code > 90) return 0;
+        return ((code - 65) % 9) + 1;
+      }
+      function reduceNum(n, keepMaster){
+        var steps = [n];
+        while (n > 9 && !(keepMaster && (n === 11 || n === 22 || n === 33))){
+          var s = 0, str = String(n);
+          for (var i = 0; i < str.length; i++) s += parseInt(str.charAt(i), 10);
+          n = s;
+          steps.push(n);
+        }
+        return { value: n, steps: steps, isMaster: (n === 11 || n === 22 || n === 33) };
+      }
+      function isVowelLetter(ch, word, idx){
+        var u = ch.toUpperCase();
+        if ("AEIOU".indexOf(u) !== -1) return true;
+        if (u === "Y"){
+          // Treat Y as vowel when not starting a word before a vowel and no adjacent vowel
+          var prev = idx > 0 ? word.charAt(idx - 1).toUpperCase() : "";
+          var next = idx < word.length - 1 ? word.charAt(idx + 1).toUpperCase() : "";
+          var adjVowel = ("AEIOU".indexOf(prev) !== -1) || ("AEIOU".indexOf(next) !== -1);
+          return !adjVowel;
+        }
+        return false;
+      }
+
+      function computeNumerology(rawName, birthStr){
+        var cleanName = (rawName || "").replace(/\([^)]*\)/g, "").replace(/[^a-zA-Z\s'-]/g, "").trim();
+        var lifePath = null, birthday = null, personalYear = null;
+        if (birthStr && /^\d{4}-\d{2}-\d{2}$/.test(birthStr)){
+          var bp = birthStr.split("-");
+          var y = parseInt(bp[0], 10), m = parseInt(bp[1], 10), d = parseInt(bp[2], 10);
+          var mR = reduceNum(m, true), dR = reduceNum(d, true), yR = reduceNum(y, true);
+          var lpSum = mR.value + dR.value + yR.value;
+          var lpRes = reduceNum(lpSum, true);
+          lifePath = {
+            value: lpRes.value,
+            isMaster: lpRes.isMaster,
+            math: m + " ("+mR.value+") + " + d + " ("+dR.value+") + " + y + " ("+yR.value+") = " + lpSum + (lpRes.value !== lpSum ? " → " + lpRes.value : "")
+          };
+          var bdRes = reduceNum(d, true);
+          birthday = {
+            raw: d,
+            value: bdRes.value,
+            isMaster: bdRes.isMaster,
+            math: "Born on day " + d + (bdRes.value !== d ? " → " + bdRes.value : "")
+          };
+          var curY = new Date().getFullYear();
+          var pySum = reduceNum(m, false).value + reduceNum(d, false).value + reduceNum(curY, false).value;
+          var pyRes = reduceNum(pySum, false);
+          personalYear = {
+            year: curY,
+            value: pyRes.value,
+            isMaster: false,
+            math: curY + " cycle: " + m + " + " + d + " + " + curY + " → " + pyRes.value
+          };
+        }
+
+        var expression = null, soulUrge = null, personality = null, tiles = [];
+        if (cleanName){
+          var words = cleanName.split(/\s+/);
+          var allSum = 0, vowelSum = 0, consSum = 0;
+          words.forEach(function(w, wi){
+            if (wi > 0) tiles.push({ space: true });
+            var lettersOnly = w.replace(/[^a-zA-Z]/g, "");
+            for (var i = 0; i < lettersOnly.length; i++){
+              var ch = lettersOnly.charAt(i);
+              var val = pythagVal(ch);
+              var vow = isVowelLetter(ch, lettersOnly, i);
+              allSum += val;
+              if (vow) vowelSum += val; else consSum += val;
+              tiles.push({ ch: ch.toUpperCase(), val: val, vowel: vow });
+            }
+          });
+          if (allSum > 0){
+            var exR = reduceNum(allSum, true);
+            expression = { value: exR.value, isMaster: exR.isMaster, math: "All letters = " + allSum + (exR.value !== allSum ? " → " + exR.value : "") };
+          }
+          if (vowelSum > 0){
+            var suR = reduceNum(vowelSum, true);
+            soulUrge = { value: suR.value, isMaster: suR.isMaster, math: "Vowels = " + vowelSum + (suR.value !== vowelSum ? " → " + suR.value : "") };
+          }
+          if (consSum > 0){
+            var peR = reduceNum(consSum, true);
+            personality = { value: peR.value, isMaster: peR.isMaster, math: "Consonants = " + consSum + (peR.value !== consSum ? " → " + peR.value : "") };
+          }
+        }
+        return { cleanName: cleanName, lifePath: lifePath, birthday: birthday, personalYear: personalYear, expression: expression, soulUrge: soulUrge, personality: personality, tiles: tiles };
+      }
+
+      function buildNumerologyPane(num, rayCount, rayNamesMap, sun, moon, rising){
+        var out = '<div class="num-note"><strong>Companion Lens:</strong> Alice Bailey\'s published <em>Esoteric Astrology</em> does not include Pythagorean name/birth numerology. This separate tab pairs classic Pythagorean numerology with her <strong>Seven Rays</strong> framework as an additional mirror for reflection.</div>';
+
+        if (!num.lifePath && !num.expression){
+          out += '<div class="card"><h3>Add a Name or Birth Date for Numerology</h3><p>Enter a <strong>Name</strong> (for Expression, Soul Urge, and Personality numbers) and/or a <strong>Birth Date</strong> (for Life Path, Birthday, and Personal Year numbers) in the chart panel, then regenerate the reading.</p></div>';
+          return { html: out, text: "" };
+        }
+
+        var lines = ["", "ESOTERIC NUMEROLOGY (COMPANION LENS)"];
+        function card(label, roleHint, data){
+          if (!data) return "";
+          var m = NUM_MEANINGS[data.value] || NUM_MEANINGS[1];
+          lines.push(label + " " + data.value + " (" + m.title + ") — " + data.math + ". " + m.desc + " [" + m.ray + "]");
+          return '<div class="num-card'+(data.isMaster?' master':'')+'">'+
+            '<div class="nc-top"><span class="nc-k">'+esc(label)+'</span><span class="nc-num">'+data.value+'</span></div>'+
+            '<h4 class="nc-title">'+esc(m.title)+'</h4>'+
+            '<div class="nc-math">'+esc(data.math)+'</div>'+
+            '<p><strong>'+esc(roleHint)+':</strong> '+esc(m.desc)+'</p>'+
+            '<div class="nc-ray">✦ '+esc(m.ray)+'</div>'+
+            '</div>';
+        }
+
+        out += '<div class="num-grid">';
+        out += card("Life Path", "Core journey", num.lifePath);
+        out += card("Expression / Destiny", "Natural gifts", num.expression);
+        out += card("Soul Urge", "Inner heart's desire", num.soulUrge);
+        out += card("Personality", "Outer impression", num.personality);
+        out += card("Birthday Gift", "Innate talent", num.birthday);
+        out += card("Personal Year ("+(num.personalYear?num.personalYear.year:"")+")", "This year's focus", num.personalYear);
+        out += '</div>';
+
+        // Letter breakdown visual
+        if (num.tiles.length){
+          out += '<div class="card"><h3>Pythagorean Name Breakdown — '+esc(num.cleanName)+'</h3>'+
+            '<p style="font-size:.88rem;">Each letter maps to 1–9 (A=1 through I=9, repeating). Highlighted vowels form your <strong>Soul Urge</strong>; consonants form your <strong>Personality</strong>; all letters together form your <strong>Expression</strong>.</p>'+
+            '<div class="letter-strip">';
+          num.tiles.forEach(function(t){
+            if (t.space){ out += '<div class="l-tile space"></div>'; }
+            else {
+              out += '<div class="l-tile'+(t.vowel?' vowel':'')+'"><span class="lc">'+esc(t.ch)+'</span><span class="ln">'+t.val+'</span></div>';
+            }
+          });
+          out += '</div><div class="legend-dots"><span><i class="dot vowel"></i> Vowel (Soul Urge)</span><span><i class="dot"></i> Consonant (Personality)</span></div></div>';
+        }
+
+        // Seven Rays <-> Numerology Resonance Bridge
+        var coreNums = [
+          num.lifePath ? { label:"Life Path "+num.lifePath.value, m: NUM_MEANINGS[num.lifePath.value] } : null,
+          num.expression ? { label:"Expression "+num.expression.value, m: NUM_MEANINGS[num.expression.value] } : null,
+          num.soulUrge ? { label:"Soul Urge "+num.soulUrge.value, m: NUM_MEANINGS[num.soulUrge.value] } : null,
+          num.personality ? { label:"Personality "+num.personality.value, m: NUM_MEANINGS[num.personality.value] } : null
+        ].filter(Boolean);
+
+        var shared = [];
+        coreNums.forEach(function(cn){
+          if (cn.m && rayCount[cn.m.rayNum]){
+            shared.push('<strong>'+esc(cn.label)+'</strong> shares <strong>Ray '+cn.m.rayNum+' ('+esc(rayNamesMap[cn.m.rayNum])+')</strong> with your natal core three — amplifying this ray across both astrology and numerology.');
+          }
+        });
+
+        out += '<div class="card"><h3>Bridge to Bailey\'s Seven Rays</h3>';
+        if (shared.length){
+          out += '<p>Where your core numbers resonate with the Rays carried by your Sun ('+sun.sign.name+'), Moon ('+moon.sign.name+'), and Rising ('+rising.sign.name+'):</p><div class="bridge-list">';
+          shared.forEach(function(s){ out += '<div class="bridge-item">'+s+'</div>'; });
+          out += '</div>';
+          lines.push("RAY HARMONICS: " + shared.map(function(s){ return s.replace(/<[^>]+>/g,""); }).join(" "));
+        } else {
+          out += '<p>Your core numerology numbers introduce <strong>complementary Rays</strong> alongside the Rays of your '+sun.sign.name+' Sun, '+moon.sign.name+' Moon, and '+rising.sign.name+' Rising — showing balancing qualities you can draw on when your natal signs feel stretched.</p>';
+        }
+        out += '</div>';
+
+        return { html: out, text: lines.join("\n") + "\n" };
+      }
+
       /* ---------- Generate ---------- */
       var lastText = "", lastName = "reading";
 
@@ -961,6 +1225,11 @@
         var text = "";
         function T(s){ text += s + "\n"; }
 
+        var numData = computeNumerology(name, birth);
+        var numBadge = [];
+        if (numData.lifePath) numBadge.push("LP " + numData.lifePath.value);
+        if (numData.soulUrge) numBadge.push("SU " + numData.soulUrge.value);
+
         /* Header */
         html += '<div class="r-head"><h2>'+esc(displayName)+'</h2>'+
           '<p class="for-line">An esoteric reading in the framework of Alice Bailey'+(bornLine() ? " · Born "+esc(bornLine()) : "")+(place ? " · "+esc(place) : "")+'</p>'+
@@ -969,7 +1238,16 @@
           '<span class="chip">☽ Moon in '+moon.sign.name+degStr(moon)+'</span>'+
           '<span class="chip">↑ '+rising.sign.name+' rising'+degStr(rising)+'</span>'+
           (mc ? '<span class="chip">MC in '+mc.name+'</span>' : '')+
+          (numData.lifePath ? '<span class="chip">✦ Life Path '+numData.lifePath.value+'</span>' : '')+
           '</div></div>';
+
+        /* Reading View Tabs: Esoteric Astrology | Esoteric Numerology */
+        html += '<div class="reading-tabs" role="tablist" aria-label="Reading sections view">'+
+          '<button type="button" class="reading-tab active" id="rTabAstro" role="tab" aria-selected="true">☉ Esoteric Astrology</button>'+
+          '<button type="button" class="reading-tab" id="rTabNum" role="tab" aria-selected="false">✦ Esoteric Numerology'+(numBadge.length ? ' <small style="opacity:.78;font-weight:700;">('+esc(numBadge.join(" · "))+')</small>' : '')+'</button>'+
+          '</div>';
+
+        html += '<div class="reading-pane active" id="rPaneAstro" role="tabpanel">';
 
         /* Sticky Reading Jump Nav */
         html += '<nav class="jump-nav" aria-label="Reading sections">'+
@@ -1104,15 +1382,40 @@
         var oneLine = "A "+sun.sign.name+" personality, carrying a "+moon.sign.name+" past, learning to let a "+rising.sign.name+" soul lead — "+sun.sign.keyword.split(",")[0]+" steadily converted, through "+rising.sign.eso+"'s work, into "+rising.sign.keyword+".";
         html += '<div class="one-line" id="secSynthesis"><span class="lbl">The reading in one line</span><p>'+esc(oneLine)+'</p></div>';
         html += '<div class="card"><h3>How to sit with this reading</h3><p>Bailey\'s own instruction was to hold the three points together and watch them over time, not to act on any single line. The Moon sign describes a pattern to <em>notice</em> when it runs; the Sun sign describes equipment to <em>use deliberately</em>; the rising sign describes a quality to <em>practise</em>, especially when it feels least natural. Where the rising sign\'s labour and the Moon\'s labour seem to contradict each other is usually where the real work of the chart is happening.</p></div>';
+        html += '</div>'; /* end #rPaneAstro */
+
+        /* Numerology Companion Tab Pane */
+        var numPane = buildNumerologyPane(numData, rayCount, rayNamesMap, sun, moon, rising);
+        html += '<div class="reading-pane" id="rPaneNum" role="tabpanel">' + numPane.html + '</div>';
+
         T("IN ONE LINE");
         T(oneLine);
+        if (numPane.text) T(numPane.text);
         T("");
-        T("Generated with the framework of Alice Bailey's Esoteric Astrology (1951) and The Labours of Hercules. An interpretive reading in her system — a prompt for reflection, not a prediction.");
+        T("Generated with the framework of Alice Bailey's Esoteric Astrology (1951) and The Labours of Hercules, plus a companion Pythagorean numerology lens.");
 
         lastText = text;
         var r = document.getElementById("reading");
         r.innerHTML = html;
         r.classList.add("show");
+
+        var rTabAstro = document.getElementById("rTabAstro");
+        var rTabNum = document.getElementById("rTabNum");
+        var rPaneAstro = document.getElementById("rPaneAstro");
+        var rPaneNum = document.getElementById("rPaneNum");
+        if (rTabAstro && rTabNum){
+          rTabAstro.addEventListener("click", function(){
+            rTabAstro.classList.add("active"); rTabAstro.setAttribute("aria-selected", "true");
+            rTabNum.classList.remove("active"); rTabNum.setAttribute("aria-selected", "false");
+            rPaneAstro.classList.add("active"); rPaneNum.classList.remove("active");
+          });
+          rTabNum.addEventListener("click", function(){
+            rTabNum.classList.add("active"); rTabNum.setAttribute("aria-selected", "true");
+            rTabAstro.classList.remove("active"); rTabAstro.setAttribute("aria-selected", "false");
+            rPaneNum.classList.add("active"); rPaneAstro.classList.remove("active");
+          });
+        }
+
         document.getElementById("readingEmpty").style.display = "none";
         document.getElementById("actionRow").style.display = "flex";
         r.scrollIntoView({behavior:"smooth", block:"start"});
