@@ -13,6 +13,7 @@
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
       * { box-sizing: border-box; }
       :root{
+        color-scheme: light;
         --bg:#f6f1e6; --bg2:#efe7d3; --surface:#fffdf7; --surface2:#fbf7ec;
         --ink:#1d2433; --ink-soft:#4a5163; --muted:#7a7462;
         --line:#ddd2b8; --line-strong:#c9b98f;
@@ -23,141 +24,227 @@
         --rising:#0f766e; --rising-bg:#dcf0ec;
         --danger:#9a3412;
         --radius:14px;
-        --shadow:0 10px 30px rgba(60,48,10,.10);
+        --shadow:0 10px 30px rgba(60,48,10,.09);
       }
-      @media (prefers-color-scheme: dark){
-        :root{
-          --bg:#12141d; --bg2:#171a26; --surface:#1c202e; --surface2:#232838;
-          --ink:#ece7d8; --ink-soft:#c6c9d4; --muted:#9a9585;
-          --line:#333a4f; --line-strong:#4a5470;
-          --gold:#d4ab4e; --gold-deep:#e8c877; --gold-soft:#2e2a1c;
-          --navy:#aebfe0; --navy-soft:#c3d0ea;
-          --sun:#f2b26b; --sun-bg:#33261a;
-          --moon:#aebccf; --moon-bg:#252c3a;
-          --rising:#6fd3c5; --rising-bg:#173330;
-          --shadow:0 10px 30px rgba(0,0,0,.35);
-        }
+      :root[data-theme="dark"]{
+        color-scheme: dark;
+        --bg:#10131c; --bg2:#161a26; --surface:#1a1f2e; --surface2:#22283a;
+        --ink:#f0eadb; --ink-soft:#c8ccd8; --muted:#979282;
+        --line:#30384e; --line-strong:#4a5573;
+        --gold:#d9b057; --gold-deep:#ecd088; --gold-soft:#2b2619;
+        --navy:#b6c6e6; --navy-soft:#cad6ee;
+        --sun:#f2b26b; --sun-bg:#33261a;
+        --moon:#aebccf; --moon-bg:#252c3a;
+        --rising:#6fd3c5; --rising-bg:#173330;
+        --shadow:0 12px 34px rgba(0,0,0,.38);
       }
       html{ scroll-behavior:smooth; }
       body{
         margin:0; background:var(--bg); color:var(--ink);
+        background-image:
+          radial-gradient(circle at 14% 6%, color-mix(in srgb, var(--gold) 10%, transparent) 0%, transparent 42%),
+          radial-gradient(circle at 86% 12%, color-mix(in srgb, var(--rising) 8%, transparent) 0%, transparent 40%);
         font-family:"Mulish", system-ui, -apple-system, sans-serif;
-        font-size:16.5px; line-height:1.6;
+        font-size:16px; line-height:1.6;
+        transition: background-color .2s ease, color .2s ease;
       }
       h1,h2,h3,.serif{ font-family:"Cormorant Garamond", Georgia, serif; }
       a{ color:var(--gold-deep); }
       .wrap{ max-width:1180px; margin:0 auto; padding:0 18px 64px; }
 
-      /* ---------- Intro ---------- */
-      .intro{ padding:38px 0 8px; max-width:820px; }
-      .intro h1{ font-size:clamp(2.1rem,5.5vw,3.2rem); line-height:1.05; margin:0 0 12px; font-weight:700; color:var(--ink); }
+      /* ---------- Top Bar & Intro ---------- */
+      .topbar{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 0 6px; }
+      .eyebrow{ font-size:.74rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-deep); display:inline-flex; align-items:center; gap:7px; }
+      .theme-btn{
+        min-height:2.25rem; padding:6px 13px; border-radius:999px; font-size:.82rem; font-weight:700;
+        background:var(--surface); border:1px solid var(--line-strong); color:var(--ink);
+        display:inline-flex; align-items:center; gap:7px; box-shadow:0 2px 8px rgba(0,0,0,.05);
+        white-space:nowrap; flex:0 0 auto;
+      }
+      .theme-btn:hover{ border-color:var(--gold); color:var(--gold-deep); }
+
+      .intro{ padding:14px 0 8px; max-width:100%; }
+      .intro h1{ font-size:clamp(2.1rem,4.6vw,3.1rem); line-height:1.06; margin:0 0 10px; font-weight:700; color:var(--ink); max-width:22ch; }
       .intro h1 em{ font-style:italic; color:var(--gold-deep); }
-      .intro p.lede{ font-size:1.08rem; color:var(--ink-soft); margin:0 0 14px; max-width:68ch; }
-      .trio{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:22px 0 6px; }
-      .trio-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px 16px 12px; }
-      .trio-card .glyph{ font-size:1.7rem; line-height:1; display:block; margin-bottom:6px; }
-      .trio-card h3{ margin:0 0 4px; font-size:1.25rem; }
-      .trio-card p{ margin:0; font-size:.92rem; color:var(--ink-soft); }
+      .intro p.lede{ font-size:1.03rem; color:var(--ink-soft); margin:0 0 16px; max-width:74ch; }
+      .trio{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:18px 0 4px; }
+      .trio-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:15px 16px 14px; box-shadow:var(--shadow); display:flex; flex-direction:column; }
+      .trio-card .trio-top{ display:flex; align-items:center; gap:9px; margin-bottom:5px; }
+      .trio-card .glyph{ font-size:1.45rem; line-height:1; flex:0 0 auto; font-variant-emoji:text; }
+      .trio-card h3{ margin:0; font-size:1.22rem; line-height:1.15; }
+      .trio-card p{ margin:0; font-size:.89rem; color:var(--ink-soft); }
       .trio-card.sun{ border-top:4px solid var(--sun); } .trio-card.sun .glyph{ color:var(--sun); }
       .trio-card.moon{ border-top:4px solid var(--moon); } .trio-card.moon .glyph{ color:var(--moon); }
       .trio-card.rising{ border-top:4px solid var(--rising); } .trio-card.rising .glyph{ color:var(--rising); }
-      @media (max-width:640px){ .trio{ grid-template-columns:1fr; } }
+      @media (max-width:720px){ .trio{ grid-template-columns:1fr; } }
 
       /* ---------- Layout ---------- */
-      .layout{ display:grid; grid-template-columns:400px 1fr; gap:22px; align-items:start; margin-top:22px; }
-      @media (max-width:920px){ .layout{ grid-template-columns:1fr; } }
+      .layout{ display:grid; grid-template-columns:410px 1fr; gap:24px; align-items:start; margin-top:22px; }
+      @media (max-width:960px){ .layout{ grid-template-columns:1fr; } }
 
-      /* ---------- Form ---------- */
+      /* ---------- Form & Mode Tabs ---------- */
       .panel{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
-      .form-panel{ padding:20px; position:sticky; top:14px; }
-      @media (max-width:920px){ .form-panel{ position:static; } }
-      .form-panel h2{ margin:0 0 2px; font-size:1.55rem; }
-      .form-panel .sub{ margin:0 0 16px; font-size:.9rem; color:var(--muted); }
-      fieldset{ border:none; margin:0 0 18px; padding:0; }
-      legend{ font-family:"Cormorant Garamond",serif; font-size:1.2rem; font-weight:700; padding:0; margin-bottom:8px; color:var(--navy); }
-      label{ display:block; font-size:.82rem; font-weight:700; letter-spacing:.02em; color:var(--ink-soft); margin-bottom:4px; }
-      input[type="text"], input[type="date"], input[type="time"], select, input[type="number"]{
-        width:100%; padding:9px 11px; border:1px solid var(--line-strong); border-radius:9px;
-        background:var(--surface2); color:var(--ink); font:inherit; font-size:.98rem;
+      .form-panel{ padding:20px; }
+      .form-panel h2{ margin:0 0 4px; font-size:1.55rem; }
+      .form-panel .sub{ margin:0 0 14px; font-size:.88rem; color:var(--muted); }
+
+      .mode-tabs{
+        display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:5px;
+        background:var(--surface2); border:1px solid var(--line); border-radius:12px; margin-bottom:16px;
       }
+      .mode-tab{
+        min-height:2.4rem; padding:7px 10px; border-radius:8px; border:1px solid transparent;
+        background:transparent; color:var(--ink-soft); font-size:.83rem; font-weight:700; transition:all .15s ease;
+      }
+      .mode-tab.active{
+        background:var(--navy); color:#f8f2e4; border-color:var(--navy); box-shadow:0 2px 8px rgba(0,0,0,.14);
+      }
+      :root[data-theme="dark"] .mode-tab.active{ background:var(--gold); color:#171308; border-color:var(--gold); }
+      .mode-pane{ display:none; }
+      .mode-pane.active{ display:block; }
+
+      fieldset{ border:none; margin:0 0 16px; padding:0; }
+      legend{ font-family:"Cormorant Garamond",serif; font-size:1.22rem; font-weight:700; padding:0; margin-bottom:8px; color:var(--navy); }
+      label{ display:block; font-size:.8rem; font-weight:700; letter-spacing:.02em; color:var(--ink-soft); margin-bottom:4px; }
+      input[type="text"], input[type="date"], input[type="time"], select, input[type="number"]{
+        width:100%; padding:8px 11px; border:1px solid var(--line-strong); border-radius:9px;
+        background:var(--surface2); color:var(--ink); font:inherit; font-size:.94rem;
+      }
+      select{ font-variant-emoji:text; }
       input:focus, select:focus{ outline:2px solid var(--gold); outline-offset:1px; border-color:var(--gold); }
-      .field{ margin-bottom:12px; }
-      .sign-row{ display:grid; grid-template-columns:1fr 76px; gap:8px; align-items:end; }
+      .field{ margin-bottom:11px; }
+      .date-time-row{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+      @media (max-width:440px){ .date-time-row{ grid-template-columns:1fr; } }
+      .sign-row{ display:grid; grid-template-columns:1fr 78px; gap:8px; align-items:end; }
       .sign-row .deg label{ text-align:center; }
-      .core-block{ border:1px solid var(--line); border-radius:11px; padding:12px 12px 2px; margin-bottom:10px; background:var(--surface2); }
+      .core-block{ border:1px solid var(--line); border-radius:11px; padding:11px 12px 10px; margin-bottom:10px; background:var(--surface2); }
       .core-block.sun{ border-left:5px solid var(--sun); }
       .core-block.moon{ border-left:5px solid var(--moon); }
       .core-block.rising{ border-left:5px solid var(--rising); }
-      .core-block .block-title{ font-weight:800; font-size:.95rem; margin-bottom:8px; display:flex; align-items:center; gap:7px; }
-      .core-block .block-title small{ font-weight:600; color:var(--muted); font-size:.78rem; }
-      .planet-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px 12px; }
-      @media (max-width:420px){ .planet-grid{ grid-template-columns:1fr; } }
-      .planet-cell .sign-row{ grid-template-columns:1fr 62px; }
-      .rx-row{ display:flex; align-items:center; gap:7px; margin-top:5px; font-size:.8rem; color:var(--ink-soft); }
-      .rx-row input{ width:19px; height:19px; accent-color:var(--gold-deep); }
+      .core-block .block-title{ font-weight:800; font-size:.92rem; margin-bottom:7px; display:flex; align-items:center; gap:7px; font-variant-emoji:text; }
+      .core-block .block-title small{ font-weight:600; color:var(--muted); font-size:.76rem; }
+
+      /* Spacious stacked planet cards so sign names never wrap or clip on any screen */
+      .planet-grid{ display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+      .planet-cell{
+        display:flex; flex-direction:column; gap:6px;
+        padding:8px 10px; border-radius:10px; background:var(--surface2); border:1px solid var(--line);
+      }
+      .planet-cell .p-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+      .planet-cell .p-lbl{ font-size:.84rem; font-weight:800; color:var(--ink); display:inline-flex; align-items:center; gap:5px; font-variant-emoji:text; white-space:nowrap; margin:0; }
+      .planet-cell .p-inputs{ display:grid; grid-template-columns:1fr 70px; gap:8px; align-items:center; }
+      .planet-cell select, .planet-cell input[type="number"]{ min-height:2.35rem; padding:5px 9px; font-size:.88rem; }
+      .planet-cell input[type="number"]{ text-align:center; }
+      .planet-cell .rx-mini{ display:inline-flex; align-items:center; gap:5px; font-size:.78rem; font-weight:700; color:var(--ink-soft); cursor:pointer; margin:0; white-space:nowrap; }
+      .planet-cell .rx-mini input{ width:16px; height:16px; accent-color:var(--gold-deep); cursor:pointer; }
+
+      .rx-row{ display:flex; align-items:center; gap:7px; margin-top:4px; font-size:.8rem; color:var(--ink-soft); }
+      .rx-row input{ width:18px; height:18px; accent-color:var(--gold-deep); }
       .rx-row label{ margin:0; font-size:.8rem; font-weight:600; cursor:pointer; padding:4px 0; }
-      details.more{ border-top:1px dashed var(--line-strong); padding-top:12px; margin-top:4px; }
-      details.more summary{ cursor:pointer; font-weight:800; font-size:.95rem; color:var(--navy); padding:6px 0; }
+      details.more{
+        border:1px solid var(--line); border-radius:11px; padding:10px 12px; margin-top:6px; background:var(--surface);
+      }
+      details.more summary{
+        cursor:pointer; font-weight:800; font-size:.9rem; color:var(--navy); padding:2px 0;
+        display:flex; align-items:center; justify-content:space-between; list-style:none;
+      }
+      details.more summary::-webkit-details-marker{ display:none; }
+      details.more summary .badge{
+        font-size:.73rem; font-weight:700; padding:2px 9px; border-radius:999px;
+        background:var(--gold-soft); color:var(--gold-deep); border:1px solid var(--line-strong);
+        white-space:nowrap; flex:0 0 auto;
+      }
       .btn-row{ display:flex; flex-wrap:wrap; gap:9px; margin-top:16px; }
       button{
-        font:inherit; font-weight:800; cursor:pointer; border-radius:10px; padding:10px 18px;
+        font:inherit; font-weight:800; cursor:pointer; border-radius:10px; padding:10px 16px;
         border:1px solid var(--line-strong); background:var(--surface2); color:var(--ink);
+        transition: filter .15s ease, border-color .15s ease, transform .1s ease;
       }
-      button.primary{ background:var(--navy); color:#f5efe0; border-color:var(--navy); flex:1 1 100%; font-size:1.02rem; padding:13px 18px; }
-      @media (prefers-color-scheme: dark){ button.primary{ background:var(--gold); color:#1d1a0e; border-color:var(--gold); } }
-      button.primary:hover{ filter:brightness(1.12); }
+      button.primary{ background:var(--navy); color:#f5efe0; border-color:var(--navy); flex:1 1 100%; font-size:.98rem; padding:12px 16px; }
+      :root[data-theme="dark"] button.primary{ background:var(--gold); color:#1a1609; border-color:var(--gold); }
+      button.primary:hover{ filter:brightness(1.1); }
       button.gold{ background:var(--gold-soft); border-color:var(--gold); color:var(--gold-deep); }
+      button.ghost{ background:transparent; border-color:var(--line-strong); font-size:.86rem; }
       button:active{ transform:translateY(1px); }
-      .form-error{ display:none; background:#fbe9e2; color:var(--danger); border:1px solid #e5b49e; border-radius:9px; padding:10px 12px; font-size:.9rem; margin-top:12px; font-weight:600; }
-      @media (prefers-color-scheme: dark){ .form-error{ background:#3a211a; border-color:#7a4630; color:#f0b49a; } }
+      .form-error{ display:none; background:#fbe9e2; color:var(--danger); border:1px solid #e5b49e; border-radius:9px; padding:10px 12px; font-size:.88rem; margin-top:12px; font-weight:600; }
+      :root[data-theme="dark"] .form-error{ background:#3a211a; border-color:#7a4630; color:#f0b49a; }
       .form-error.show{ display:block; }
-      .hint{ font-size:.82rem; color:var(--muted); margin-top:10px; }
+      .hint{ font-size:.8rem; color:var(--muted); margin-top:10px; line-height:1.5; }
 
       /* ---------- Birth-details calculator ---------- */
-      .calc-box{ background:var(--gold-soft); border:1px solid var(--gold); border-radius:11px; padding:14px 14px 10px; margin-bottom:18px; }
-      .calc-box h3{ margin:0 0 4px; font-size:1.28rem; color:var(--gold-deep); }
-      .calc-box p{ margin:0 0 10px; font-size:.9rem; color:var(--ink-soft); }
-      .calc-btn{ width:100%; background:var(--navy); color:#f5efe0; border-color:var(--navy); font-size:.99rem; padding:12px 14px; }
-      @media (prefers-color-scheme: dark){ .calc-btn{ background:var(--gold); color:#1d1a0e; border-color:var(--gold); } }
-      .calc-btn:hover{ filter:brightness(1.12); }
-      .city-info{ font-size:.82rem; color:var(--ink-soft); margin-top:5px; }
+      .calc-box{ background:var(--gold-soft); border:1px solid var(--gold); border-radius:12px; padding:14px; margin-top:4px; }
+      .calc-box p{ margin:0 0 10px; font-size:.86rem; color:var(--ink-soft); }
+      .calc-btn{ width:100%; background:var(--navy); color:#f5efe0; border-color:var(--navy); font-size:.97rem; padding:12px 14px; }
+      :root[data-theme="dark"] .calc-btn{ background:var(--gold); color:#1a1609; border-color:var(--gold); }
+      .calc-btn:hover{ filter:brightness(1.1); }
+      .city-info{ font-size:.8rem; color:var(--ink-soft); margin-top:5px; }
       .city-info:empty{ display:none; }
-      .calc-status{ display:none; margin-top:11px; font-size:.9rem; border-radius:9px; padding:10px 12px; }
+      .calc-status{ display:none; margin-top:11px; font-size:.86rem; border-radius:9px; padding:10px 12px; }
       .calc-status.show{ display:block; }
       .calc-status.ok{ background:var(--surface); border:1px solid var(--line-strong); color:var(--ink-soft); }
       .calc-status.ok strong{ color:var(--ink); }
       .calc-status.err{ background:#fbe9e2; border:1px solid #e5b49e; color:var(--danger); font-weight:600; }
-      @media (prefers-color-scheme: dark){ .calc-status.err{ background:#3a211a; border-color:#7a4630; color:#f0b49a; } }
-      .calc-status ul{ margin:6px 0 2px; padding-left:18px; }
+      :root[data-theme="dark"] .calc-status.err{ background:#3a211a; border-color:#7a4630; color:#f0b49a; }
+      .calc-status ul{ margin:6px 0 6px; padding-left:18px; }
+      .inline-link-btn{
+        min-height:auto; padding:4px 10px; margin-top:6px; font-size:.8rem; border-radius:999px;
+        background:var(--gold-soft); border:1px solid var(--gold); color:var(--gold-deep);
+      }
       details.manual-coords{ margin-top:10px; }
-      details.manual-coords summary{ cursor:pointer; font-weight:700; font-size:.88rem; color:var(--gold-deep); padding:5px 0; }
+      details.manual-coords summary{ cursor:pointer; font-weight:700; font-size:.84rem; color:var(--gold-deep); padding:4px 0; }
       .coord-grid{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:6px; }
       @media (max-width:480px){ .coord-grid{ grid-template-columns:1fr; } }
-      .coord-note{ font-size:.8rem !important; margin-top:8px !important; }
+      .coord-note{ font-size:.78rem !important; margin-top:8px !important; }
 
-      /* ---------- Reading ---------- */
+      /* ---------- Reading & Jump Nav ---------- */
       .reading-empty{
-        border:1.5px dashed var(--line-strong); border-radius:var(--radius); padding:44px 26px; text-align:center;
-        color:var(--muted); background:var(--surface2);
+        border:1.5px dashed var(--line-strong); border-radius:var(--radius); padding:48px 28px; text-align:center;
+        color:var(--muted); background:var(--surface); box-shadow:var(--shadow);
       }
-      .reading-empty .big-glyph{ font-size:2.6rem; color:var(--gold); display:block; margin-bottom:8px; }
-      .reading-empty p{ margin:0 auto; max-width:46ch; }
+      .reading-empty .big-glyph{ font-size:2.4rem; color:var(--gold); display:block; margin-bottom:10px; letter-spacing:.25em; font-variant-emoji:text; }
+      .reading-empty h3{ margin:0 0 8px; font-size:1.65rem; color:var(--ink); }
+      .reading-empty p{ margin:0 auto 18px; max-width:48ch; color:var(--ink-soft); font-size:.95rem; }
+      .empty-actions{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
       #reading{ display:none; }
       #reading.show{ display:block; }
-      .r-head{ background:var(--navy); color:#f3eedd; border-radius:var(--radius); padding:24px 24px 18px; margin-bottom:16px; }
-      @media (prefers-color-scheme: dark){ .r-head{ background:#232c44; } }
-      .r-head h2{ margin:0 0 2px; font-size:2rem; line-height:1.1; color:#fff8e6; }
-      .r-head .for-line{ font-size:.95rem; opacity:.85; margin:0 0 12px; }
+      .r-head{ background:var(--navy); color:#f3eedd; border-radius:var(--radius); padding:24px 24px 18px; margin-bottom:12px; }
+      :root[data-theme="dark"] .r-head{ background:linear-gradient(135deg,#202840,#182035); border:1px solid var(--line-strong); }
+      .r-head h2{ margin:0 0 3px; font-size:2.05rem; line-height:1.1; color:#fff8e6; }
+      .r-head .for-line{ font-size:.92rem; opacity:.86; margin:0 0 12px; }
       .chips{ display:flex; flex-wrap:wrap; gap:7px; }
-      .chip{ background:rgba(255,248,230,.14); border:1px solid rgba(255,248,230,.35); color:#fdf6df; border-radius:999px; padding:4px 12px; font-size:.85rem; font-weight:700; }
-      .wheel-wrap{ display:flex; gap:18px; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; margin-bottom:16px; box-shadow:var(--shadow); flex-wrap:wrap; }
-      .wheel-wrap svg{ flex:0 0 auto; margin:0 auto; }
-      .wheel-legend{ flex:1 1 220px; min-width:200px; }
-      .wheel-legend h3{ margin:0 0 8px; font-size:1.3rem; }
-      .wheel-legend ul{ margin:0; padding-left:18px; color:var(--ink-soft); font-size:.93rem; }
-      .card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; margin-bottom:16px; box-shadow:var(--shadow); }
-      .card h3{ margin:0 0 4px; font-size:1.5rem; line-height:1.15; }
-      .card h4{ margin:16px 0 4px; font-size:1.08rem; font-family:"Cormorant Garamond",serif; font-size:1.25rem; }
+      .chip{ background:rgba(255,248,230,.14); border:1px solid rgba(255,248,230,.32); color:#fdf6df; border-radius:999px; padding:4px 12px; font-size:.84rem; font-weight:700; font-variant-emoji:text; }
+
+      .jump-nav{
+        position:sticky; top:0; z-index:20;
+        display:flex; flex-wrap:wrap; align-items:center; gap:6px;
+        background:color-mix(in srgb, var(--surface) 95%, transparent);
+        backdrop-filter:blur(10px);
+        border:1px solid var(--line-strong); border-radius:0 0 12px 12px; padding:8px 10px; margin-bottom:16px;
+        box-shadow:0 6px 20px rgba(0,0,0,.09);
+      }
+      .jump-nav a{
+        text-decoration:none; font-size:.78rem; font-weight:700; color:var(--ink-soft);
+        padding:4px 10px; border-radius:999px; transition:all .15s ease;
+      }
+      .jump-nav a:hover{ background:var(--gold-soft); color:var(--gold-deep); }
+      .jump-nav .jump-edit{ margin-left:auto; border:1px solid var(--line-strong); color:var(--ink); }
+
+      .wheel-wrap{ display:flex; gap:20px; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; margin-bottom:16px; box-shadow:var(--shadow); flex-wrap:wrap; }
+      .wheel-stage{ flex:0 0 auto; margin:0 auto; width:100%; max-width:340px; }
+      .wheel-stage svg{ width:100%; height:auto; display:block; font-variant-emoji:text; }
+      .wheel-legend{ flex:1 1 240px; min-width:220px; }
+      .wheel-legend h3{ margin:0 0 8px; font-size:1.35rem; }
+      .wheel-legend ul{ margin:0 0 12px; padding-left:18px; color:var(--ink-soft); font-size:.9rem; }
+      .wheel-legend li{ margin-bottom:4px; }
+      .planet-key{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; padding-top:10px; border-top:1px dashed var(--line); }
+      .pk-pill{
+        font-size:.76rem; font-weight:700; padding:3px 9px; border-radius:999px;
+        background:var(--surface2); border:1px solid var(--line); color:var(--ink-soft); font-variant-emoji:text;
+      }
+      .pk-pill strong{ color:var(--ink); }
+      .card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; margin-bottom:16px; box-shadow:var(--shadow); scroll-margin-top:68px; }
+      .card h3{ margin:0 0 6px; font-size:1.5rem; line-height:1.15; font-variant-emoji:text; }
+      .card h4{ margin:16px 0 4px; font-family:"Cormorant Garamond",serif; font-size:1.25rem; }
       .card p{ margin:0 0 10px; color:var(--ink-soft); }
       .card p strong, .card li strong{ color:var(--ink); }
       .card ul{ margin:4px 0 10px; padding-left:20px; color:var(--ink-soft); }
@@ -165,7 +252,7 @@
       .meta-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:9px; margin:12px 0 4px; }
       .meta{ background:var(--surface2); border:1px solid var(--line); border-radius:9px; padding:9px 11px; }
       .meta .k{ font-size:.7rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); display:block; }
-      .meta .v{ font-weight:700; font-size:.95rem; }
+      .meta .v{ font-weight:700; font-size:.93rem; }
       .card.sun-card{ border-top:5px solid var(--sun); }
       .card.moon-card{ border-top:5px solid var(--moon); }
       .card.rising-card{ border-top:5px solid var(--rising); }
@@ -175,14 +262,18 @@
       @media (max-width:760px){ .labour-grid{ grid-template-columns:1fr; } }
       .labour{ background:var(--surface2); border:1px solid var(--line); border-radius:11px; padding:14px; }
       .labour .num{ font-family:"Cormorant Garamond",serif; font-size:1.9rem; color:var(--gold-deep); line-height:1; }
-      .labour h4{ margin:4px 0 4px; font-size:1.2rem; }
-      .labour p{ font-size:.9rem; margin:0 0 6px; }
-      .labour .which{ font-size:.75rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+      .labour h4{ margin:4px 0 4px; font-size:1.18rem; }
+      .labour p{ font-size:.89rem; margin:0 0 6px; }
+      .labour .which{ font-size:.74rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
       .placement{ border-top:1px dashed var(--line); padding:11px 0 3px; }
       .placement:first-of-type{ border-top:none; }
-      .placement .p-head{ font-weight:800; }
-      .placement p{ margin:2px 0 8px; font-size:.95rem; }
-      .one-line{ background:var(--gold-soft); border:1px solid var(--gold); border-radius:var(--radius); padding:22px 24px; margin-bottom:16px; text-align:center; }
+      .placement .p-head{ font-weight:800; font-variant-emoji:text; display:inline-flex; align-items:center; gap:6px; }
+      .rx-badge{
+        font-size:.72rem; font-weight:800; padding:1px 7px; border-radius:999px;
+        background:var(--gold-soft); color:var(--gold-deep); border:1px solid var(--gold);
+      }
+      .placement p{ margin:3px 0 8px; font-size:.94rem; }
+      .one-line{ background:var(--gold-soft); border:1px solid var(--gold); border-radius:var(--radius); padding:22px 24px; margin-bottom:16px; text-align:center; scroll-margin-top:68px; }
       .one-line .lbl{ font-size:.75rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--gold-deep); }
       .one-line p{ font-family:"Cormorant Garamond",serif; font-size:1.45rem; font-style:italic; line-height:1.35; margin:8px auto 0; max-width:56ch; color:var(--ink); }
       .action-row{ display:flex; flex-wrap:wrap; gap:9px; margin:4px 0 18px; }
@@ -190,13 +281,13 @@
       .copied.show{ display:inline; }
 
       /* ---------- Reference ---------- */
-      .ref-section{ margin-top:44px; }
+      .ref-section{ margin-top:44px; scroll-margin-top:24px; }
       .ref-section > h2{ font-size:1.9rem; margin:0 0 4px; }
       .ref-section > p{ color:var(--ink-soft); max-width:72ch; margin:0 0 16px; }
       .ref-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(255px,1fr)); gap:11px; }
       .ref-card{ background:var(--surface); border:1px solid var(--line); border-radius:11px; padding:13px 15px; }
       .ref-card .rc-head{ display:flex; align-items:baseline; gap:8px; margin-bottom:5px; }
-      .ref-card .rc-glyph{ font-size:1.45rem; color:var(--gold-deep); }
+      .ref-card .rc-glyph{ font-size:1.45rem; color:var(--gold-deep); font-variant-emoji:text; }
       .ref-card h3{ margin:0; font-size:1.28rem; }
       .ref-card dl{ margin:0; font-size:.86rem; color:var(--ink-soft); }
       .ref-card dt{ display:inline; font-weight:800; color:var(--ink); }
@@ -204,125 +295,168 @@
       .ref-card dd::after{ content:""; display:block; margin-bottom:2px; }
       .sources{ margin-top:36px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; }
       .sources h2{ margin:0 0 8px; font-size:1.5rem; }
-      .sources p, .sources li{ color:var(--ink-soft); font-size:.95rem; }
+      .sources p, .sources li{ color:var(--ink-soft); font-size:.94rem; }
       .sources ul{ padding-left:20px; margin:6px 0; }
       .fineprint{ font-size:.83rem; color:var(--muted); margin-top:26px; max-width:75ch; }
       @media print{
-        .form-panel, .action-row, .intro .trio{ display:none !important; }
+        .topbar, .form-panel, .action-row, .jump-nav, .intro .trio{ display:none !important; }
         .layout{ grid-template-columns:1fr; }
-        body{ background:#fff; }
+        body{ background:#fff !important; color:#111 !important; }
+        .card, .wheel-wrap, .r-head{ box-shadow:none !important; break-inside:avoid; }
       }
     </style>
   </head>
   <body>
     <div class="wrap">
 
+      <div class="topbar">
+        <span class="eyebrow">✦ A Treatise on the Seven Rays · Vol. III</span>
+        <button type="button" class="theme-btn" id="btnTheme" aria-label="Toggle light or dark theme">
+          <span id="themeIcon">☾</span>
+          <span id="themeLabel">Celestial Dark</span>
+        </button>
+      </div>
+
       <header class="intro">
         <h1>A reading in <em>Alice Bailey's</em> esoteric astrology</h1>
-        <p class="lede">Give this tool a birth date, time and city — or a natal chart you already have — and it builds the same kind of reading Bailey sets out in <em>Esoteric Astrology</em> (1951, Vol. III of <em>A Treatise on the Seven Rays</em>) and <em>The Labours of Hercules</em> — not fortune-telling, but a map of personality, past pattern, and soul purpose.</p>
+        <p class="lede">Enter a birth date, time and city — or a natal chart you already have — to build a reading in the framework of <em>Esoteric Astrology</em> (1951) and <em>The Labours of Hercules</em>: a map of personality, past pattern, and soul purpose.</p>
         <div class="trio">
-          <div class="trio-card sun"><span class="glyph">☉</span><h3>The Sun sign — personality</h3><p>Your present equipment: the qualities you are integrating in this life, and the problems that come with them.</p></div>
-          <div class="trio-card moon"><span class="glyph">☽</span><h3>The Moon sign — the past</h3><p>What Bailey calls “the prison of the soul”: inherited instinct and habit, summed up from the past, to be recognised and overcome.</p></div>
-          <div class="trio-card rising"><span class="glyph">↑</span><h3>The Rising sign — soul purpose</h3><p>The direction this life is meant to grow toward: the soul's intended quality, emerging through the personality.</p></div>
+          <div class="trio-card sun">
+            <div class="trio-top"><span class="glyph">☉</span><h3>The Sun — Personality</h3></div>
+            <p>Your present equipment: the qualities you are integrating in this life, and the tensions that come with them.</p>
+          </div>
+          <div class="trio-card moon">
+            <div class="trio-top"><span class="glyph">☽</span><h3>The Moon — The Past</h3></div>
+            <p>What Bailey calls “the prison of the soul”: inherited instinct and habit from the past, to be recognised and outgrown.</p>
+          </div>
+          <div class="trio-card rising">
+            <div class="trio-top"><span class="glyph">↑</span><h3>The Rising — Soul Purpose</h3></div>
+            <p>The direction this life is meant to grow toward: the soul's intended quality emerging through the personality.</p>
+          </div>
         </div>
       </header>
 
       <div class="layout">
         <!-- ============ FORM ============ -->
         <form class="panel form-panel" id="chartForm" novalidate>
-          <h2>Start with the birth details</h2>
-          <p class="sub">Two ways in: enter the birth date, time and city and let the tool calculate the chart — or, if you already have a chart, skip down and type the placements in directly. Only the three core signs are needed for a reading.</p>
+          <h2>Build a natal reading</h2>
+          <p class="sub">Calculate placements right here from birth details, or switch tabs to enter or fine-tune signs directly.</p>
 
-          <fieldset>
-            <legend>The person</legend>
-            <div class="field"><label for="fName">Name</label><input type="text" id="fName" placeholder="e.g. Alex Morgan" autocomplete="off" /></div>
-            <div class="field"><label for="fBirth">Birth date</label><input type="date" id="fBirth" /></div>
-            <div class="field"><label for="fTime">Birth time (the local time where they were born)</label><input type="time" id="fTime" /></div>
-            <div class="rx-row" style="margin:-4px 0 10px;"><input type="checkbox" id="fTimeUnknown" /><label for="fTimeUnknown">Birth time unknown — estimate the rising sign from midday</label></div>
-            <div class="field"><label for="fPlace">Birth city</label><input type="text" id="fPlace" list="cityList" placeholder="Start typing — e.g. Des Moines, Iowa" autocomplete="off" /><datalist id="cityList"></datalist><div class="city-info" id="cityInfo"></div></div>
-          </fieldset>
-
-          <div class="calc-box">
-            <h3>✦ Don’t know the signs? Calculate them</h3>
-            <p>If you know the birth date, time and city, this works out the Sun, Moon, rising sign, Midheaven and planets — right here in the page — and fills in the chart below, ready for the reading.</p>
-            <button type="button" id="btnCalc" class="calc-btn">⌖ &nbsp;Calculate the chart from the birth details</button>
-            <div class="calc-status" id="calcStatus" role="status"></div>
-            <details class="manual-coords" id="manualCoords">
-              <summary>Birth city not in the list? Enter its coordinates</summary>
-              <div class="coord-grid">
-                <div><label for="calcLat">Latitude</label><input type="number" id="calcLat" step="0.01" min="-90" max="90" placeholder="41.59" /></div>
-                <div><label for="calcLon">Longitude</label><input type="number" id="calcLon" step="0.01" min="-180" max="180" placeholder="−93.62" /></div>
-                <div><label for="calcOffset">UTC offset (hrs)</label><input type="number" id="calcOffset" step="0.5" min="-14" max="14" placeholder="−6" /></div>
-              </div>
-              <p class="coord-note">Latitude: north is positive. Longitude: east is positive, west is negative (Iowa is about −93). The UTC offset is the one in force on the birth date — for example −6 for Central Standard Time, −5 for Central Daylight Time. When a listed city is chosen, its coordinates and daylight-saving offset are worked out for the birth date automatically, and these boxes are filled in for you.</p>
-            </details>
+          <div class="mode-tabs" role="tablist" aria-label="Chart entry mode">
+            <button type="button" class="mode-tab active" id="tabBirth" role="tab" aria-selected="true">⌖ Calculate from Birth</button>
+            <button type="button" class="mode-tab" id="tabManual" role="tab" aria-selected="false">✦ Enter / Edit Signs</button>
           </div>
 
-          <fieldset>
-            <legend>The core three</legend>
+          <div class="field"><label for="fName">Name</label><input type="text" id="fName" placeholder="e.g. Alex Morgan" autocomplete="off" /></div>
 
-            <div class="core-block sun">
-              <div class="block-title">☉ Sun sign <small>personality · present</small></div>
-              <div class="sign-row">
-                <div><label for="sunSign">Sign</label><select id="sunSign" class="sign-select"></select></div>
-                <div class="deg"><label for="sunDeg">Degree</label><input type="number" id="sunDeg" min="0" max="29" placeholder="0–29" /></div>
+          <!-- PANE 1: BIRTH DETAILS CALCULATOR -->
+          <div class="mode-pane active" id="paneBirth" role="tabpanel">
+            <fieldset>
+              <legend>Birth details</legend>
+              <div class="date-time-row">
+                <div class="field"><label for="fBirth">Birth date</label><input type="date" id="fBirth" /></div>
+                <div class="field"><label for="fTime">Local birth time</label><input type="time" id="fTime" /></div>
               </div>
-            </div>
+              <div class="rx-row" style="margin:-4px 0 10px;"><input type="checkbox" id="fTimeUnknown" /><label for="fTimeUnknown">Birth time unknown — estimate rising sign from midday</label></div>
+              <div class="field"><label for="fPlace">Birth city</label><input type="text" id="fPlace" list="cityList" placeholder="e.g. Des Moines, Iowa" autocomplete="off" /><datalist id="cityList"></datalist><div class="city-info" id="cityInfo"></div></div>
+            </fieldset>
 
-            <div class="core-block moon">
-              <div class="block-title">☽ Moon sign <small>the past · prison of the soul</small></div>
-              <div class="sign-row">
-                <div><label for="moonSign">Sign</label><select id="moonSign" class="sign-select"></select></div>
-                <div class="deg"><label for="moonDeg">Degree</label><input type="number" id="moonDeg" min="0" max="29" placeholder="0–29" /></div>
+            <div class="calc-box">
+              <p>Calculates Sun, Moon, Rising, Midheaven, and planets locally in your browser using approximate JPL orbital elements (1800–2050).</p>
+              <button type="button" id="btnCalc" class="calc-btn">⌖ &nbsp;Calculate &amp; Generate Reading</button>
+              <div class="calc-status" id="calcStatus" role="status"></div>
+              <details class="manual-coords" id="manualCoords">
+                <summary>City not in the list? Enter coordinates</summary>
+                <div class="coord-grid">
+                  <div><label for="calcLat">Latitude</label><input type="number" id="calcLat" step="0.01" min="-90" max="90" placeholder="41.59" /></div>
+                  <div><label for="calcLon">Longitude</label><input type="number" id="calcLon" step="0.01" min="-180" max="180" placeholder="−93.62" /></div>
+                  <div><label for="calcOffset">UTC offset</label><input type="number" id="calcOffset" step="0.5" min="-14" max="14" placeholder="−6" /></div>
+                </div>
+                <p class="coord-note">North latitude &amp; east longitude are positive; west longitude is negative (e.g. −93 for Iowa). Use the UTC offset active on the birth date.</p>
+              </details>
+            </div>
+          </div>
+
+          <!-- PANE 2: MANUAL / EDIT SIGNS -->
+          <div class="mode-pane" id="paneManual" role="tabpanel">
+            <fieldset>
+              <legend>The core three</legend>
+
+              <div class="core-block sun">
+                <div class="block-title">☉ Sun sign <small>personality · present</small></div>
+                <div class="sign-row">
+                  <div><label for="sunSign">Sign</label><select id="sunSign" class="sign-select"></select></div>
+                  <div class="deg"><label for="sunDeg">Degree</label><input type="number" id="sunDeg" min="0" max="29" placeholder="0–29" /></div>
+                </div>
               </div>
-            </div>
 
-            <div class="core-block rising">
-              <div class="block-title">↑ Rising sign (Ascendant) <small>soul purpose · future</small></div>
-              <div class="sign-row">
-                <div><label for="risingSign">Sign</label><select id="risingSign" class="sign-select"></select></div>
-                <div class="deg"><label for="risingDeg">Degree</label><input type="number" id="risingDeg" min="0" max="29" placeholder="0–29" /></div>
+              <div class="core-block moon">
+                <div class="block-title">☽ Moon sign <small>the past · prison of the soul</small></div>
+                <div class="sign-row">
+                  <div><label for="moonSign">Sign</label><select id="moonSign" class="sign-select"></select></div>
+                  <div class="deg"><label for="moonDeg">Degree</label><input type="number" id="moonDeg" min="0" max="29" placeholder="0–29" /></div>
+                </div>
               </div>
-            </div>
-          </fieldset>
 
-          <fieldset>
-            <legend>Other planets <span style="font-size:.82rem;color:var(--muted);font-family:Mulish,sans-serif;font-weight:600;">(optional)</span></legend>
-            <div class="planet-grid" id="planetGrid"></div>
-            <div class="field" style="margin-top:12px;">
-              <label for="mcSign">Midheaven (MC) sign — vocation &amp; public direction</label>
-              <select id="mcSign" class="sign-select"></select>
-            </div>
-          </fieldset>
+              <div class="core-block rising">
+                <div class="block-title">↑ Rising sign (Ascendant) <small>soul purpose · future</small></div>
+                <div class="sign-row">
+                  <div><label for="risingSign">Sign</label><select id="risingSign" class="sign-select"></select></div>
+                  <div class="deg"><label for="risingDeg">Degree</label><input type="number" id="risingDeg" min="0" max="29" placeholder="0–29" /></div>
+                </div>
+              </div>
+            </fieldset>
 
-          <div class="btn-row">
-            <button type="submit" class="primary">✦ &nbsp;Generate the reading</button>
-            <button type="button" id="btnExample">Load an example chart</button>
-            <button type="button" id="btnClear">Clear</button>
+            <details class="more" id="optionalPlanetsDrawer">
+              <summary>
+                <span>Optional planets &amp; Midheaven</span>
+                <span class="badge" id="planetCountBadge">0 set</span>
+              </summary>
+              <div class="planet-grid" id="planetGrid"></div>
+              <div class="field" style="margin-top:12px;margin-bottom:2px;">
+                <label for="mcSign">Midheaven (MC) — vocation &amp; public direction</label>
+                <select id="mcSign" class="sign-select"></select>
+              </div>
+            </details>
+
+            <div class="btn-row">
+              <button type="submit" class="primary">✦ &nbsp;Generate the reading</button>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top:12px;">
+            <button type="button" class="gold" id="btnExample" style="flex:1;">Load example chart</button>
+            <button type="button" class="ghost" id="btnClear">Clear</button>
           </div>
           <div class="form-error" id="formError">Please choose at least the Sun, Moon, and Rising signs — those three are the whole basis of a Bailey reading.</div>
-          <p class="hint">Reading a chart from an app or printout instead? You just need each planet's sign (and degree, if shown). The Ascendant is the sign on the left-hand horizon point of the wheel, marked ASC. Calculated placements can be edited before you generate — if you have a printed chart, trust the printout.</p>
+          <p class="hint">Everything runs privately in your browser — nothing you enter leaves this page. Calculated placements can always be adjusted under <strong>Enter / Edit Signs</strong>.</p>
         </form>
 
         <!-- ============ READING ============ -->
         <div>
           <div class="reading-empty" id="readingEmpty">
             <span class="big-glyph">☉ ☽ ↑</span>
-            <p>The reading will appear here. Enter a birth date, time and city on the left and tap <strong>“Calculate the chart”</strong> — or fill in a chart directly, or tap <strong>“Load an example chart”</strong> to see the full format first.</p>
+            <h3>Your esoteric reading awaits</h3>
+            <p>Enter a birth date, time and city on the left to calculate a natal chart automatically, enter your placements directly, or preview a full example chart right now.</p>
+            <div class="empty-actions">
+              <button type="button" class="gold" id="btnExampleEmpty">✦ &nbsp;Load example chart (Alex Morgan)</button>
+              <a href="#refSection" style="text-decoration:none;"><button type="button" class="ghost">Explore signs &amp; rays ↓</button></a>
+            </div>
           </div>
 
           <article id="reading" aria-live="polite"></article>
 
           <div class="action-row" id="actionRow" style="display:none;">
-            <button type="button" class="gold" id="btnCopy">Copy the reading as text</button>
-            <button type="button" id="btnDownload">Download as a text file</button>
+            <button type="button" class="gold" id="btnCopy">Copy reading as text</button>
+            <button type="button" id="btnDownload">Download .txt</button>
+            <button type="button" id="btnPrint">Print / Save PDF</button>
             <span class="copied" id="copiedMsg">Copied ✓</span>
           </div>
         </div>
       </div>
 
       <!-- ============ REFERENCE ============ -->
-      <section class="ref-section">
+      <section class="ref-section" id="refSection">
         <h2>Bailey's table of signs, rays &amp; rulers</h2>
         <p>From <em>Esoteric Astrology</em>. Every sign transmits certain of the Seven Rays and is governed by three rulers: the <strong>orthodox (ordinary)</strong> ruler for the personality, the <strong>esoteric</strong> ruler for the soul, and the <strong>hierarchical</strong> ruler at the highest level. The reading above draws on this table throughout.</p>
         <div class="ref-grid" id="refGrid"></div>
@@ -492,15 +626,20 @@
 
       var PLANETS = [
         { id:"mercury", name:"Mercury", glyph:"☿", fn:"the illumined mind and the messenger between soul and personality", rx:true,
-          note:"In Bailey's system Mercury is the great hinge planet: esoteric ruler of Aries and Scorpio, orthodox ruler of Gemini and Virgo. Where Mercury sits shows how the mind can be trained to govern impulse rather than serve it." },
+          note:"In Bailey's system Mercury is the great hinge planet: esoteric ruler of Aries and Scorpio, orthodox ruler of Gemini and Virgo. Where Mercury sits shows how the mind can be trained to govern impulse rather than serve it.",
+          rxNote:"Shown retrograde in this chart, the mental faculty turns inward — thoughts are revisited, refined, and digested deeply before being spoken." },
         { id:"venus", name:"Venus", glyph:"♀", fn:"right relationship, values, and intelligent love", rx:true,
-          note:"Venus is the esoteric ruler of Gemini, so its placement colours the soul's work of relating opposites. Retrograde, its lessons turn inward: values and love are periodically withdrawn, re-examined, and re-chosen on one's own terms." },
+          note:"Venus is the esoteric ruler of Gemini, so its placement colours the soul's work of relating opposites and harmonising values through intelligent love.",
+          rxNote:"Shown retrograde in this chart, its lessons turn inward: values and love are periodically withdrawn, re-examined, and re-chosen on one's own terms." },
         { id:"mars", name:"Mars", glyph:"♂", fn:"desire, drive, and the energy that fights life's battles", rx:true,
-          note:"Mars is the orthodox ruler of Aries and co-ruler of Scorpio. Its sign shows the style of the person's drive — where the fighting energy goes, and what it is spent on." },
+          note:"Mars is the orthodox ruler of Aries and co-ruler of Scorpio. Its sign shows the style of the person's drive — where the fighting energy goes, and what it is spent on.",
+          rxNote:"Shown retrograde in this chart, drive and assertion turn inward first — asking that anger and desire be consciously examined before acting." },
         { id:"jupiter", name:"Jupiter", glyph:"♃", fn:"expansion, inclusion, and love-wisdom in expression", rx:true,
-          note:"Jupiter is the esoteric ruler of Aquarius and hierarchical ruler of Virgo. Its placement shows where life widens — and where the person can most naturally serve the group by connecting and explaining." },
+          note:"Jupiter is the esoteric ruler of Aquarius and hierarchical ruler of Virgo. Its placement shows where life widens — and where the person can most naturally serve the group by connecting and explaining.",
+          rxNote:"Shown retrograde in this chart, growth and wisdom develop primarily through inner reflection and personal philosophy rather than outward expansion alone." },
         { id:"saturn", name:"Saturn", glyph:"♄", fn:"discipline, karma, and opportunity presenting as limitation", rx:true,
-          note:"Bailey calls Saturn the planet of opportunity: its sign and house mark where life applies pressure, and where — precisely because of the pressure — the real growth is available. Retrograde, the discipline is self-imposed and worked out inwardly before it shows outwardly." },
+          note:"Bailey calls Saturn the planet of opportunity: its sign and house mark where life applies pressure, and where — precisely because of the pressure — the real growth is available.",
+          rxNote:"Shown retrograde in this chart, the discipline is self-imposed and worked out inwardly before it shows outwardly." },
         { id:"uranus", name:"Uranus", glyph:"♅", fn:"awakening, occult order, and the breaking of old forms", rx:false,
           note:"Uranus is the esoteric ruler of Libra and hierarchical ruler of Aries — the energy that shatters a pattern so a truer order can appear." },
         { id:"neptune", name:"Neptune", glyph:"♆", fn:"mystical sensitivity, devotion, and the dissolution of boundaries", rx:false,
@@ -513,10 +652,46 @@
       function planetById(id){ for (var i=0;i<PLANETS.length;i++) if (PLANETS[i].id===id) return PLANETS[i]; return null; }
       function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
+      /* ---------- Theme & Mode Tabs ---------- */
+      var rootEl = document.documentElement;
+      function applyTheme(mode){
+        rootEl.setAttribute("data-theme", mode);
+        var ico = document.getElementById("themeIcon");
+        var lbl = document.getElementById("themeLabel");
+        if (ico && lbl){
+          if (mode === "dark"){ ico.textContent = "☀\uFE0E"; lbl.textContent = "Parchment Light"; }
+          else { ico.textContent = "☾\uFE0E"; lbl.textContent = "Celestial Dark"; }
+        }
+      }
+      var savedTheme = null;
+      try { savedTheme = localStorage.getItem("bailey-theme"); } catch(e){}
+      if (savedTheme !== "light" && savedTheme !== "dark"){
+        savedTheme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+      }
+      applyTheme(savedTheme);
+      document.getElementById("btnTheme").addEventListener("click", function(){
+        var next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        try { localStorage.setItem("bailey-theme", next); } catch(e){}
+      });
+
+      function setEntryMode(mode){
+        var isBirth = mode === "birth";
+        document.getElementById("tabBirth").classList.toggle("active", isBirth);
+        document.getElementById("tabBirth").setAttribute("aria-selected", isBirth ? "true" : "false");
+        document.getElementById("tabManual").classList.toggle("active", !isBirth);
+        document.getElementById("tabManual").setAttribute("aria-selected", !isBirth ? "true" : "false");
+        document.getElementById("paneBirth").classList.toggle("active", isBirth);
+        document.getElementById("paneManual").classList.toggle("active", !isBirth);
+      }
+      document.getElementById("tabBirth").addEventListener("click", function(){ setEntryMode("birth"); });
+      document.getElementById("tabManual").addEventListener("click", function(){ setEntryMode("manual"); });
+
       /* ---------- Populate form ---------- */
+      function monoGlyph(g){ return g + "\uFE0E"; }
       function signOptions(includeBlank, blankLabel){
-        var h = includeBlank ? '<option value="">'+esc(blankLabel||"— not known —")+'</option>' : '<option value="">— choose a sign —</option>';
-        SIGNS.forEach(function(s){ h += '<option value="'+s.id+'">'+s.glyph+' '+s.name+'</option>'; });
+        var h = includeBlank ? '<option value="">'+esc(blankLabel||"— optional —")+'</option>' : '<option value="">— choose a sign —</option>';
+        SIGNS.forEach(function(s){ h += '<option value="'+s.id+'">'+monoGlyph(s.glyph)+' '+s.name+'</option>'; });
         return h;
       }
       document.querySelectorAll(".sign-select").forEach(function(sel){ sel.innerHTML = signOptions(true); });
@@ -529,19 +704,30 @@
         var cell = document.createElement("div");
         cell.className = "planet-cell";
         cell.innerHTML =
-          '<div class="sign-row"><div><label for="'+p.id+'Sign">'+p.glyph+' '+p.name+'</label>'+
-          '<select id="'+p.id+'Sign">'+signOptions(true)+'</select></div>'+
-          '<div class="deg"><label for="'+p.id+'Deg">Deg</label><input type="number" id="'+p.id+'Deg" min="0" max="29" placeholder="–" /></div></div>'+
-          (p.rx ? '<div class="rx-row"><input type="checkbox" id="'+p.id+'Rx" /><label for="'+p.id+'Rx">Retrograde (℞)</label></div>' : '');
+          '<div class="p-top"><label class="p-lbl" for="'+p.id+'Sign">'+monoGlyph(p.glyph)+' '+p.name+'</label>'+
+          (p.rx ? '<label class="rx-mini" title="Retrograde"><input type="checkbox" id="'+p.id+'Rx" />Retrograde (℞)</label>' : '')+
+          '</div>'+
+          '<div class="p-inputs"><select id="'+p.id+'Sign" class="planet-sign-sel" aria-label="'+p.name+' sign">'+signOptions(true, "— optional —")+'</select>'+
+          '<input type="number" id="'+p.id+'Deg" min="0" max="29" placeholder="Deg" aria-label="'+p.name+' degree" /></div>';
         pg.appendChild(cell);
       });
+
+      function updatePlanetBadge(){
+        var count = 0;
+        PLANETS.forEach(function(p){ if (document.getElementById(p.id+"Sign").value) count++; });
+        if (document.getElementById("mcSign").value) count++;
+        var b = document.getElementById("planetCountBadge");
+        if (b) b.textContent = count + " set";
+      }
+      pg.addEventListener("change", updatePlanetBadge);
+      document.getElementById("mcSign").addEventListener("change", updatePlanetBadge);
 
       /* ---------- Reference grid ---------- */
       var rg = document.getElementById("refGrid");
       SIGNS.forEach(function(s){
         var d = document.createElement("div");
         d.className = "ref-card";
-        d.innerHTML = '<div class="rc-head"><span class="rc-glyph">'+s.glyph+'</span><h3>'+s.name+'</h3></div>'+
+        d.innerHTML = '<div class="rc-head"><span class="rc-glyph">'+monoGlyph(s.glyph)+'</span><h3>'+s.name+'</h3></div>'+
           '<dl>'+
           '<dt>Rays: </dt><dd>'+esc(s.rayNames)+'</dd>'+
           '<dt>Cross: </dt><dd>'+s.cross+' · '+s.element+'</dd>'+
@@ -572,38 +758,131 @@
       function placementText(p, sign, rx){
         var t = p.fn.charAt(0).toUpperCase()+p.fn.slice(1)+", coloured by "+sign.name+"'s "+sign.keyword+". ";
         t += p.note;
-        if (rx) t += " Shown retrograde in this chart, which turns the whole function inward for periodic review.";
+        if (rx) t += " " + (p.rxNote || "Shown retrograde in this chart, which turns the whole function inward for periodic review.");
         return t;
       }
 
-      /* ---------- Wheel ---------- */
-      function buildWheel(sun, moon, rising, planets){
-        var cx=130, cy=130, rO=124, rI=88;
-        var svg = '<svg width="260" height="260" viewBox="0 0 260 260" role="img" aria-label="Chart wheel showing the three core placements">';
-        svg += '<circle cx="'+cx+'" cy="'+cy+'" r="'+rO+'" fill="var(--surface2)" stroke="var(--line-strong)" stroke-width="1.5"/>';
-        svg += '<circle cx="'+cx+'" cy="'+cy+'" r="'+rI+'" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>';
-        SIGNS.forEach(function(s, i){
-          var a0 = (i*30 - 90) * Math.PI/180, aMid = ((i*30+15) - 90) * Math.PI/180;
-          var x1 = cx + rI*Math.cos(a0), y1 = cy + rI*Math.sin(a0);
-          var x2 = cx + rO*Math.cos(a0), y2 = cy + rO*Math.sin(a0);
-          svg += '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="var(--line)" stroke-width="1"/>';
-          var gx = cx + ((rO+rI)/2)*Math.cos(aMid), gy = cy + ((rO+rI)/2)*Math.sin(aMid);
-          svg += '<text x="'+gx.toFixed(1)+'" y="'+(gy+6).toFixed(1)+'" text-anchor="middle" font-size="16" fill="var(--gold-deep)">'+s.glyph+'</text>';
-        });
-        function marker(sign, deg, glyph, color, rr){
-          if (!sign) return "";
-          var idx = SIGNS.indexOf(sign);
-          var ang = ((idx*30 + (deg===null?15:deg)) - 90) * Math.PI/180;
-          var x = cx + rr*Math.cos(ang), y = cy + rr*Math.sin(ang);
-          return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="13" fill="'+color+'"/>'+
-                 '<text x="'+x.toFixed(1)+'" y="'+(y+5.5).toFixed(1)+'" text-anchor="middle" font-size="13" fill="#fff">'+glyph+'</text>';
+      /* ---------- Wheel (9 o'clock Ascendant, collision-free planet rings, monochrome glyphs) ---------- */
+      function buildWheel(sun, moon, rising, planets, mc){
+        var cx=170, cy=170, rOuter=160, rZodiacIn=126, rCore=98, rInner=66, rCenter=24;
+        var ascLon = rising.sign ? (SIGNS.indexOf(rising.sign)*30 + (rising.deg===null?15:rising.deg)) : 0;
+
+        // Standard natal orientation: Ascendant pinned to 9 o'clock (180 deg SVG), zodiac flows counterclockwise
+        function lonToSvgDeg(lon){
+          return 180 - (lon - ascLon);
         }
-        svg += marker(sun.sign, sun.deg, "☉", "#b45309", 62);
-        svg += marker(moon.sign, moon.deg, "☽", "#475569", 62);
-        svg += marker(rising.sign, rising.deg, "↑", "#0f766e", 62);
-        planets.forEach(function(pl){ if (pl.sign) svg += marker(pl.sign, pl.deg, pl.planet.glyph, "#8a7a4d", 34); });
-        svg += '<circle cx="'+cx+'" cy="'+cy+'" r="17" fill="var(--gold-soft)" stroke="var(--line-strong)" stroke-width="1"/>';
-        svg += '<text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" font-size="13" fill="var(--gold-deep)">✦</text>';
+        function polar(r, svgDeg){
+          var rad = svgDeg * Math.PI / 180;
+          return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+        }
+
+        // Spread markers on a ring so clustered planets never stack on top of one another
+        function resolveCollisions(items, minGapDeg){
+          if (items.length <= 1) return items;
+          items.sort(function(a, b){ return a.dispDeg - b.dispDeg; });
+          for (var pass = 0; pass < 18; pass++){
+            for (var i = 0; i < items.length; i++){
+              var next = (i + 1) % items.length;
+              var a = items[i], b = items[next];
+              var diff = b.dispDeg - a.dispDeg;
+              if (next === 0) diff += 360;
+              if (diff < minGapDeg){
+                var push = (minGapDeg - diff) / 2 + 0.25;
+                a.dispDeg -= push;
+                b.dispDeg += push;
+              }
+            }
+          }
+          return items;
+        }
+
+        var svg = '<svg viewBox="0 0 340 340" role="img" aria-label="Natal chart wheel oriented with Ascendant on the left horizon">';
+        // Background rings
+        svg += '<circle cx="'+cx+'" cy="'+cy+'" r="'+rOuter+'" fill="var(--surface2)" stroke="var(--line-strong)" stroke-width="1.5"/>';
+        svg += '<circle cx="'+cx+'" cy="'+cy+'" r="'+rZodiacIn+'" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"/>';
+        svg += '<circle cx="'+cx+'" cy="'+cy+'" r="'+rCore+'" fill="none" stroke="var(--line)" stroke-width="0.7" stroke-dasharray="2 3"/>';
+        svg += '<circle cx="'+cx+'" cy="'+cy+'" r="'+rInner+'" fill="none" stroke="var(--line)" stroke-width="0.7" stroke-dasharray="2 3"/>';
+
+        // Horizon axis (ASC 9 o'clock <-> DSC 3 o'clock)
+        svg += '<line x1="'+(cx-rZodiacIn)+'" y1="'+cy+'" x2="'+(cx+rZodiacIn)+'" y2="'+cy+'" stroke="var(--rising)" stroke-width="1" opacity="0.45" stroke-dasharray="4 3"/>';
+
+        // 5-degree rim ticks & 12 zodiac divisions
+        for (var deg = 0; deg < 360; deg += 5){
+          var isSign = deg % 30 === 0;
+          var tickDeg = lonToSvgDeg(deg);
+          var p1 = polar(isSign ? rZodiacIn : rZodiacIn - 4, tickDeg);
+          var p2 = polar(isSign ? rOuter : rZodiacIn, tickDeg);
+          svg += '<line x1="'+p1.x.toFixed(1)+'" y1="'+p1.y.toFixed(1)+'" x2="'+p2.x.toFixed(1)+'" y2="'+p2.y.toFixed(1)+'" stroke="'+(isSign?'var(--line-strong)':'var(--line)')+'" stroke-width="'+(isSign?'1.1':'0.65')+'"/>';
+        }
+
+        // Zodiac monochrome glyphs
+        SIGNS.forEach(function(s, i){
+          var midDeg = lonToSvgDeg(i * 30 + 15);
+          var gp = polar((rOuter + rZodiacIn) / 2, midDeg);
+          svg += '<g><title>'+esc(s.name)+' ('+s.element+' · '+s.cross+' Cross)</title>'+
+            '<text x="'+gp.x.toFixed(1)+'" y="'+(gp.y+5.5).toFixed(1)+'" text-anchor="middle" font-size="15" font-family="Georgia,serif" fill="var(--gold-deep)">'+monoGlyph(s.glyph)+'</text></g>';
+        });
+
+        // Optional MC marker line
+        if (mc){
+          var mcLon = SIGNS.indexOf(mc) * 30 + 15;
+          var mcDeg = lonToSvgDeg(mcLon);
+          var mp1 = polar(rCenter + 4, mcDeg), mp2 = polar(rZodiacIn, mcDeg);
+          svg += '<line x1="'+mp1.x.toFixed(1)+'" y1="'+mp1.y.toFixed(1)+'" x2="'+mp2.x.toFixed(1)+'" y2="'+mp2.y.toFixed(1)+'" stroke="var(--gold)" stroke-width="1" opacity="0.5" stroke-dasharray="3 3"/>';
+          var mLbl = polar(rZodiacIn - 11, mcDeg);
+          svg += '<g><title>Midheaven (MC) in '+esc(mc.name)+'</title><text x="'+mLbl.x.toFixed(1)+'" y="'+(mLbl.y+3.5).toFixed(1)+'" text-anchor="middle" font-size="8.5" font-weight="800" fill="var(--gold-deep)">MC</text></g>';
+        }
+
+        // Core three markers (outer planet ring)
+        var coreMarkers = [
+          { label:"Sun in "+sun.sign.name+(sun.deg!==null?" "+sun.deg+"°":""), glyph:"☉", color:"#b45309", lon: SIGNS.indexOf(sun.sign)*30+(sun.deg===null?15:sun.deg) },
+          { label:"Moon in "+moon.sign.name+(moon.deg!==null?" "+moon.deg+"°":""), glyph:"☽", color:"#475569", lon: SIGNS.indexOf(moon.sign)*30+(moon.deg===null?15:moon.deg) },
+          { label:"Rising (ASC) in "+rising.sign.name+(rising.deg!==null?" "+rising.deg+"°":""), glyph:"↑", color:"#0f766e", lon: ascLon }
+        ].map(function(m){
+          var d = ((lonToSvgDeg(m.lon) % 360) + 360) % 360;
+          return { label:m.label, glyph:m.glyph, color:m.color, trueDeg:d, dispDeg:d };
+        });
+        resolveCollisions(coreMarkers, 20);
+
+        // Supporting planet markers (inner planet ring)
+        var innerMarkers = planets.filter(function(pl){ return pl.sign; }).map(function(pl){
+          var lon = SIGNS.indexOf(pl.sign)*30 + (pl.deg===null?15:pl.deg);
+          var d = ((lonToSvgDeg(lon) % 360) + 360) % 360;
+          return {
+            label: pl.planet.name+" in "+pl.sign.name+(pl.deg!==null?" "+pl.deg+"°":"")+(pl.rx?" ℞":""),
+            glyph: monoGlyph(pl.planet.glyph),
+            color: pl.rx ? "#9a5b13" : "#6c6144",
+            rx: pl.rx,
+            trueDeg: d,
+            dispDeg: d
+          };
+        });
+        resolveCollisions(innerMarkers, 24);
+
+        function drawRing(list, rPos, radiusPx, fontSize){
+          list.forEach(function(m){
+            var rimPt = polar(rZodiacIn, m.trueDeg);
+            var posPt = polar(rPos, m.dispDeg);
+            svg += '<line x1="'+rimPt.x.toFixed(1)+'" y1="'+rimPt.y.toFixed(1)+'" x2="'+posPt.x.toFixed(1)+'" y2="'+posPt.y.toFixed(1)+'" stroke="'+m.color+'" stroke-width="0.9" opacity="0.48"/>';
+            svg += '<circle cx="'+rimPt.x.toFixed(1)+'" cy="'+rimPt.y.toFixed(1)+'" r="2.2" fill="'+m.color+'"/>';
+            svg += '<g style="cursor:default;"><title>'+esc(m.label)+'</title>'+
+              '<circle cx="'+posPt.x.toFixed(1)+'" cy="'+posPt.y.toFixed(1)+'" r="'+radiusPx+'" fill="'+m.color+'" stroke="var(--surface)" stroke-width="1.4"/>'+
+              '<text x="'+posPt.x.toFixed(1)+'" y="'+(posPt.y + fontSize*0.36).toFixed(1)+'" text-anchor="middle" font-size="'+fontSize+'" fill="#fff">'+m.glyph+'</text>'+
+              '</g>';
+          });
+        }
+
+        drawRing(innerMarkers, rInner, 11.5, 11.5);
+        drawRing(coreMarkers, rCore, 13.5, 13.5);
+
+        // Crisp ASC horizon pill positioned clear of the ↑ badge
+        svg += '<g><title>Ascendant (left horizon)</title>'+
+          '<rect x="'+(cx - rZodiacIn + 4)+'" y="'+(cy - 24)+'" width="26" height="13" rx="6.5" fill="var(--surface)" stroke="var(--rising)" stroke-width="0.9"/>'+
+          '<text x="'+(cx - rZodiacIn + 17)+'" y="'+(cy - 14.5)+'" text-anchor="middle" font-size="8" font-weight="800" fill="var(--rising)">ASC</text></g>';
+
+        // Center star emblem
+        svg += '<circle cx="'+cx+'" cy="'+cy+'" r="'+rCenter+'" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1.2"/>';
+        svg += '<text x="'+cx+'" y="'+(cy+5.5)+'" text-anchor="middle" font-size="14" fill="var(--gold-deep)">✦</text>';
         svg += '</svg>';
         return svg;
       }
@@ -691,19 +970,40 @@
           '<span class="chip">↑ '+rising.sign.name+' rising'+degStr(rising)+'</span>'+
           (mc ? '<span class="chip">MC in '+mc.name+'</span>' : '')+
           '</div></div>';
+
+        /* Sticky Reading Jump Nav */
+        html += '<nav class="jump-nav" aria-label="Reading sections">'+
+          '<a href="#secWheel">Wheel</a>'+
+          '<a href="#secHeadline">Headline</a>'+
+          '<a href="#secCore">Core Three</a>'+
+          '<a href="#secHinge">Hinge</a>'+
+          ((planets.length || mc) ? '<a href="#secPlacements">Placements</a>' : '')+
+          '<a href="#secLabours">Labours</a>'+
+          '<a href="#secSynthesis">Synthesis</a>'+
+          '<a href="#chartForm" class="jump-edit">↑ Edit Chart</a>'+
+          '</nav>';
+
         T("A BAILEY ESOTERIC ASTROLOGY READING — "+displayName.toUpperCase());
         if (bornLine()) T("Born "+bornLine()+(place ? " · "+place : ""));
         T("Sun in "+sun.sign.name+degStr(sun)+" · Moon in "+moon.sign.name+degStr(moon)+" · "+rising.sign.name+" rising"+degStr(rising)+(mc ? " · MC in "+mc.name : ""));
         T("");
 
         /* Wheel */
-        html += '<div class="wheel-wrap">'+ buildWheel(sun, moon, rising, planets) +
-          '<div class="wheel-legend"><h3>The chart at a glance</h3><ul>'+
-          '<li><strong>☉ Sun in '+sun.sign.name+'</strong> — '+sun.sign.cross+' Cross · Rays '+sun.sign.rays+'</li>'+
-          '<li><strong>☽ Moon in '+moon.sign.name+'</strong> — '+moon.sign.cross+' Cross · Rays '+moon.sign.rays+'</li>'+
-          '<li><strong>↑ '+rising.sign.name+' rising</strong> — '+rising.sign.cross+' Cross · Rays '+rising.sign.rays+'</li>'+
-          '<li>Bailey groups the signs by three Crosses: the <strong>Mutable</strong> Cross of experience, the <strong>Fixed</strong> Cross of the disciple, and the <strong>Cardinal</strong> Cross of initiation. Where the core three fall shows where this life is being lived.</li>'+
-          '</ul></div></div>';
+        var planetKeyHtml = "";
+        if (planets.length){
+          planetKeyHtml = '<div class="planet-key">';
+          planets.forEach(function(x){
+            planetKeyHtml += '<span class="pk-pill"><strong>'+monoGlyph(x.planet.glyph)+'</strong> '+esc(x.planet.name)+': '+esc(x.sign.name)+(x.deg!==null?' '+x.deg+'°':'')+(x.rx?' ℞':'')+'</span>';
+          });
+          planetKeyHtml += '</div>';
+        }
+        html += '<div class="wheel-wrap" id="secWheel"><div class="wheel-stage">'+ buildWheel(sun, moon, rising, planets, mc) +
+          '</div><div class="wheel-legend"><h3>The chart at a glance</h3><ul>'+
+          '<li><strong>☉ Sun in '+sun.sign.name+degStr(sun)+'</strong> — '+sun.sign.cross+' Cross · Rays '+sun.sign.rays+'</li>'+
+          '<li><strong>☽ Moon in '+moon.sign.name+degStr(moon)+'</strong> — '+moon.sign.cross+' Cross · Rays '+moon.sign.rays+'</li>'+
+          '<li><strong>↑ '+rising.sign.name+' rising'+degStr(rising)+'</strong> — '+rising.sign.cross+' Cross · Rays '+rising.sign.rays+'</li>'+
+          '<li>Oriented with the <strong>Ascendant (ASC)</strong> on the left horizon. Hover any marker on the wheel for its exact degree. Bailey groups signs into three Crosses: <strong>Mutable</strong> (experience), <strong>Fixed</strong> (the disciple), and <strong>Cardinal</strong> (initiation).</li>'+
+          '</ul>'+planetKeyHtml+'</div></div>';
         if (calcNoteText){
           html += '<div class="card"><h3>About these calculated placements</h3><p>'+esc(calcNoteText)+'</p></div>';
           T("ABOUT THESE CALCULATED PLACEMENTS");
@@ -720,7 +1020,7 @@
         } else {
           headline = "Three different signs carry this chart: a <strong>"+sun.sign.name+"</strong> personality, working against a <strong>"+moon.sign.name+"</strong> past, in service of a <strong>"+rising.sign.name+"</strong> purpose. In Bailey's reading the tension between the three is not a flaw — it is the engine. The Moon shows what pulls backward, the Sun shows the equipment in hand, and the Ascendant shows which way is forward.";
         }
-        html += '<div class="card headline-card"><h3>The headline</h3><p>'+headline+'</p>'+
+        html += '<div class="card headline-card" id="secHeadline"><h3>The headline</h3><p>'+headline+'</p>'+
           '<div class="meta-grid">'+
           '<div class="meta"><span class="k">Rays through the core three</span><span class="v">'+esc(rayList.join(" · "))+'</span></div>'+
           '<div class="meta"><span class="k">Crosses involved</span><span class="v">'+esc([sun.sign.cross, moon.sign.cross, rising.sign.cross].filter(function(v,i,a){return a.indexOf(v)===i;}).join(", "))+'</span></div>'+
@@ -730,9 +1030,9 @@
         T("");
 
         /* Core card builder */
-        function coreCard(cls, glyph, title, c, bodyKey, rulerKey, rulerLabel){
+        function coreCard(cls, glyph, title, c, bodyKey, rulerKey, rulerLabel, cardId){
           var s = c.sign;
-          var h = '<div class="card '+cls+'"><h3>'+glyph+' '+title+' — '+s.name+degStr(c)+'</h3>'+
+          var h = '<div class="card '+cls+'"'+(cardId?' id="'+cardId+'"':'')+'><h3>'+glyph+' '+title+' — '+s.name+degStr(c)+'</h3>'+
             '<p class="tagline">“'+esc(s.keynote)+'”</p>'+
             '<p>'+esc(s[bodyKey])+esc(degreeNote(c.deg, title.split(" ")[0].toLowerCase()))+'</p>'+
             '<div class="meta-grid">'+
@@ -748,7 +1048,7 @@
           T("");
           return h;
         }
-        html += coreCard("sun-card","☉","Sun sign · the personality", sun, "sun", "ord", "Orthodox ruler");
+        html += coreCard("sun-card","☉","Sun sign · the personality", sun, "sun", "ord", "Orthodox ruler", "secCore");
         html += coreCard("moon-card","☽","Moon sign · the prison of the soul", moon, "moon", "ord", "Orthodox ruler");
         html += coreCard("rising-card","↑","Rising sign · the soul's purpose", rising, "rising", "eso", "Esoteric ruler");
 
@@ -758,21 +1058,21 @@
         if (hingePlanet){
           hinge += "Here, "+hingePlanet.planet.name+" falls in <strong>"+hingePlanet.sign.name+"</strong>"+(hingePlanet.deg!==null?" at "+hingePlanet.deg+"°":"")+", which colours the soul's work with "+hingePlanet.sign.name+"'s "+hingePlanet.sign.keyword+". ";
         } else {
-          hinge += "If you add that planet's sign below in a fuller chart, this is the first place to look. ";
+          hinge += "If you add that planet's sign in the Enter / Edit Signs tab, this is the first place to look. ";
         }
         hinge += "Likewise, "+sun.sign.name+"'s esoteric ruler is <strong>"+esc(sun.sign.eso)+"</strong>: the route by which the "+sun.sign.name+" personality itself can be lifted from its ordinary expression ("+esc(sun.sign.ord)+", its orthodox ruler) toward its soul expression.";
-        html += '<div class="card"><h3>The hinge — rulers</h3><p>'+hinge+'</p></div>';
+        html += '<div class="card" id="secHinge"><h3>The hinge — rulers</h3><p>'+hinge+'</p></div>';
         T("THE HINGE — RULERS");
         T(hinge.replace(/<[^>]+>/g,""));
         T("");
 
         /* Supporting placements */
         if (planets.length || mc){
-          var ph = '<div class="card"><h3>Supporting placements</h3>';
+          var ph = '<div class="card" id="secPlacements"><h3>Supporting placements</h3>';
           T("SUPPORTING PLACEMENTS");
           planets.forEach(function(x){
             var line = placementText(x.planet, x.sign, x.rx);
-            ph += '<div class="placement"><span class="p-head">'+x.planet.glyph+' '+x.planet.name+' in '+x.sign.name+(x.deg!==null?" "+x.deg+"°":"")+(x.rx?" ℞":"")+'</span><p>'+esc(line)+'</p></div>';
+            ph += '<div class="placement"><span class="p-head">'+monoGlyph(x.planet.glyph)+' '+x.planet.name+' in '+x.sign.name+(x.deg!==null?" "+x.deg+"°":"")+(x.rx?' <span class="rx-badge">℞ Retrograde</span>':'')+'</span><p>'+esc(line)+'</p></div>';
             T(x.planet.name+" in "+x.sign.name+(x.deg!==null?" "+x.deg+"°":"")+(x.rx?" (retrograde)":"")+": "+line);
           });
           if (mc){
@@ -791,18 +1091,18 @@
           { which:"Moon · "+moon.sign.name, s: moon.sign },
           { which:"Rising · "+rising.sign.name, s: rising.sign }
         ];
-        var seen = {}, labourCards = "";
+        var labourCards = "";
         labours.forEach(function(l){
           labourCards += '<div class="labour"><span class="which">'+esc(l.which)+'</span><div class="num">'+l.s.labour.n+'</div><h4>'+esc(l.s.labour.title)+'</h4><p>'+esc(l.s.labour.theme)+'</p><p><strong>The task:</strong> '+esc(l.s.labour.task)+'</p></div>';
         });
-        html += '<div class="card"><h3>The Labours of Hercules</h3><p>In <em>The Labours of Hercules</em>, Bailey reads each labour as the soul\'s test in one sign. These are the three labours this chart sets — for the personality, for the past pattern, and for the soul\'s purpose:</p><div class="labour-grid">'+labourCards+'</div></div>';
+        html += '<div class="card" id="secLabours"><h3>The Labours of Hercules</h3><p>In <em>The Labours of Hercules</em>, Bailey reads each labour as the soul\'s test in one sign. These are the three labours this chart sets — for the personality, for the past pattern, and for the soul\'s purpose:</p><div class="labour-grid">'+labourCards+'</div></div>';
         T("THE LABOURS OF HERCULES");
         labours.forEach(function(l){ T(l.s.labour.roman+" ("+l.which+") — "+l.s.labour.title+": "+l.s.labour.theme+" The task: "+l.s.labour.task); });
         T("");
 
         /* One-line synthesis */
         var oneLine = "A "+sun.sign.name+" personality, carrying a "+moon.sign.name+" past, learning to let a "+rising.sign.name+" soul lead — "+sun.sign.keyword.split(",")[0]+" steadily converted, through "+rising.sign.eso+"'s work, into "+rising.sign.keyword+".";
-        html += '<div class="one-line"><span class="lbl">The reading in one line</span><p>'+esc(oneLine)+'</p></div>';
+        html += '<div class="one-line" id="secSynthesis"><span class="lbl">The reading in one line</span><p>'+esc(oneLine)+'</p></div>';
         html += '<div class="card"><h3>How to sit with this reading</h3><p>Bailey\'s own instruction was to hold the three points together and watch them over time, not to act on any single line. The Moon sign describes a pattern to <em>notice</em> when it runs; the Sun sign describes equipment to <em>use deliberately</em>; the rising sign describes a quality to <em>practise</em>, especially when it feels least natural. Where the rising sign\'s labour and the Moon\'s labour seem to contradict each other is usually where the real work of the chart is happening.</p></div>';
         T("IN ONE LINE");
         T(oneLine);
@@ -1166,12 +1466,15 @@
         warnings.push("Positions were calculated in this page from standard approximate orbital elements and are typically within about a degree. The placements have been filled in below and can be corrected before generating if you have a printed chart.");
 
         calcNoteText = warnings.join(" ");
+        updatePlanetBadge();
         status.className = "calc-status show ok";
         status.innerHTML = "<strong>Chart calculated</strong> from " + esc(whereNote) + ".<ul>" +
           "<li>☉ Sun in " + sunP.sign.name + " " + sunP.deg + "° · ☽ Moon in " + moonP.sign.name + " " + moonP.deg + "°</li>" +
           "<li>↑ " + ascP.sign.name + " rising " + ascP.deg + "° · MC in " + mcP.sign.name + " " + mcP.deg + "°" + (timeUnknown ? " (rising &amp; MC estimated from midday)" : "") + "</li>" +
           "<li>" + esc(planetSummary.join(" · ")) + "</li></ul>" +
-          "The placements are filled in below — here is the reading:";
+          '<button type="button" class="inline-link-btn" id="btnJumpToEdit">Edit calculated signs →</button>';
+        var jumpBtn = document.getElementById("btnJumpToEdit");
+        if (jumpBtn) jumpBtn.addEventListener("click", function(){ setEntryMode("manual"); });
         generate();
       });
 
@@ -1180,7 +1483,7 @@
         document.getElementById(prefix+"Sign").value = signId;
         document.getElementById(prefix+"Deg").value = deg;
       }
-      document.getElementById("btnExample").addEventListener("click", function(){
+      function loadExampleChart(){
         calcNoteText = "";
         var cs = document.getElementById("calcStatus"); cs.className = "calc-status"; cs.innerHTML = "";
         document.getElementById("fName").value = "Alex Morgan (example)";
@@ -1200,15 +1503,21 @@
           if (p.rx) document.getElementById(p.id+"Rx").checked = v[2];
         });
         document.getElementById("mcSign").value = "cancer";
+        updatePlanetBadge();
+        setEntryMode("manual");
         generate();
-      });
+      }
+      document.getElementById("btnExample").addEventListener("click", loadExampleChart);
+      document.getElementById("btnExampleEmpty").addEventListener("click", loadExampleChart);
       document.getElementById("btnClear").addEventListener("click", function(){
         document.getElementById("chartForm").reset();
-        document.querySelectorAll(".sign-select").forEach(function(sel){ sel.selectedIndex = 0; });
+        document.querySelectorAll(".sign-select, .planet-sign-sel").forEach(function(sel){ sel.selectedIndex = 0; });
         calcNoteText = "";
         var cs = document.getElementById("calcStatus"); cs.className = "calc-status"; cs.innerHTML = "";
         document.getElementById("cityInfo").textContent = "";
+        updatePlanetBadge();
       });
+      document.getElementById("btnPrint").addEventListener("click", function(){ window.print(); });
 
       /* ---------- Copy / download ---------- */
       document.getElementById("btnCopy").addEventListener("click", function(){
