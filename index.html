@@ -485,6 +485,58 @@
       }
       .bridge-item strong{ color:var(--ink); }
 
+      /* ---------- Plain-English Interpretation Showcase ---------- */
+      .plain-box{
+        background:linear-gradient(180deg, var(--surface) 0%, var(--surface2) 100%);
+        border:1px solid var(--rising); border-top:5px solid var(--rising);
+        border-radius:var(--radius); padding:22px 24px; margin-bottom:18px;
+        box-shadow:var(--shadow); scroll-margin-top:86px;
+      }
+      .plain-badge{
+        display:inline-flex; align-items:center; gap:6px;
+        font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+        padding:3px 11px; border-radius:999px;
+        background:var(--rising-bg); color:var(--rising); border:1px solid var(--rising);
+        margin-bottom:8px;
+      }
+      .plain-box h3{ margin:0 0 8px; font-size:1.72rem; line-height:1.12; color:var(--ink); }
+      .plain-lead{ font-size:1.01rem; color:var(--ink); margin:0 0 16px; line-height:1.62; }
+      .plain-grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:13px; }
+      @media (max-width:740px){ .plain-grid{ grid-template-columns:1fr; } }
+      .plain-pillar{
+        background:var(--surface); border:1px solid var(--line); border-radius:12px;
+        padding:15px 16px; display:flex; flex-direction:column; gap:6px;
+      }
+      .plain-pillar.strength{ border-left:4px solid var(--sun); }
+      .plain-pillar.watch{ border-left:4px solid var(--moon); }
+      .plain-pillar.strive{ border-left:4px solid var(--rising); }
+      .plain-pillar.practice{ border-left:4px solid var(--gold); }
+      .plain-pillar h4{
+        margin:0; font-family:"Cormorant Garamond",serif; font-size:1.28rem; color:var(--ink);
+        display:flex; align-items:center; gap:7px;
+      }
+      .plain-pillar p{ margin:0; font-size:.91rem; color:var(--ink-soft); line-height:1.56; }
+      .plain-pillar ul, .plain-pillar ol{ margin:2px 0 0; padding-left:19px; color:var(--ink-soft); font-size:.9rem; }
+      .plain-pillar li{ margin-bottom:6px; line-height:1.5; }
+      .plain-pillar li:last-child{ margin-bottom:0; }
+      .plain-pillar strong{ color:var(--ink); }
+      .plain-divider{
+        display:flex; align-items:center; gap:12px; margin:24px 0 16px;
+        font-size:.76rem; font-weight:800; letter-spacing:.11em; text-transform:uppercase;
+        color:var(--muted);
+      }
+      .plain-divider::before, .plain-divider::after{ content:""; flex:1; height:1px; background:var(--line-strong); }
+      .plain-mini-note{
+        background:var(--rising-bg); border:1px solid var(--rising); border-radius:11px;
+        padding:13px 15px; margin-bottom:14px; font-size:.92rem; color:var(--ink);
+      }
+      .plain-mini-note strong{ color:var(--rising); }
+      .core-plain{
+        background:var(--surface2); border-left:3px solid var(--rising); border-radius:0 8px 8px 0;
+        padding:9px 12px; margin:0 0 12px; font-size:.91rem; color:var(--ink);
+      }
+      .core-plain strong{ color:var(--rising); }
+
       /* ---------- Wheel & Cards ---------- */
       .wheel-wrap{ display:flex; gap:20px; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; margin-bottom:16px; box-shadow:var(--shadow); flex-wrap:wrap; }
       .wheel-stage{ flex:0 0 auto; margin:0 auto; width:100%; max-width:340px; }
@@ -628,10 +680,10 @@
               <span class="pathway-glyph">✦</span>
             </div>
             <h2>Esoteric Reading</h2>
-            <p>Read your natal chart through Alice Bailey's <em>Esoteric Astrology</em> and <em>Labours of Hercules</em> — exploring your personality (Sun), past habits (Moon), and soul purpose (Rising).</p>
+            <p>Starts with a warm, <strong>Plain-English Guide</strong> to your strengths, growth areas, and everyday practices — followed by Alice Bailey's deeper <em>Esoteric Astrology</em> &amp; <em>Labours of Hercules</em> study notes.</p>
             <span class="pathway-needs">Uses your Natal Chart placements (or try an example person in one tap).</span>
             <div class="pathway-cta">
-              <button type="button" class="primary" data-go="reading">Explore Esoteric Reading →</button>
+              <button type="button" class="primary" data-go="reading">Explore Your Reading →</button>
             </div>
           </div>
 
@@ -1164,6 +1216,9 @@
           var isAct = b.getAttribute("data-screen") === screenId;
           b.classList.toggle("active", isAct);
           b.setAttribute("aria-current", isAct ? "page" : "false");
+          if (isAct && b.scrollIntoView){
+            try { b.scrollIntoView({ behavior:"smooth", inline:"center", block:"nearest" }); } catch(e){}
+          }
         });
         if (screenId === "pythagorean") renderPythagoreanScreen();
         if (screenId === "chaldean") renderChaldeanScreen();
@@ -1548,6 +1603,292 @@
           desc:"Selfless healing, mentoring, and uplifting presence. Expresses devotion through steady, non-judgemental care." }
       };
 
+      /* ================= PLAIN-ENGLISH INTERPRETATION DATA (JARGON-FREE) ================= */
+      var PLAIN_SIGNS = {
+        aries: {
+          gift: "You bring courage, initiative, and fresh momentum — you are often the person willing to take the first step when everyone else is still hesitating.",
+          sunEdge: "Jumping into too many new projects at once, getting impatient with slower pacing, or speaking before pausing to consider the ripple effect.",
+          moonHabit: "Reacting quickly under stress — pushing ahead solo, snapping out of frustration, or feeling like you have to fight every battle yourself.",
+          moonReset: "When urgency spikes, take one slow breath before answering or acting, and ask: 'Does this need speed, or does it need calm direction?'",
+          strive: "Turning raw energy into thoughtful, steady leadership — starting meaningful things on purpose rather than on impulse.",
+          practice: "Choose one priority that truly matters this week and give it calm, focused follow-through before starting anything new.",
+          work: "Independent, trailblazing roles where taking initiative and solving fresh challenges is valued.",
+          mind: "direct, quick-thinking, and candid — you prefer getting straight to the point",
+          heart: "warm, honest, and energized by enthusiasm and authenticity",
+          patience: "learning to pace your ambition and stay steady even when results take longer than you hoped"
+        },
+        taurus: {
+          gift: "You bring steadiness, loyalty, practical common sense, and a real gift for building things that last and making people feel grounded.",
+          sunEdge: "Digging in your heels when change is actually needed, or staying in a comfortable routine long after you've outgrown it.",
+          moonHabit: "Holding tightly to familiar comforts, old routines, or possessions when life feels uncertain — resisting change even when it would free you.",
+          moonReset: "Notice where you are clinging out of habit rather than joy, and practice letting go of one small thing with an open hand.",
+          strive: "Using your natural patience and reliability to build a life that feels peaceful, generous, and open to new light rather than stuck in ruts.",
+          practice: "Do one small thing differently this week on purpose — proving to yourself that change can feel refreshing rather than threatening.",
+          work: "Hands-on, steady work where craftsmanship, trust, financial steadiness, or tangible beauty really shines.",
+          mind: "practical, thorough, and grounded — you like ideas that actually work in real life",
+          heart: "deeply loyal, affectionate, and drawn to simple, lasting comforts and beauty",
+          patience: "trusting that you can build lasting security without being afraid to evolve"
+        },
+        gemini: {
+          gift: "You have a lively, curious mind and a gift for connecting people, spotting patterns, and explaining complex things in a way others can grasp.",
+          sunEdge: "Spreading your attention across too many interests or conversations at once, leaving you mentally tired or half-finished.",
+          moonHabit: "Keeping your mind busy with chatter, worry, or constant distraction whenever deeper emotions feel uncomfortable.",
+          moonReset: "When your thoughts start racing, step away from screens or noise for five quiet minutes and finish one thought all the way through.",
+          strive: "Deepening your natural curiosity into genuine understanding — listening as closely as you speak and building bridges between people.",
+          practice: "Pick one meaningful conversation or project this week and give it your undivided, unhurried attention.",
+          work: "Teaching, writing, connecting people, or any role where lively communication and fresh ideas keep things moving.",
+          mind: "curious, quick-witted, and adaptable — you enjoy seeing situations from multiple angles",
+          heart: "playful, communicative, and nourished by good conversation and mental connection",
+          patience: "slowing down enough to turn bright ideas into deep, completed mastery"
+        },
+        cancer: {
+          gift: "You carry deep empathy, warmth, and an instinctive ability to care for people and create spaces where others feel safe and welcome.",
+          sunEdge: "Taking others' moods too personally, retreating into your shell when hurt, or carrying everyone else's emotional weight.",
+          moonHabit: "Pulling back into old family patterns, replaying past hurts, or letting today's mood decide what is true.",
+          moonReset: "When a wave of worry or nostalgia hits, gently ask: 'Am I responding to right now, or to an old memory?'",
+          strive: "Trusting your quiet intuition and widening your circle of care — building a warm, open life without letting fear wall you off.",
+          practice: "Share honestly how you feel with someone you trust instead of expecting them to guess or pulling away quietly.",
+          work: "Nurturing, mentoring, community-building, or work that genuinely protects and supports people's well-being.",
+          mind: "intuitive, perceptive, and sensitive to the unspoken feelings in a room",
+          heart: "devoted, tender, and happiest when home and close relationships feel peaceful",
+          patience: "setting healthy emotional boundaries so your care doesn't drain you"
+        },
+        leo: {
+          gift: "You radiate warmth, generosity, creativity, and natural heart-led presence — you have a way of encouraging people and lighting up a room.",
+          sunEdge: "Measuring your worth by applause or recognition, or taking criticism harder than it was meant.",
+          moonHabit: "Quietly needing reassurance or approval under stress, or letting pride keep you from admitting when you need support.",
+          moonReset: "Remind yourself that your worth does not rise and fall with other people's reactions — give warmly without keeping score.",
+          strive: "Stepping into calm, confident self-expression that lifts others up right alongside you — leading from generosity rather than ego.",
+          practice: "Share something creative or heartfelt this week simply because it feels true to you, not to earn anyone's approval.",
+          work: "Creative, visible, or heart-centered leadership roles where warmth, encouragement, and originality inspire others.",
+          mind: "expressive, big-picture, and confident — you naturally think in vivid stories and clear vision",
+          heart: "generous, romantic, and deeply loyal to the people you love",
+          patience: "building quiet, authentic confidence that doesn't depend on being center stage"
+        },
+        virgo: {
+          gift: "You have a sharp eye for detail, genuine helpfulness, and a knack for taking messy situations and making them practical, clear, and workable.",
+          sunEdge: "Being far harder on yourself (or others) than necessary, getting tangled in perfectionism, or worrying over small flaws.",
+          moonHabit: "Critiquing yourself or trying to fix every tiny detail whenever life feels out of control.",
+          moonReset: "Catch your inner critic mid-sentence and ask: 'What is already working well here, and what is genuinely good enough today?'",
+          strive: "Channeling your thoughtfulness into calm, compassionate service — helping things improve without expecting perfection from yourself or anyone else.",
+          practice: "Finish one task this week at 'warm and good enough' instead of polishing it endlessly, and appreciate the effort you gave.",
+          work: "Craftsmanship, healthcare, organizing, advising, or practical problem-solving that genuinely makes daily life better.",
+          mind: "clear, analytical, and organized — you naturally spot what needs refining",
+          heart: "thoughtful and practical — you often show love through quiet, dependable acts of care",
+          patience: "replacing self-criticism with steady, kind self-respect"
+        },
+        libra: {
+          gift: "You bring grace, fairness, diplomacy, and a genuine ability to see both sides of a situation and help people find common ground.",
+          sunEdge: "Second-guessing decisions to keep everyone happy, or avoiding an honest conversation just to keep the surface peaceful.",
+          moonHabit: "People-pleasing, hesitating when a clear choice is needed, or looking to others to tell you what you think.",
+          moonReset: "Notice when you are saying 'whatever you want' out of habit — take a breath and name what genuinely feels right to you.",
+          strive: "Standing calmly and kindly for true balance — making clear decisions with fairness, even when you can't please everyone.",
+          practice: "Make one clear choice this week without over-polishing or polling everyone first, and trust your own balanced judgment.",
+          work: "Mediation, counseling, design, partnership-driven work, or anything that brings harmony and fairness to people.",
+          mind: "balanced, fair-minded, and diplomatic — you weigh multiple perspectives carefully",
+          heart: "harmonious, appreciative of beauty, and deeply nourished by respectful partnership",
+          patience: "learning that honest disagreement is often the doorway to deeper, truer peace"
+        },
+        scorpio: {
+          gift: "You bring emotional depth, resilience, honesty, and a remarkable ability to face tough chapters and come out wiser and stronger.",
+          sunEdge: "Holding onto guardedness, trying to control outcomes from behind the scenes, or carrying old hurts longer than they deserve.",
+          moonHabit: "Bottling up strong feelings, replaying past betrayals, or staying on high alert to protect yourself from being vulnerable.",
+          moonReset: "Bring heavy thoughts into the open air — journaling or talking honestly with one trusted person shrinks what felt overwhelming in the dark.",
+          strive: "Turning intensity into clear-eyed courage and renewal — releasing what no longer fits so deeper peace and honesty can take root.",
+          practice: "Name one lingering worry or grudge honestly (even just on paper) and consciously choose one small step toward letting it go.",
+          work: "Research, healing, coaching, finance, or deep investigative work where trust, courage, and transformation matter.",
+          mind: "perceptive, focused, and penetrating — you quickly look beneath surface appearances",
+          heart: "deeply devoted, intense, and drawn to loyal, authentic bonds over small talk",
+          patience: "trusting that letting go of control actually creates stronger, healthier connections"
+        },
+        sagittarius: {
+          gift: "You carry optimism, honesty, curiosity about the bigger picture, and an encouraging spirit that reminds people what is possible.",
+          sunEdge: "Growing restless right before the finish line, speaking more bluntly than intended, or chasing the next horizon to avoid sitting with the present.",
+          moonHabit: "Wanting to bolt, change the subject, or stay endlessly busy whenever routine or heavy emotions feel confining.",
+          moonReset: "Before jumping to the next big plan, pause and ask: 'What is right in front of me today that deserves my full presence?'",
+          strive: "Pairing your big vision and love of truth with steady, everyday follow-through — living your ideals in real, practical steps.",
+          practice: "Stay with one meaningful commitment or quiet day this week without looking for an exit, and notice what grows when you stay.",
+          work: "Teaching, mentoring, travel, publishing, or mission-driven work that widens horizons and shares meaning.",
+          mind: "big-picture, philosophical, and frank — you naturally look for the meaning behind events",
+          heart: "open-hearted, adventurous, and happiest with honesty, humor, and room to grow",
+          patience: "grounding inspiring visions in consistent, day-by-day habits"
+        },
+        capricorn: {
+          gift: "You bring quiet dependability, patience, realistic wisdom, and the staying power to accomplish hard goals step by steady step.",
+          sunEdge: "Measuring yourself only by productivity, taking life too seriously, or forgetting that you deserve rest and warmth too.",
+          moonHabit: "Feeling like you have to earn love through hard work, swallowing your emotions, or carrying everyone's responsibilities alone.",
+          moonReset: "Remind yourself that resting or asking for help isn't weakness — you are worthy even when nothing is checked off a list.",
+          strive: "Climbing toward meaningful mastery with a lighter heart — using your hard-won wisdom and steadiness to make the path easier for others.",
+          practice: "Schedule one unhurried hour of pure enjoyment or rest this week with zero guilt and zero productivity goals.",
+          work: "Stewardship, leadership, architecture, planning, or long-term roles where reliability and integrity build lasting value.",
+          mind: "structured, practical, and strategic — you think several steps ahead",
+          heart: "steadfast, respectful, and shown most clearly through lasting commitment",
+          patience: "balancing responsible effort with joy, softness, and self-compassion"
+        },
+        aquarius: {
+          gift: "You bring originality, open-minded friendship, independent thinking, and a genuine wish to make things fairer and better for the wider community.",
+          sunEdge: "Staying slightly guarded or detached in close moments, or pushing back automatically just to protect your independence.",
+          moonHabit: "Stepping into 'cool observer' mode when feelings get messy — analyzing emotions from a distance rather than letting yourself feel them.",
+          moonReset: "When you notice yourself pulling back emotionally, stay present for one more minute and share a simple, honest feeling.",
+          strive: "Bringing your bright ideas and caring vision down to earth — showing up warmly for the real people right in front of you, not just humanity in theory.",
+          practice: "Reach out to one friend or family member this week with genuine warmth and personal curiosity — no problem-solving needed.",
+          work: "Community initiatives, innovation, science, education, or collaborative work aimed at improving life for a wider group.",
+          mind: "original, independent, and forward-looking — you spot fresh possibilities others miss",
+          heart: "friendly, egalitarian, and drawn to genuine friendship and shared ideals",
+          patience: "combining your love of freedom with warm, everyday emotional closeness"
+        },
+        pisces: {
+          gift: "You bring deep compassion, imagination, gentleness, and an intuitive ability to sense what others are going through without a word being spoken.",
+          sunEdge: "Absorbing everyone else's stress, losing track of healthy boundaries, or drifting into overwhelm when life gets noisy.",
+          moonHabit: "Feeling weighed down by old sorrows, taking on guilt that isn't yours, or escaping into daydreaming when reality feels sharp.",
+          moonReset: "Pause, plant your feet on the floor, and gently separate what belongs to you from the feelings you picked up from people around you.",
+          strive: "Pairing your tender empathy with clear, grounded boundaries — turning deep sensitivity into practical kindness and creative peace.",
+          practice: "Say one kind, clear 'no' (or protect one quiet pocket of personal space) this week so your compassion stays steady and refreshed.",
+          work: "Healing, the arts, counseling, spiritual care, or compassionate work that brings comfort and imagination into the world.",
+          mind: "imaginative, empathetic, and poetic — you often grasp the whole mood before the details",
+          heart: "gentle, forgiving, and deeply moved by kindness, music, nature, and meaning",
+          patience: "building simple daily structure that protects your energy and brings dreams to life"
+        }
+      };
+
+      var PLAIN_NUM = {
+        1: { strength:"independent initiative, originality, and the courage to chart your own path", grow:"remembering you don't have to carry everything alone — welcoming collaboration alongside independence", heart:"having the freedom to lead, create, and make your own authentic choices", yearFocus:"a fresh-start year: plant new seeds, try a new direction, and trust yourself to take the first step" },
+        2: { strength:"kindness, quiet intuition, diplomacy, and an ability to bring calm and harmony into relationships", grow:"speaking up for your own needs clearly instead of quietly shrinking to keep the peace", heart:"warm, respectful partnership, peace of mind, and feeling truly understood", yearFocus:"a year of patience and partnership: let things ripen steadily, nurture key relationships, and trust quiet timing" },
+        3: { strength:"warmth, creativity, expressive communication, and a gift for lifting others' spirits", grow:"giving your best ideas steady follow-through instead of scattering your energy or doubting your voice", heart:"joyful self-expression, laughter, beauty, and sharing ideas with people who appreciate them", yearFocus:"an expressive, creative year: share your voice, reconnect with friends, and make room for play and creativity" },
+        4: { strength:"reliability, practical wisdom, patience, and the ability to build solid foundations that last", grow:"staying flexible when plans change and remembering that rest and joy matter just as much as hard work", heart:"honesty, stability, meaningful craft, and knowing the people you love are well cared for", yearFocus:"a steady-building year: simplify routines, organize what matters, and lay solid groundwork for the future" },
+        5: { strength:"adaptability, curiosity, open-mindedness, and a lively spirit that learns best through real experience", grow:"choosing meaningful freedom over restlessness — staying grounded enough to finish what truly counts", heart:"variety, honest conversation, discovery, and room to breathe and explore", yearFocus:"a year of fresh air and change: stay flexible, welcome new perspectives, and say yes to healthy growth" },
+        6: { strength:"devotion, warmth, dependability, and a natural instinct to care for family, home, and community", grow:"caring for yourself with the same tenderness you give everyone else, and releasing perfectionism", heart:"love, harmony at home, beauty, and knowing your care makes a real difference", yearFocus:"a heart-and-home year: invest in close relationships, care for your well-being, and create peace around you" },
+        7: { strength:"thoughtful wisdom, calm intuition, honesty, and a natural desire to understand life beneath the surface", grow:"balancing quiet reflection with warm connection — sharing your hard-won insights instead of retreating too far", heart:"quiet space to think, spiritual meaning, authenticity, and unhurried truth", yearFocus:"a reflective, restorative year: slow down, study what fascinates you, and listen to your own inner compass" },
+        8: { strength:"resourcefulness, resilience, fair-minded leadership, and the ability to turn vision into tangible results", grow:"measuring success by peace, integrity, and generosity — not just by effort or outward achievement", heart:"fairness, purposeful achievement, independence, and using your strength to uplift others", yearFocus:"a year of harvest and stewardship: step into confident decisions, review finances or goals wisely, and stand tall" },
+        9: { strength:"broad compassion, emotional wisdom, generosity, and the perspective to see the bigger human story", grow:"letting go gracefully when a chapter is finished and keeping healthy boundaries so you don't over-give", heart:"making a meaningful, compassionate contribution that leaves people feeling lighter and seen", yearFocus:"a completion-and-clearing year: celebrate how far you've come, release what feels outdated, and make room for what's next" },
+        11: { strength:"heightened intuition, quiet inspiration, empathy, and an ability to sense what others need before it's spoken", grow:"grounding your bright insights in simple, calm daily routines so sensitivity feels like a gift rather than overwhelm", heart:"deep spiritual truth, heartfelt connection, and inspiring others gently by example", yearFocus:"a year of heightened intuition: trust quiet nudges, keep your nervous system calm, and share encouraging insight" },
+        22: { strength:"big-hearted vision paired with practical common sense — turning meaningful dreams into real, helpful results", grow:"taking big goals one manageable step at a time instead of putting impossible pressure on yourself", heart:"building something lasting and genuinely useful that supports people well beyond yourself", yearFocus:"a purposeful building year: turn one meaningful vision into small, concrete, steady steps" },
+        33: { strength:"warm mentorship, deep compassion, creative healing, and a calming presence that helps others feel safe", grow:"honoring your own limits and recharging often so your generosity comes from fullness, not exhaustion", heart:"lifting others up through kindness, teaching, and steady, non-judgmental care", yearFocus:"a year of compassionate presence: lead with gentleness, nurture community, and care tenderly for yourself too" }
+      };
+
+      function buildPlainEnglishAstrology(sun, moon, rising, planets, mc, pythNum){
+        var ps = PLAIN_SIGNS[sun.sign.id] || PLAIN_SIGNS.aries;
+        var pm = PLAIN_SIGNS[moon.sign.id] || PLAIN_SIGNS.aries;
+        var pr = PLAIN_SIGNS[rising.sign.id] || PLAIN_SIGNS.aries;
+        var pMc = mc ? PLAIN_SIGNS[mc.id] : null;
+
+        function findP(id){
+          for (var i = 0; i < planets.length; i++) if (planets[i].planet.id === id) return planets[i];
+          return null;
+        }
+        var merc = findP("mercury"), ven = findP("venus"), sat = findP("saturn");
+
+        var lead = "";
+        if (sun.sign.id === moon.sign.id){
+          lead = "In everyday terms, your chart has a very clear, unmistakable core: both your daylight personality and your emotional instincts share " + sun.sign.name + "'s energy. That means your natural gifts come easily, and your biggest breakthroughs happen when you step slightly outside your comfort zone toward " + rising.sign.name + "'s calmer, wider way of moving through life.";
+        } else if (sun.sign.id === rising.sign.id){
+          lead = "In everyday terms, who you naturally are and who you are growing into point in the same direction — giving you strong focus and authenticity. Your main growth work is simply noticing when your automatic " + moon.sign.name + " stress habits pull you backward, and gently choosing your steadier path instead.";
+        } else {
+          lead = "Putting aside all astrological terms, your chart tells a very human story: you naturally bring " + sun.sign.name + "'s gifts to the table, you sometimes fall back on familiar " + moon.sign.name + " habits when life gets stressful, and you feel most alive and fulfilled when you grow toward " + rising.sign.name + "'s qualities.";
+        }
+
+        // Strengths paragraph
+        var strengthParts = [ps.gift];
+        if (merc && PLAIN_SIGNS[merc.sign.id]){
+          strengthParts.push("In how you think and communicate, you tend to be " + PLAIN_SIGNS[merc.sign.id].mind + (merc.rx ? " — often reflecting privately before speaking" : "") + ".");
+        }
+        if (ven && PLAIN_SIGNS[ven.sign.id]){
+          strengthParts.push("In relationships and what you value, you are " + PLAIN_SIGNS[ven.sign.id].heart + ".");
+        }
+
+        // Watch-outs / growth edges
+        var watchItems = [
+          "<strong>Under stress (old comfort habit):</strong> " + pm.moonHabit,
+          "<strong>When overextended:</strong> " + ps.sunEdge
+        ];
+        if (sat && PLAIN_SIGNS[sat.sign.id]){
+          watchItems.push("<strong>Where patience pays off most:</strong> " + PLAIN_SIGNS[sat.sign.id].patience.charAt(0).toUpperCase() + PLAIN_SIGNS[sat.sign.id].patience.slice(1) + ".");
+        }
+
+        // What to strive for
+        var striveItems = [
+          "<strong>Your core growth direction:</strong> " + pr.strive
+        ];
+        if (pMc){
+          striveItems.push("<strong>Fulfilling work &amp; contribution:</strong> " + pMc.work);
+        }
+        if (pythNum && pythNum.lifePath && PLAIN_NUM[pythNum.lifePath.value]){
+          var pnp = PLAIN_NUM[pythNum.lifePath.value];
+          striveItems.push("<strong>Echoed by your Life Path (" + pythNum.lifePath.value + "):</strong> Leaning into " + pnp.strength + ", while " + pnp.grow + ".");
+        }
+
+        // 3 Down-to-earth practices
+        var practices = [
+          "<strong>Catch the old habit gently:</strong> " + pm.moonReset,
+          "<strong>Stretch toward your best self:</strong> " + pr.practice,
+          (pythNum && pythNum.personalYear && PLAIN_NUM[pythNum.personalYear.value])
+            ? "<strong>Your " + pythNum.personalYear.year + " theme:</strong> Treat this as " + PLAIN_NUM[pythNum.personalYear.value].yearFocus + "."
+            : "<strong>Keep your strengths balanced:</strong> Notice when your natural " + sun.sign.name + " drive feels hurried or stretched thin, and pair it with one calm pause before saying yes."
+        ];
+
+        var html = '<section class="plain-box" id="secPlainEnglish">' +
+          '<span class="plain-badge">✨ In Plain English · What This Means for You</span>' +
+          '<h3>Your Personal Takeaway — Without the Jargon</h3>' +
+          '<p class="plain-lead">' + esc(lead) + '</p>' +
+          '<div class="plain-grid">' +
+            '<div class="plain-pillar strength"><h4>💛 What Comes Naturally to You</h4><p>' + esc(strengthParts.join(" ")) + '</p></div>' +
+            '<div class="plain-pillar watch"><h4>🌱 Habits &amp; Blind Spots to Watch</h4><ul>' + watchItems.map(function(x){ return '<li>'+x+'</li>'; }).join("") + '</ul></div>' +
+            '<div class="plain-pillar strive"><h4>🧭 What to Strive For</h4><ul>' + striveItems.map(function(x){ return '<li>'+x+'</li>'; }).join("") + '</ul></div>' +
+            '<div class="plain-pillar practice"><h4>✨ 3 Practical Ways to Practice This</h4><ol>' + practices.map(function(x){ return '<li>'+x+'</li>'; }).join("") + '</ol></div>' +
+          '</div>' +
+          '</section>';
+
+        var txt = [
+          "IN PLAIN ENGLISH — WHAT THIS CHART MEANS FOR YOU",
+          lead,
+          "",
+          "What Comes Naturally to You: " + strengthParts.join(" "),
+          "Habits & Blind Spots to Watch:",
+          watchItems.map(function(x){ return "  - " + x.replace(/<[^>]+>/g, ""); }).join("\n"),
+          "What to Strive For:",
+          striveItems.map(function(x){ return "  - " + x.replace(/<[^>]+>/g, ""); }).join("\n"),
+          "3 Practical Ways to Practice This:",
+          practices.map(function(x, idx){ return "  " + (idx + 1) + ". " + x.replace(/<[^>]+>/g, ""); }).join("\n"),
+          ""
+        ].join("\n");
+
+        return { html: html, text: txt, lead: lead, strive: pr.strive };
+      }
+
+      function buildPlainEnglishNumerology(num){
+        var isChal = num.method === "chaldean";
+        var primary = isChal ? (num.expression || num.lifePath) : (num.lifePath || num.expression);
+        if (!primary) return { html: "", text: "" };
+        var pMain = PLAIN_NUM[primary.value] || PLAIN_NUM[1];
+        var pHeart = num.soulUrge ? (PLAIN_NUM[num.soulUrge.value] || null) : null;
+        var pYear = num.personalYear ? (PLAIN_NUM[num.personalYear.value] || null) : null;
+        var pSecond = isChal ? (num.lifePath && num.lifePath !== primary ? PLAIN_NUM[num.lifePath.value] : null)
+                             : (num.expression && num.expression !== primary ? PLAIN_NUM[num.expression.value] : null);
+
+        var items = [
+          "<strong>What comes naturally:</strong> Your core numbers point to " + pMain.strength + (pSecond ? ", supported by " + pSecond.strength : "") + ".",
+          "<strong>Area of growth to strive for:</strong> " + pMain.grow.charAt(0).toUpperCase() + pMain.grow.slice(1) + "."
+        ];
+        if (pHeart){
+          items.push("<strong>What truly fulfills you inside:</strong> " + pHeart.heart.charAt(0).toUpperCase() + pHeart.heart.slice(1) + ".");
+        }
+        if (pYear && num.personalYear){
+          items.push("<strong>Practical focus for " + num.personalYear.year + ":</strong> This looks like " + pYear.yearFocus + ".");
+        }
+
+        var html = '<div class="plain-box" style="margin-bottom:16px;">' +
+          '<span class="plain-badge">✨ In Plain English · Everyday Takeaway</span>' +
+          '<h3>What These Numbers Mean for You Day-to-Day</h3>' +
+          '<div class="plain-pillar practice" style="border-left-color:var(--rising);margin-top:8px;"><ul>' +
+          items.map(function(x){ return '<li>' + x + '</li>'; }).join("") +
+          '</ul></div></div>';
+
+        var txt = "IN PLAIN ENGLISH (" + (isChal ? "CHALDEAN" : "PYTHAGOREAN") + "):\n" +
+          items.map(function(x){ return "  - " + x.replace(/<[^>]+>/g, ""); }).join("\n");
+
+        return { html: html, text: txt };
+      }
+
       function pythagVal(ch){
         var code = ch.toUpperCase().charCodeAt(0);
         if (code < 65 || code > 90) return 0;
@@ -1667,9 +2008,12 @@
           return { html: out, text: "" };
         }
 
+        var plainNum = buildPlainEnglishNumerology(num);
+        out += plainNum.html;
         out += '<div class="num-note"><strong>Companion Lens:</strong> Alice Bailey\'s published <em>Esoteric Astrology</em> does not include name or birth numerology. This dedicated view pairs <strong>'+(isChal?'Chaldean':'Pythagorean')+'</strong> numerology with her <strong>Seven Rays</strong>'+(isChal?' and planetary rulers — using the name you are most commonly known by, where 9 is sacred and never assigned to a letter.':' as an additional mirror for reflection.')+'</div>';
 
         var lines = ["", "ESOTERIC NUMEROLOGY (" + (isChal ? "CHALDEAN" : "PYTHAGOREAN") + " COMPANION LENS)"];
+        if (plainNum.text) lines.push(plainNum.text);
         function card(label, roleHint, data){
           if (!data) return "";
           var m = NUM_MEANINGS[data.value] || NUM_MEANINGS[1];
@@ -1902,14 +2246,19 @@
           '<li>Oriented with the <strong>Ascendant (ASC)</strong> on the left horizon. Tap or hover any planet marker for details.</li>'+
           '</ul>'+planetKeyHtml+'</div></div>';
 
+        var pythNum = computeNumerology(name, birth, "pythagorean");
+        var chalNum = computeNumerology(document.getElementById("chalName").value.trim() || name, birth, "chaldean");
+        var plainAstro = buildPlainEnglishAstrology(sun, moon, rising, planets, mc, pythNum);
+
         var chartResEl = document.getElementById("chartResult");
         var chartHtml = wheelBlockHtml;
+        chartHtml += '<div class="plain-mini-note"><strong>✨ In Plain English:</strong> ' + esc(plainAstro.lead) + ' <strong>What to strive for:</strong> ' + esc(plainAstro.strive) + '</div>';
         if (calcNoteText){
           chartHtml += '<div class="card"><h3>About these calculated placements</h3><p>'+esc(calcNoteText)+'</p></div>';
         }
-        chartHtml += '<div class="next-bar"><div class="nb-text"><strong>Your natal chart is ready</strong><span>Step into your full Alice Bailey spiritual reading, or explore your Numerology next.</span></div>'+
+        chartHtml += '<div class="next-bar"><div class="nb-text"><strong>Your natal chart is ready</strong><span>Open your Plain-English Personal Guide &amp; full Alice Bailey reading, or explore your Numerology next.</span></div>'+
           '<div class="nb-btns">'+
-          '<button type="button" class="primary" data-jump-screen="reading">📖 Read Your Esoteric Reading →</button>'+
+          '<button type="button" class="primary" data-jump-screen="reading">✨ Read Your Plain-English &amp; Esoteric Reading →</button>'+
           '<button type="button" class="gold" data-jump-screen="pythagorean">◈ Pythagorean</button>'+
           '<button type="button" class="ghost" data-jump-screen="chaldean">☾&#xFE0E; Chaldean</button>'+
           '</div></div>';
@@ -1926,11 +2275,8 @@
         var text = "";
         function T(s){ text += s + "\n"; }
 
-        var pythNum = computeNumerology(name, birth, "pythagorean");
-        var chalNum = computeNumerology(document.getElementById("chalName").value.trim() || name, birth, "chaldean");
-
         html += '<div class="r-head"><h2>'+esc(displayName)+'</h2>'+
-          '<p class="for-line">An esoteric reading in the framework of Alice Bailey'+(bornLine() ? " · Born "+esc(bornLine()) : "")+(place ? " · "+esc(place) : "")+'</p>'+
+          '<p class="for-line">Plain-English Personal Guide &amp; Alice Bailey Esoteric Reading'+(bornLine() ? " · Born "+esc(bornLine()) : "")+(place ? " · "+esc(place) : "")+'</p>'+
           '<div class="chips">'+
           '<span class="chip">☉ Sun in '+sun.sign.name+degStr(sun)+'</span>'+
           '<span class="chip">☽ Moon in '+moon.sign.name+degStr(moon)+'</span>'+
@@ -1940,7 +2286,8 @@
           '</div></div>';
 
         html += '<nav class="jump-nav" aria-label="Reading sections">'+
-          '<a href="#secHeadline">Headline</a>'+
+          '<a href="#secPlainEnglish">✨ In Plain English</a>'+
+          '<a href="#secHeadline">Bailey Headline</a>'+
           '<a href="#secCore">Core Three</a>'+
           '<a href="#secHinge">Hinge</a>'+
           ((planets.length || mc) ? '<a href="#secPlacements">Placements</a>' : '')+
@@ -1948,10 +2295,14 @@
           '<a href="#secSynthesis">Synthesis</a>'+
           '</nav>';
 
+        html += plainAstro.html;
+        html += '<div class="plain-divider">Deeper Study · Alice Bailey\'s Esoteric Framework</div>';
+
         T("A BAILEY ESOTERIC ASTROLOGY READING — "+displayName.toUpperCase());
         if (bornLine()) T("Born "+bornLine()+(place ? " · "+place : ""));
         T("Sun in "+sun.sign.name+degStr(sun)+" · Moon in "+moon.sign.name+degStr(moon)+" · "+rising.sign.name+" rising"+degStr(rising)+(mc ? " · MC in "+mc.name : ""));
         T("");
+        T(plainAstro.text);
 
         if (calcNoteText){
           T("ABOUT THESE CALCULATED PLACEMENTS");
@@ -1978,8 +2329,16 @@
 
         function coreCard(cls, glyph, title, c, bodyKey, rulerKey, rulerLabel, cardId){
           var s = c.sign;
+          var ps = PLAIN_SIGNS[s.id];
+          var plainLine = "";
+          if (ps){
+            if (bodyKey === "sun") plainLine = ps.gift + " Watch out for: " + ps.sunEdge;
+            else if (bodyKey === "moon") plainLine = ps.moonHabit + " Gentle reset: " + ps.moonReset;
+            else if (bodyKey === "rising") plainLine = ps.strive + " Try this: " + ps.practice;
+          }
           var h = '<div class="card '+cls+'"'+(cardId?' id="'+cardId+'"':'')+'><h3>'+glyph+' '+title+' — '+s.name+degStr(c)+'</h3>'+
             '<p class="tagline">“'+esc(s.keynote)+'”</p>'+
+            (plainLine ? '<div class="core-plain"><strong>In plain English:</strong> '+esc(plainLine)+'</div>' : '')+
             '<p>'+esc(s[bodyKey])+esc(degreeNote(c.deg, title.split(" ")[0].toLowerCase()))+'</p>'+
             '<div class="meta-grid">'+
             '<div class="meta"><span class="k">Rays</span><span class="v">'+esc(s.rayNames)+'</span></div>'+
@@ -1989,6 +2348,7 @@
             '</div></div>';
           T(title.toUpperCase()+" — "+s.name.toUpperCase()+degStr(c));
           T("Keynote: \""+s.keynote+"\"");
+          if (plainLine) T("In plain English: " + plainLine);
           T(s[bodyKey] + degreeNote(c.deg, title.split(" ")[0].toLowerCase()));
           T("Rays: "+s.rayNames+" · Cross: "+s.cross+" · "+rulerLabel+": "+s[rulerKey]);
           T("");
